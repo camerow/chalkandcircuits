@@ -1,0 +1,38 @@
+<svg viewBox="0 0 300 48" width="200" height="32" aria-hidden="true">
+  <g
+    transform="translate(0 3) scale(.875)"
+    fill="none"
+    stroke-linecap="round"
+    stroke-width="3.9"
+  >
+    <path
+      d="M36.73 11.27A18 18 0 1 0 36.73 36.73"
+      stroke="#3D405B"
+    ></path>
+    <path
+      d="M29.45 16.22A9.5 9.5 0 1 0 29.45 31.78"
+      stroke="#E07A5F"
+    ></path>
+  </g>
+  <rect
+    x="22.4"
+    y="22.4"
+    width="3.2"
+    height="3.2"
+    rx=".6"
+    fill="#3D405B"
+  ></rect>
+  <text
+    x="57"
+    y="33"
+    fill="#3D405B"
+    font-family="'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif"
+    font-weight="600"
+    font-size="26.5"
+    letter-spacing="-.7"
+  >
+    Chalk
+    <tspan fill="#E07A5F">&amp;</tspan>
+    Circuits
+  </text>
+</svg>

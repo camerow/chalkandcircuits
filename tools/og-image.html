@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
 <title>Chalk &amp; Circuits - link preview source</title>
 <!--
-  Source for assets/og.jpg, the image every link unfurl shows. Rendered at 2x
+  Source for public/assets/og.jpg, the image every link unfurl shows. Rendered at 2x
   so the 1200x630 slot is sharp on a retina screen, then compressed to JPEG:
 
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
@@ -9,14 +9,14 @@
       --window-size=1200,630 --screenshot=/tmp/og.png \
       --default-background-color=202234ff \
       "file:///$PWD/tools/og-image.html"
-    sips -s format jpeg -s formatOptions 92 /tmp/og.png --out assets/og.jpg
+    sips -s format jpeg -s formatOptions 92 /tmp/og.png --out public/assets/og.jpg
 
   Paths are relative to the repository root, so run it from there.
 -->
 <style>
-@font-face{font-family:'Bricolage Grotesque';font-weight:800;src:url("../assets/fonts/bricolage-grotesque-latin.woff2") format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-weight:500;src:url("../assets/fonts/ibm-plex-mono-500-latin.woff2") format('woff2')}
-@font-face{font-family:'Schibsted Grotesk';font-weight:400;src:url("../assets/fonts/schibsted-grotesk-latin.woff2") format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:800;src:url("../public/assets/fonts/bricolage-grotesque-latin.woff2") format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;src:url("../public/assets/fonts/ibm-plex-mono-500-latin.woff2") format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-weight:400;src:url("../public/assets/fonts/schibsted-grotesk-latin.woff2") format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
 body{

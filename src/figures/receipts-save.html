@@ -1,0 +1,22 @@
+<div class="fx">
+  <div class="node">
+    <span class="lbl">1 · Claim · web app to scan Worker</span>
+    <b>The Worker locks the draft and copies its pages</b>
+    <small>It gives the draft a service record id the first time.</small>
+    <div class="chips"><span class="chip g">repeat: same ids, copies what is missing</span></div>
+  </div>
+  <div class="wire"></div>
+  <div class="node">
+    <span class="lbl">2 · Write · web app to Postgres</span>
+    <b>One transaction, under a unique draft id</b>
+    <small>The record, its receipt rows and any modifications together.</small>
+    <div class="chips"><span class="chip g">repeat: hits the unique key, which means saved</span></div>
+  </div>
+  <div class="wire"></div>
+  <div class="node">
+    <span class="lbl">3 · Tell · web app to scan Worker</span>
+    <b>A server-signed pass names the saved draft</b>
+    <small>The Worker marks it saved and moves its pages out of the import.</small>
+    <div class="chips"><span class="chip g">repeat: any later call catches up</span></div>
+  </div>
+</div>

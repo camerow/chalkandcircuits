@@ -1,0 +1,40 @@
+<div class="fx">
+  <div class="node g">
+    <span class="lbl">The app’s own styles: one color, three tiers</span>
+    <dl class="tok">
+      <dt class="lbl">Primitive</dt>
+      <dd class="sw">
+        <i style="background: hsl(202, 100%, 26%)"></i>
+        <code>--brand-800: hsl(202, 100%, 26%)</code>
+      </dd>
+      <dt class="lbl">Semantic</dt>
+      <dd class="sw">
+        <i style="background: hsl(202, 100%, 26%)"></i>
+        <code>--brand: var(--brand-800)</code>
+      </dd>
+      <dt class="lbl">Dark mode</dt>
+      <dd class="sw">
+        <i style="background: hsl(200, 100%, 44%)"></i>
+        <code>.dark { --brand: var(--brand-600) }</code>
+      </dd>
+    </dl>
+  </div>
+  <div class="wire g"><span>generated from</span></div>
+  <div class="node">
+    <span class="lbl">The published system</span>
+    <b>217 tokens in the standard design token format</b>
+    <small>With component cards captured from the real components.</small>
+    <div class="chips">
+      <span class="chip">car-calculus.tokens.json</span>
+      <span class="chip">button</span>
+      <span class="chip">dialog</span>
+      <span class="chip">tabs</span>
+      <span class="chip">toast</span>
+    </div>
+  </div>
+  <div class="wire"><span>checked before every push, and in the pipeline</span></div>
+  <div class="node">
+    <b>Is the bundle stale?</b>
+    <small>If the styles changed and the bundle did not, the push fails.</small>
+  </div>
+</div>

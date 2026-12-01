@@ -1,0 +1,41 @@
+<div class="fx">
+  <div class="cols outer">
+    <div class="node"><b>Phone</b><small>Expo, React Native</small></div>
+    <div class="node"><b>Browser</b><small>Desktop or phone</small></div>
+    <div class="wire g thru"><span>hc&lt;AppType&gt;</span></div>
+    <div class="wire thru"><span>pages, streamed</span></div>
+  </div>
+  <div class="bound">
+    <span class="lbl">Cloudflare</span>
+    <div class="cols">
+      <div class="pass"></div>
+      <div class="wire"></div>
+      <div class="pass"></div>
+      <div class="node">
+        <b>Web Worker</b>
+        <small>React Router, rendered at the edge</small>
+      </div>
+      <div class="wire g"></div>
+      <div class="wire g"><span>hc&lt;AppType&gt;</span></div>
+    </div>
+    <div class="node g api">
+      <div><b>API Worker</b><small>Hono, inputs validated with Zod</small></div>
+      <code>export type AppType</code>
+    </div>
+    <div class="cols3">
+      <div class="wire"><span>DB</span></div>
+      <div class="wire"><span>MEDIA</span></div>
+      <div class="wire"><span>AI</span></div>
+      <div class="node"><b>D1</b><small>via Drizzle</small></div>
+      <div class="node"><b>R2</b><small>media files</small></div>
+      <div class="node"><b>Workers AI</b><small>for imports</small></div>
+    </div>
+  </div>
+  <div class="code">
+    <i>// packages/api/src/app.ts</i><br />
+    export type <b>AppType</b> = typeof app;<br /><br />
+    <i>// packages/api-client/src/index.ts</i><br />
+    import type { <b>AppType</b> } from "@sendtally/api/app";<br />
+    this.client = hc&lt;<b>AppType</b>&gt;(baseUrl, …);
+  </div>
+</div>

@@ -1,0 +1,110 @@
+---
+// The whole site is this one page: an introduction, a case study per product,
+// working habits and contact. Every word of copy comes from EmDash.
+import { getEmDashCollection, getEmDashEntry } from "emdash";
+// The plain renderer: EmDash's own wrapper adds styles for galleries, embeds
+// and other blocks this prose never uses.
+import { PortableText } from "astro-portabletext";
+import CaseStudy from "../components/CaseStudy.astro";
+import Pairs from "../components/Pairs.astro";
+import Base from "../layouts/Base.astro";
+import { brandFor } from "../lib/brands";
+
+const [homeResult, studiesResult, deepResult] = await Promise.all([
+	getEmDashEntry("home", "home"),
+	getEmDashCollection("case_studies"),
+	getEmDashCollection("deep_dives"),
+]);
+for (const result of [homeResult, studiesResult, deepResult]) {
+	if (result.error) throw result.error;
+	if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+}
+
+const home = homeResult.entry;
+const h = home?.data;
+const studies = studiesResult.entries.toSorted((a, b) => a.data.position - b.data.position);
+const deepDives = deepResult.entries;
+const number = (position: number) => String(position).padStart(2, "0");
+---
+
+<Base home={home ?? undefined}>
+	{
+		!home && (
+			<section class="hero">
+				<div class="wrap">
+					<h1>Nothing is published yet</h1>
+					<p class="lead">
+						Finish setup in the <a href="/_emdash/admin">admin</a>, with the sample content included, and
+						this page fills in.
+					</p>
+				</div>
+			</section>
+		)
+	}
+	{
+		home && h && (
+			<section class="hero">
+				<div class="wrap">
+					<span class="mono eyebrow" {...home.edit.hero_eyebrow}>{h.hero_eyebrow}</span>
+					<h1 {...home.edit.hero_title}>{h.hero_title}</h1>
+					<p class="lead" {...home.edit.hero_lead}>{h.hero_lead}</p>
+					<div class="index">
+						{
+							studies.map((study) => {
+								const brand = brandFor(study.id);
+								return (
+									<a class={`card ${brand.card}`} href={`#${study.id}`}>
+										<span class="card-top"><Fragment set:html={brand.cardMark} /><span class="card-name">{brand.wordmark ? <Fragment set:html={brand.wordmark} /> : study.data.title}</span><span class={`${brand.label} card-kind`}>Case study {number(study.data.position)}</span></span>
+										<span class="card-what">{study.data.card_summary}</span>
+										<Pairs class="card-facts" label={brand.label} items={study.data.card_facts} />
+										<span class={`${brand.label} card-go down`}>How it is built</span>
+									</a>
+								);
+							})
+						}
+					</div>
+					<Pairs class="tally" label="mono" items={h.tally} />
+				</div>
+			</section>
+		)
+	}
+	{studies.map((study) => <CaseStudy study={study} deepDives={deepDives.filter((entry) => entry.data.case_study === study.id)} />)}
+	{
+		home && h && (
+			<section class="how" id="how">
+				<div class="wrap">
+					<span class="mono eyebrow" {...home.edit.how_eyebrow}>{h.how_eyebrow}</span>
+					<h2 {...home.edit.how_title}>{h.how_title}</h2>
+					<ol class="habits">
+						{
+							h.habits?.map((habit, i) => (
+								<li>
+									<span class="mono">{number(i + 1)}</span>
+									<h3>{habit.title}</h3>
+									<p>{habit.body}</p>
+								</li>
+							))
+						}
+					</ol>
+					<div class="agents">
+						<div>
+							<span class="mono eyebrow" {...home.edit.agents_eyebrow}>{h.agents_eyebrow}</span>
+							<h3 {...home.edit.agents_title}>{h.agents_title}</h3>
+							<PortableText value={h.agents_body} />
+						</div>
+						<ul class="rules">
+							{
+								h.rules?.map((rule) => (
+									<li>
+										<q>{rule.quote}</q>
+										<p>{rule.note}</p>
+									</li>
+								))
+							}
+						</ul>
+					</div>
+				</div>
+			</section>
+		)
+	}
+</Base>

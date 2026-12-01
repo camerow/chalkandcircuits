@@ -1,0 +1,9 @@
+# Fonts and screenshots. Their filenames are stable rather than content-hashed,
+# so they get a bounded cache instead of immutable: a replaced font or
+# screenshot still has to reach visitors, and a month is the longest wait worth
+# accepting for that.
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+# The page itself is rendered by the Worker, so its caching is set by the route
+# rule in astro.config.mjs and not here. Astro adds the rule for /_astro/*.

@@ -1,0 +1,34 @@
+---
+// Short notes in columns, then a strip of facts. Closes a case study and an
+// in-depth section.
+import type { CaseStudy } from "../../emdash-env";
+import Figure from "./Figure.astro";
+import Pairs from "./Pairs.astro";
+
+interface Props {
+	title?: string;
+	notes?: CaseStudy["notes"];
+	facts?: CaseStudy["facts"];
+	/** Class for the labels. */
+	label: string;
+}
+
+const { title, notes = [], facts, label } = Astro.props;
+---
+
+{title && <h3 class={`${label} part`}>{title}</h3>}
+<div class="lens">
+	{
+		notes.map((note) => (
+			<div>
+				<span class={label}>{note.tag}</span>
+				<div class="pt">
+					<h4>{note.title}</h4>
+					<p>{note.body}</p>
+					<Figure name={note.figure} />
+				</div>
+			</div>
+		))
+	}
+</div>
+<Pairs class="facts" label={label} items={facts} />

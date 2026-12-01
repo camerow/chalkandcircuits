@@ -1,0 +1,44 @@
+---
+// A full-width section inside a case study that goes deep on one piece of work.
+import type { ContentEntry } from "emdash";
+import type { DeepDive } from "../../emdash-env";
+import Figure from "./Figure.astro";
+import FigureRows from "./FigureRows.astro";
+import Notes from "./Notes.astro";
+
+interface Props {
+	entry: ContentEntry<DeepDive>;
+	/** Class for the labels. */
+	label: string;
+}
+
+const { entry, label } = Astro.props;
+const d = entry.data;
+---
+
+<div class="deep" id={entry.id}>
+	<div class="wrap">
+		<div class="deep-head">
+			<span class={label} {...entry.edit.kicker}>{d.kicker}</span>
+			<h3 {...entry.edit.title}>{d.title}</h3>
+			<p {...entry.edit.intro}>{d.intro}</p>
+			{
+				d.release_status && (
+					<p class="status">
+						<b>Status:</b> {d.release_status}
+					</p>
+				)
+			}
+		</div>
+		{
+			d.overview_figure && (
+				<figure class="wide">
+					<Figure name={d.overview_figure} />
+					<figcaption {...entry.edit.overview_caption}>{d.overview_caption}</figcaption>
+				</figure>
+			)
+		}
+		<FigureRows rows={d.rows} label={label} />
+		<Notes notes={d.notes} facts={d.facts} label={label} />
+	</div>
+</div>
