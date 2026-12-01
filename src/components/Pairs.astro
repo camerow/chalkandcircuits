@@ -1,0 +1,22 @@
+---
+// A list of label and value pairs: the stack, the facts strips and the tally.
+interface Props {
+	class: string;
+	/** Class for each label. */
+	label: string;
+	items?: { label: string; value: string }[];
+}
+
+const { class: className, label, items = [] } = Astro.props;
+---
+
+<dl class={className}>
+	{
+		items.map((item) => (
+			<div>
+				<dt class={label}>{item.label}</dt>
+				<dd>{item.value}</dd>
+			</div>
+		))
+	}
+</dl>

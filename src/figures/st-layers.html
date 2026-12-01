@@ -1,0 +1,46 @@
+<div class="fx">
+  <div class="cols">
+    <div class="node">
+      <span class="devs"><i class="web"></i></span>
+      <b>Web screens</b>
+      <small>React Router</small>
+    </div>
+    <div class="node">
+      <span class="devs"><i></i><i></i></span>
+      <b>Native screens</b>
+      <small>React Native, for iOS and Android</small>
+    </div>
+    <div class="wire"><span>import</span></div>
+    <div class="wire"><span>import</span></div>
+  </div>
+  <div class="node g">
+    <span class="lbl">Shared package</span>
+    <b>features</b>
+    <small>Headless: no screen code. About 27,000 lines.</small>
+    <div class="chips">
+      <span class="chip">hooks</span>
+      <span class="chip">queries</span>
+      <span class="chip">offline queue</span>
+      <span class="chip">translations: en de fr es</span>
+    </div>
+  </div>
+  <div class="wire"><span>imports</span></div>
+  <div class="node g">
+    <span class="lbl">Shared package</span>
+    <b>core</b>
+    <small>Pure domain logic.</small>
+    <div class="chips">
+      <span class="chip">scoring</span>
+      <span class="chip">grades</span>
+      <span class="chip">importers</span>
+    </div>
+  </div>
+  <div class="scale">
+    <span class="lbl">Client code by where it lives · non-test lines, to scale</span>
+    <div class="bar">
+      <span class="shared" style="flex-grow: 34.2">Shared 34k</span>
+      <span style="flex-grow: 42">Web 42k</span>
+      <span style="flex-grow: 45.4">Native 45k</span>
+    </div>
+  </div>
+</div>

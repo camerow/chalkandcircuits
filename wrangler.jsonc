@@ -1,11 +1,40 @@
 {
-  // Must match the Worker created in the dashboard, or the deploy lands on a
-  // different one.
-  "name": "chalkandcircuits",
-  "compatibility_date": "2026-09-08",
-
-  // An assets-only Worker: no server script, just the directory build.js
-  // produces. Cloudflare reads _headers from inside it, so the cache policy
-  // ships with the site.
-  "assets": { "directory": "./build" }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Must match the Worker created in the dashboard, or the deploy lands on a
+	// different one.
+	"name": "chalkandcircuits",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-09-08",
+	"compatibility_flags": ["nodejs_compat"],
+	// Passkeys bind to this origin. Without it, setup records whatever address it
+	// runs on (such as workers.dev) and passkeys only work there.
+	"vars": {
+		"EMDASH_SITE_URL": "https://chalkandcircuits.com",
+	},
+	// Content and the content model. Wrangler creates the database on the first
+	// deploy if no database of this name exists.
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "chalkandcircuits",
+		},
+	],
+	// Uploaded media.
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "chalkandcircuits-media",
+		},
+	],
+	// Co-editing rooms, one Durable Object per entry being edited.
+	"durable_objects": {
+		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+	},
+	"exports": {
+		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	// Scheduled publishing, backups and maintenance.
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
 }

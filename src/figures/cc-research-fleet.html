@@ -1,0 +1,35 @@
+<div class="fx">
+  <div class="node">
+    <span class="lbl">Monthly schedule</span>
+    <b>Refresh the stalest first, one at a time</b>
+    <small>Never researched comes first, then the oldest.</small>
+  </div>
+  <div class="wire"><span>starts</span></div>
+  <div class="bound pad">
+    <span class="lbl">One Durable Object per make and model</span>
+    <div class="cols">
+      <div class="node">
+        <span class="lbl">Workflow</span>
+        <b>Generation research</b>
+        <small>Generations and known issues, each with its sources.</small>
+      </div>
+      <div class="node">
+        <span class="lbl">Workflow</span>
+        <b>Price history</b>
+        <small>List prices, market prices, then a fitted curve.</small>
+      </div>
+      <div class="wire"><span>reads</span></div>
+      <div class="wire g"><span>reserves a call first</span></div>
+      <div class="node">
+        <b>Public safety records</b>
+        <small>Recalls and complaints, a few model years per step.</small>
+      </div>
+      <div class="node g">
+        <b>Locked ledger</b>
+        <small>1,000 calls a month to the paid price source, and no more.</small>
+      </div>
+    </div>
+  </div>
+  <div class="wire"><span>writes drafts</span></div>
+  <div class="node"><b>Staging, for a person to review</b></div>
+</div>

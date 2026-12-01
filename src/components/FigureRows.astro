@@ -1,0 +1,31 @@
+---
+// Rows of copy beside a figure. The stylesheet alternates the sides.
+import type { CaseStudy } from "../../emdash-env";
+import Figure from "./Figure.astro";
+
+interface Props {
+	rows?: CaseStudy["build_rows"];
+	/** Class for each row's label. */
+	label: string;
+}
+
+const { rows = [], label } = Astro.props;
+---
+
+<div class="frows">
+	{
+		rows.map((row) => (
+			<div class="frow">
+				<div class="ftxt">
+					<span class={label}>{row.tag}</span>
+					<h4>{row.title}</h4>
+					<p>{row.body}</p>
+				</div>
+				<figure>
+					<Figure name={row.figure} />
+					<figcaption>{row.caption}</figcaption>
+				</figure>
+			</div>
+		))
+	}
+</div>

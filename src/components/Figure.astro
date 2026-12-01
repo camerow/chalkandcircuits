@@ -1,0 +1,17 @@
+---
+// Figures are hand-made HTML and CSS diagrams. Each one is a fragment in
+// src/figures, and editors choose one by name in the admin.
+interface Props {
+	name?: string | null;
+}
+
+const figures = import.meta.glob<string>("../figures/*.html", {
+	query: "?raw",
+	import: "default",
+	eager: true,
+});
+const { name } = Astro.props;
+const html = name ? figures[`../figures/${name}.html`] : undefined;
+---
+
+{html && <Fragment set:html={html} />}

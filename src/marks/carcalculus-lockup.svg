@@ -1,0 +1,20 @@
+<svg
+  viewBox="0 0 512 512"
+  width="44"
+  height="44"
+  aria-hidden="true"
+>
+  <rect width="512" height="512" rx="112.64" fill="#fff"></rect>
+  <rect
+    x="3.072"
+    y="3.072"
+    width="505.856"
+    height="505.856"
+    rx="109.57"
+    fill="none"
+    stroke="rgba(0,10,20,.15)"
+    stroke-width="6.144"
+  ></rect>
+  <use href="#cc-c"></use>
+  <use href="#cc-c" x="200.499" fill="#0096E0"></use>
+</svg>
