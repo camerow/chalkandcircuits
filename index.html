@@ -1,512 +1,4002 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chalk &amp; Circuits</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#F8F5EB">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Will Cameron - Chalk &amp; Circuits</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#F8F5EB" />
 
-<link rel="canonical" href="https://chalkandcircuits.com/">
-<meta name="description" content="Chalk &amp; Circuits is a small, sustainable software shop. It makes sendtally, a climbing log with effort tracking, for web, iOS and Android.">
+    <link rel="canonical" href="https://chalkandcircuits.com/" />
+    <meta
+      name="description"
+      content="Will Cameron designs, builds and ships software as Chalk &amp; Circuits. Two products are live: sendtally, a climbing log and training app for web, iOS and Android, and Car Calculus, which works out what a car really costs."
+    />
 
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://chalkandcircuits.com/">
-<meta property="og:site_name" content="Chalk &amp; Circuits">
-<meta property="og:title" content="Chalk &amp; Circuits - makers of sendtally">
-<meta property="og:description" content="A small, sustainable software shop. It makes sendtally, a climbing log with effort tracking, for web, iOS and Android.">
-<meta property="og:image" content="https://chalkandcircuits.com/assets/og.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="The Chalk &amp; Circuits wordmark above a products row listing sendtally, a climbing log with effort tracking.">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chalkandcircuits.com/" />
+    <meta property="og:site_name" content="Chalk &amp; Circuits" />
+    <meta property="og:title" content="Will Cameron - Chalk &amp; Circuits" />
+    <meta
+      property="og:description"
+      content="Will Cameron designs, builds and ships software. Case studies of sendtally and Car Calculus: how each is designed, built, tested and served."
+    />
+    <meta
+      property="og:image"
+      content="https://chalkandcircuits.com/assets/og.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta
+      property="og:image:alt"
+      content="The Chalk &amp; Circuits wordmark above a products row listing sendtally and Car Calculus."
+    />
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chalk &amp; Circuits - makers of sendtally">
-<meta name="twitter:description" content="A small, sustainable software shop. It makes sendtally, a climbing log with effort tracking, for web, iOS and Android.">
-<meta name="twitter:image" content="https://chalkandcircuits.com/assets/og.jpg">
-<style>/* latin-ext */
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("assets/fonts/bricolage-grotesque-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("assets/fonts/bricolage-grotesque-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 800;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("assets/fonts/bricolage-grotesque-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 800;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("assets/fonts/bricolage-grotesque-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Geist Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/fonts/geist-mono-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Geist Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/fonts/geist-mono-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Geist Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/fonts/geist-mono-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Geist Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/fonts/geist-mono-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-mono-400-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-mono-400-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-mono-500-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-mono-500-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-mono-600-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-mono-600-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-sans-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-sans-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("assets/fonts/ibm-plex-sans-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/fonts/schibsted-grotesk-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/fonts/schibsted-grotesk-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/fonts/schibsted-grotesk-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/fonts/schibsted-grotesk-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("assets/fonts/schibsted-grotesk-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Schibsted Grotesk';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("assets/fonts/schibsted-grotesk-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-</style>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Will Cameron - Chalk &amp; Circuits" />
+    <meta
+      name="twitter:description"
+      content="Will Cameron designs, builds and ships software. Case studies of sendtally and Car Calculus: how each is designed, built, tested and served."
+    />
+    <meta
+      name="twitter:image"
+      content="https://chalkandcircuits.com/assets/og.jpg"
+    />
+    <style>
+      /* latin-ext */
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        font-style: normal;
+        font-weight: 700;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("assets/fonts/bricolage-grotesque-latin-ext.woff2")
+          format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        font-style: normal;
+        font-weight: 700;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        font-style: normal;
+        font-weight: 800;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("assets/fonts/bricolage-grotesque-latin-ext.woff2")
+          format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        font-style: normal;
+        font-weight: 800;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "Geist Mono";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/geist-mono-latin-ext.woff2") format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "Geist Mono";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/geist-mono-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "Geist Mono";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("assets/fonts/geist-mono-latin-ext.woff2") format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "Geist Mono";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("assets/fonts/geist-mono-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-mono-400-latin-ext.woff2")
+          format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-mono-500-latin-ext.woff2")
+          format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-mono-600-latin-ext.woff2")
+          format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-mono-600-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-style: normal;
+        font-weight: 400;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-style: normal;
+        font-weight: 400;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-style: normal;
+        font-weight: 500;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-style: normal;
+        font-weight: 500;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-style: normal;
+        font-weight: 600;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-style: normal;
+        font-weight: 600;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/schibsted-grotesk-latin-ext.woff2")
+          format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("assets/fonts/schibsted-grotesk-latin-ext.woff2")
+          format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("assets/fonts/schibsted-grotesk-latin-ext.woff2")
+          format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* Car Calculus sets its section in its own two families, latin only */
+      @font-face {
+        font-family: "Poppins";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("assets/fonts/poppins-latin-normal-700.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Source Sans 3";
+        font-style: normal;
+        font-weight: 200 900;
+        font-display: swap;
+        src: url("assets/fonts/source-sans-3-latin-normal-200-900.woff2")
+          format("woff2");
+      }
+    </style>
 
-<style>
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:#F8F5EB;color:#2C2F45;font-family:'Schibsted Grotesk','Helvetica Neue',Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:#3D405B}a:hover{text-decoration:none}
-.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(1.25rem,5vw,4rem)}
-header{position:sticky;top:0;z-index:10;height:66px;display:flex;align-items:center;background:rgba(248,245,235,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(61,64,91,.10)}
-header svg{width:min(200px,52vw);height:auto;display:block}
-header .wrap{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:.8125rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#7B7E9A}
-.eyebrow{display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:#E07A5F}
-.hero{padding:3.5rem 0 5rem;background-image:repeating-radial-gradient(circle at 78% 12%,transparent 0 68px,rgba(61,64,91,.08) 68px,rgba(61,64,91,.08) 69px,transparent 69px)}
-.hero h1{margin:1.5rem 0 0;max-width:19ch;font-size:clamp(2.75rem,6.4vw,5.75rem);font-weight:600;line-height:.94;letter-spacing:-.035em;color:#202234}
-.hero p{margin:1.75rem 0 0;max-width:46ch;font-size:1.25rem;line-height:1.5;color:#565979}
-.st{background:#403F4C;padding:5.5rem 0 6rem;font-family:'IBM Plex Sans',system-ui,sans-serif}
-.st-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
-.st-head>div:first-child{display:grid;gap:1rem}
-.pm{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.8125rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-.st h2{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(2.5rem,4.8vw,4rem);font-weight:800;line-height:.98;letter-spacing:-.035em;color:#fff}
-.lockup{display:inline-flex;align-items:center;gap:14px}
-.st-lead{margin:0;max-width:38ch;font-size:1.125rem;line-height:1.55;color:rgba(238,211,248,.88)}
-.stores{display:flex;gap:.625rem;flex-wrap:wrap}
-.stores a{text-decoration:none;padding:8px 15px;border-radius:10px;color:#fff;border:1px solid rgba(238,211,248,.35)}
-.stores a.pri{color:#403F4C;background:#F9DC5C;border-color:#F9DC5C}
-.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(2rem,5vw,5rem);align-items:start}
-.row-shot{display:none}
-.row{border-top:1px solid rgba(238,211,248,.18);padding:1.5rem 0;display:grid;gap:.5rem}
-.row .num{display:flex;align-items:center;gap:11px;color:rgba(238,211,248,.6)}
-.row .num::before{content:"";width:8px;height:8px;border-radius:2px;background:rgba(238,211,248,.25)}
-.row-toggle{display:grid;gap:.5rem;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.row-toggle:focus-visible{outline:2px solid #F9DC5C;outline-offset:6px;border-radius:6px}
-.row .title{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:1.75rem;font-weight:700;letter-spacing:-.03em;line-height:1.05;color:#fff}
-.row .body{display:grid;overflow:hidden;grid-template-rows:0fr;opacity:0}
-.row .body span{min-height:0;max-width:52ch;font-size:1rem;line-height:1.55;color:rgba(238,211,248,.88)}
-.phone{position:relative;aspect-ratio:9/17.5;min-height:380px}
-.shot{position:absolute;inset:0;overflow:hidden;border:1px solid rgba(238,211,248,.25);border-radius:16px;background:#35343F;box-shadow:0 24px 60px rgba(20,19,26,.4);opacity:0;transform:scale(.88)}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-/* CSS-only auto-advance: 5 items × 5.2s = 26s loop, each item offset by a negative delay */
-.row .body,.row .num,.shot{animation-duration:26s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-.row .body{animation-name:openRow}
-.row .num{animation-name:numOn}
-.row .num::before{animation:dotOn 26s infinite cubic-bezier(.2,.7,.2,1);animation-delay:inherit}
-.shot{animation-name:showShot}
-.i1{animation-delay:0s}.i2{animation-delay:-20.8s}.i3{animation-delay:-15.6s}.i4{animation-delay:-10.4s}.i5{animation-delay:-5.2s}
-@keyframes openRow{0%,20%{grid-template-rows:1fr;opacity:1}21.4%,98.6%{grid-template-rows:0fr;opacity:0}100%{grid-template-rows:1fr;opacity:1}}
-@keyframes numOn{0%,20%{color:#F9DC5C}21.4%,98.6%{color:rgba(238,211,248,.6)}100%{color:#F9DC5C}}
-@keyframes dotOn{0%,20%{background:#E84855}21.4%,98.6%{background:rgba(238,211,248,.25)}100%{background:#E84855}}
-@keyframes showShot{0%,20%{opacity:1;transform:scale(1)}22.2%,97.8%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
-.show.is-interactive .row .body,
-.show.is-interactive .row .num,
-.show.is-interactive .row .num::before,
-.show.is-interactive .shot{animation:none}
-.show.is-interactive .row .body{grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .45s cubic-bezier(.2,.7,.2,1)}
-.show.is-interactive .row.is-open .body{grid-template-rows:1fr;opacity:1}
-.show.is-interactive .row .num{color:rgba(238,211,248,.6)}
-.show.is-interactive .row.is-open .num{color:#F9DC5C}
-.show.is-interactive .row .num::before{background:rgba(238,211,248,.25)}
-.show.is-interactive .row.is-open .num::before{background:#E84855}
-.show.is-interactive .shot{opacity:0;transform:scale(.88);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1)}
-.show.is-interactive .shot.is-open{opacity:1;transform:scale(1)}
-@media (prefers-reduced-motion:reduce){
-  .row .body,.row .num,.row .num::before,.shot{animation:none}
-  .show:not(.is-interactive) .row .body{grid-template-rows:1fr;opacity:1}
-  .show:not(.is-interactive) .shot.i1{opacity:1;transform:none}
-  .show.is-interactive .row .body,.show.is-interactive .shot{transition:none}
-}
-/* Narrow screens get a different design rather than a squeezed one. The
-   disclosure exists to feed the single phone beside the list; stacked, there
-   is no panel to feed, and collapsing would hide four of the five screenshots
-   behind taps. So nothing collapses, nothing advances, and every feature
-   carries its own shot. */
-@media (max-width:720px){
-  .show{grid-template-columns:minmax(0,1fr)}
-  .phone{display:none}
-  .row .body,.row .num,.row .num::before,.shot{animation:none}
-  .show .row .body,
-  .show.is-interactive .row .body{grid-template-rows:1fr;opacity:1;transition:none}
-  .row-shot{display:block;margin-top:1.25rem;width:min(240px,64vw);aspect-ratio:9/12;overflow:hidden;border:1px solid rgba(238,211,248,.25);border-radius:16px;background:#35343F;box-shadow:0 18px 44px rgba(20,19,26,.38)}
-  .row-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-}
-.feat{margin-top:5rem;background:#F7F6F3;border-radius:20px;padding:clamp(1.5rem,4vw,3rem);display:grid;gap:1.5rem}
-.feat h3{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;color:#403F4C}
-.feat dl{margin:0;display:grid}
-.feat .d{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;padding:.875rem 0;border-top:1px solid rgba(64,63,76,.1)}
-.feat dt{width:150px;flex:none;padding-top:2px;color:#C4303D}
-.feat dd{margin:0;flex:1;min-width:240px;font-size:.9375rem;line-height:1.55;color:rgba(64,63,76,.72)}
-footer{background-color:#202234;background-image:linear-gradient(to right,rgba(248,245,235,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(248,245,235,.05) 1px,transparent 1px);background-size:64px 64px}
-footer .wrap{padding-top:5rem;padding-bottom:2.5rem;display:grid;gap:1.25rem}
-footer .meta{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:2rem;font-family:'Geist Mono',ui-monospace,monospace;font-size:.8125rem;color:rgba(248,245,235,.5)}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<svg viewBox="0 0 300 48" width="200" height="32" role="img" aria-label="Chalk &amp; Circuits"><g transform="translate(0 3) scale(.875)" fill="none" stroke-linecap="round" stroke-width="3.9"><path d="M36.73 11.27A18 18 0 1 0 36.73 36.73" stroke="#3D405B"></path><path d="M29.45 16.22A9.5 9.5 0 1 0 29.45 31.78" stroke="#E07A5F"></path></g><rect x="22.4" y="22.4" width="3.2" height="3.2" rx=".6" fill="#3D405B"></rect><text x="57" y="33" fill="#3D405B" font-family="'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="600" font-size="26.5" letter-spacing="-.7">Chalk <tspan fill="#E07A5F">&amp;</tspan> Circuits</text></svg>
-</div></header>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 82px;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        background: #f8f5eb;
+        color: #2c2f45;
+        font-family:
+          "Schibsted Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: #3d405b;
+      }
+      a:hover {
+        text-decoration: none;
+      }
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 clamp(1.25rem, 5vw, 4rem);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        height: 66px;
+        display: flex;
+        align-items: center;
+        background: rgba(248, 245, 235, 0.86);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(61, 64, 91, 0.1);
+      }
+      header svg {
+        width: min(200px, 52vw);
+        height: auto;
+        display: block;
+      }
+      header .wrap {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .mono {
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #676a88;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(1rem, 2.2vw, 1.75rem);
+      }
+      nav a {
+        text-decoration: none;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        color: #565979;
+      }
+      nav a:hover {
+        color: #202234;
+      }
+      nav a.cta {
+        padding: 9px 14px;
+        border-radius: 8px;
+        color: #f8f5eb;
+        background: #3d405b;
+      }
+      nav a.cta:hover {
+        color: #fff;
+        background: #202234;
+      }
+      a:focus-visible {
+        outline: 2px solid #e07a5f;
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+      /* Arrows are drawn rather than typed: none of the bundled font subsets carry
+   the north-east arrow, and a fallback glyph sits off the line. */
+      .ext::after {
+        content: "";
+        display: inline-block;
+        width: 0.62em;
+        height: 0.62em;
+        margin-left: 0.5em;
+        background: currentColor;
+        -webkit-mask: var(--ne) center/contain no-repeat;
+        mask: var(--ne) center/contain no-repeat;
+      }
+      :root {
+        --ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 9.5l7-7M4 2.5h5.5V8' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      .down::after {
+        content: "";
+        display: inline-block;
+        width: 0.42em;
+        height: 0.42em;
+        margin-left: 0.55em;
+        border-top: 1.5px solid;
+        border-right: 1.5px solid;
+        transform: translateY(-0.3em) rotate(135deg);
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #e07a5f;
+      }
 
-<main class="wrap">
-<section class="hero">
-<span class="mono eyebrow">A small, sustainable software shop</span>
-<h1>Software inspired by life</h1>
-<p>Simple, fun, useful. I build software that serves me and that I hope serves others.</p>
-</section>
-</main>
+      .hero {
+        padding: 3.5rem 0 4.5rem;
+        background-image: repeating-radial-gradient(
+          circle at 78% 12%,
+          transparent 0 68px,
+          rgba(61, 64, 91, 0.08) 68px,
+          rgba(61, 64, 91, 0.08) 69px,
+          transparent 69px
+        );
+      }
+      .hero h1 {
+        margin: 1.5rem 0 0;
+        max-width: 19ch;
+        font-size: clamp(2.75rem, 6.4vw, 5.75rem);
+        font-weight: 600;
+        line-height: 0.94;
+        letter-spacing: -0.035em;
+        color: #202234;
+      }
+      .hero .lead {
+        margin-top: 1.75rem;
+        max-width: 50ch;
+        font-size: 1.25rem;
+        line-height: 1.5;
+        color: #565979;
+      }
+      .index {
+        margin-top: 3rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: clamp(1.25rem, 2.6vw, 2rem);
+        border-radius: 20px;
+        text-decoration: none;
+        transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .card:hover {
+        transform: translateY(-3px);
+      }
+      .card:focus-visible {
+        border-radius: 20px;
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .card-top svg {
+        flex: none;
+      }
+      .card-kind {
+        margin-left: auto;
+      }
+      .card-what {
+        margin-top: 1.5rem;
+        min-height: 3.75em;
+        max-width: 30ch;
+        font-size: clamp(1.25rem, 2.1vw, 1.5rem);
+        line-height: 1.25;
+      }
+      .card-facts {
+        margin: 1rem 0 0.75rem;
+        display: grid;
+      }
+      .card-facts div {
+        display: grid;
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+        gap: 1rem;
+        align-items: baseline;
+        padding: 0.6rem 0;
+        border-top: 1px solid;
+      }
+      .card-facts dd {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.4;
+      }
+      .card-go {
+        margin-top: auto;
+        padding-top: 1rem;
+        border-top: 1px solid;
+      }
+      .card-st {
+        background: #403f4c;
+        color: #fff;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        box-shadow: 0 18px 44px rgba(32, 34, 52, 0.18);
+      }
+      .card-st .card-name {
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1;
+      }
+      .card-st .card-kind,
+      .card-st dt {
+        color: #f9dc5c;
+      }
+      .card-st .card-what {
+        color: rgba(238, 211, 248, 0.88);
+      }
+      .card-st .card-facts div {
+        border-color: rgba(238, 211, 248, 0.18);
+      }
+      .card-st .card-go {
+        border-color: rgba(238, 211, 248, 0.18);
+        color: #fff;
+      }
+      .card-cc {
+        background: #fff;
+        color: #1d2025;
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        box-shadow:
+          0 0 0 1px #dcdee0,
+          0 18px 44px rgba(0, 35, 66, 0.08);
+      }
+      .card-cc .card-name,
+      .cc h2 {
+        font-family: "Poppins", system-ui, sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: #005485;
+      }
+      .card-cc .card-name {
+        font-size: 1.625rem;
+        line-height: 1;
+      }
+      .card-cc .card-name b,
+      .cc h2 b {
+        font-weight: 700;
+        color: #0096e0;
+      }
+      .card-cc .card-kind,
+      .card-cc .card-go {
+        color: #005485;
+      }
+      .card-cc .card-what {
+        color: #5c6670;
+      }
+      .card-cc .card-facts div {
+        border-color: #eceef0;
+      }
+      .card-cc .card-go {
+        border-color: #dcdee0;
+      }
+      .tally {
+        margin: 3rem 0 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0 1.5rem;
+        border-top: 1px solid rgba(61, 64, 91, 0.14);
+      }
+      .tally div {
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+        gap: 0.4rem;
+        padding-top: 1.25rem;
+      }
+      .tally dd {
+        margin: 0;
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: #202234;
+        font-variant-numeric: tabular-nums;
+      }
+      .tally dt {
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        line-height: 1.5;
+      }
 
-<section class="st"><div class="wrap">
-<div class="st-head">
-<div>
-<span class="pm" style="color:#F9DC5C">web · iOS · Android</span>
-<span class="lockup">
-<svg viewBox="0 0 32 32" width="40" height="40" role="img" aria-label="sendtally"><rect width="32" height="32" rx="8" fill="#F9DC5C"></rect><path d="M9.5 22.5 16 16l6.5-6.5" fill="none" stroke="#403F4C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="22.5" r="3.1" fill="#403F4C"></circle><circle cx="16" cy="16" r="3.1" fill="#403F4C"></circle><circle cx="22.5" cy="9.5" r="3.1" fill="#403F4C"></circle></svg>
-<h2>sendtally</h2>
-</span>
-<p class="st-lead">A climbing log with effort tracking. See what six months of climbing adds up to.</p>
-</div>
-<div class="stores pm">
-<a class="pri" href="#">Web</a><a href="#">iOS</a><a href="#">Android</a>
-</div>
-</div>
+      /* The parts every case study shares. Each product section then sets its own
+   typefaces and colours on top, so the two read as two brands in one frame. */
+      .cs {
+        padding: 5.5rem 0 6rem;
+      }
+      .cs-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 2rem;
+        flex-wrap: wrap;
+        margin-bottom: 3.5rem;
+      }
+      .cs-head > div:first-child {
+        display: grid;
+        gap: 1rem;
+      }
+      .lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .links {
+        display: flex;
+        gap: 0.625rem;
+        flex-wrap: wrap;
+      }
+      .links a {
+        text-decoration: none;
+        padding: 8px 15px;
+        border-radius: 10px;
+        border: 1px solid;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: center;
+      }
+      .story {
+        display: grid;
+        gap: 1.1rem;
+      }
+      .story p {
+        max-width: 52ch;
+        font-size: 1.125rem;
+        line-height: 1.6;
+      }
+      .story a {
+        font-weight: 600;
+      }
+      .part {
+        margin: 4.5rem 0 1.5rem;
+      }
+      .stack {
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 clamp(2rem, 5vw, 5rem);
+      }
+      .stack div {
+        display: grid;
+        grid-template-columns: 9.5rem minmax(0, 1fr);
+        gap: 1rem;
+        align-items: baseline;
+        padding: 0.85rem 0;
+        border-top: 1px solid;
+      }
+      .stack dd {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      .built {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+      .built article {
+        display: grid;
+        align-content: start;
+        gap: 0.75rem;
+        padding: clamp(1.25rem, 2.2vw, 1.75rem);
+        border-radius: 16px;
+      }
+      .built p {
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+      .lens {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.5rem, 3vw, 2.75rem);
+      }
+      .lens > div {
+        display: grid;
+        align-content: start;
+        gap: 1.1rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid;
+      }
+      .pt {
+        display: grid;
+        gap: 0.5rem;
+      }
+      .pt p {
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+      .facts {
+        margin: 4.5rem 0 0;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0 1.5rem;
+        border-top: 1px solid;
+      }
+      .facts div {
+        display: grid;
+        align-content: start;
+        gap: 0.4rem;
+        padding-top: 1.25rem;
+      }
+      .facts dd {
+        margin: 0;
+        font-size: 1.0625rem;
+        line-height: 1.45;
+        font-variant-numeric: tabular-nums;
+      }
 
-<div class="show">
-<div>
-<div class="row"><span class="pm num i1">01</span><span class="title">Easy session logging</span><div class="body i1"><span>Date, times, indoor or outdoor, and the climbs. V-scale or Font grades, sends and attempts, tries. About a minute, right after you climb.<span class="row-shot"><img src="assets/img/log-a-session.png" alt="Log a session" loading="lazy" decoding="async"></span></span></div></div>
-<div class="row"><span class="pm num i2">02</span><span class="title">Session RPE for effort tracking</span><div class="body i2"><span>Every session is scored 1 to 10 against your own last eight weeks, so a big night reads as a big night. Not just a list of grades.<span class="row-shot"><img src="assets/img/session-breakdown.png" alt="Session breakdown" loading="lazy" decoding="async"></span></span></div></div>
-<div class="row"><span class="pm num i3">03</span><span class="title">Long term trends</span><div class="body i3"><span>Volume, grade pyramid, hardest send, flash rate and average grade, week by week. If you have been stuck at V5 since March, the chart says V5 since March.<span class="row-shot"><img src="assets/img/trends.png" alt="Trends" loading="lazy" decoding="async"></span></span></div></div>
-<div class="row"><span class="pm num i4">04</span><span class="title">Sort and filter by tag</span><div class="body i4"><span>Tag sessions and climbs however you like, then sort and filter the log and the trends by them. Indoor, outdoor, a board, a project, a gym.<span class="row-shot"><img src="assets/img/filter-by-tag.png" alt="Filter by tag" loading="lazy" decoding="async"></span></span></div></div>
-<div class="row"><span class="pm num i5">05</span><span class="title">Sync on Strava</span><div class="body i5"><span>Each logged session becomes one Rock Climbing activity with duration, sends, attempts and grades filled in. Strava sync is never paywalled.<span class="row-shot"><img src="assets/img/view-on-strava.png" alt="View on Strava" loading="lazy" decoding="async"></span></span></div></div>
-</div>
-<div class="phone">
-<div class="shot i1"><img src="assets/img/log-a-session.png" alt="Log a session"></div>
-<div class="shot i2"><img src="assets/img/session-breakdown.png" alt="Session breakdown"></div>
-<div class="shot i3"><img src="assets/img/trends.png" alt="Trends"></div>
-<div class="shot i4"><img src="assets/img/filter-by-tag.png" alt="Filter by tag"></div>
-<div class="shot i5"><img src="assets/img/view-on-strava.png" alt="View on Strava"></div>
-</div>
-</div>
+      /* sendtally */
+      .st {
+        background: #403f4c;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        color: rgba(238, 211, 248, 0.88);
+      }
+      .pm {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .st .pm {
+        color: #f9dc5c;
+      }
+      .st h2 {
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-size: clamp(2.5rem, 4.8vw, 4rem);
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        color: #fff;
+      }
+      .st h3:not(.pm),
+      .st h4 {
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: #fff;
+      }
+      .st h3:not(.pm) {
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+        line-height: 1.05;
+      }
+      .st h4 {
+        font-size: 1.375rem;
+        line-height: 1.1;
+      }
+      .st .lead {
+        max-width: 38ch;
+        font-size: 1.125rem;
+        line-height: 1.55;
+      }
+      .st .links a {
+        color: #fff;
+        border-color: rgba(238, 211, 248, 0.35);
+      }
+      .st .links a:hover {
+        border-color: #fff;
+      }
+      .st .links a.pri {
+        color: #403f4c;
+        background: #f9dc5c;
+        border-color: #f9dc5c;
+      }
+      .st .links a:focus-visible,
+      .st .facts a:focus-visible {
+        outline-color: #f9dc5c;
+      }
+      .st .story a {
+        color: #f9dc5c;
+      }
+      .phones {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.6rem, 1.4vw, 1rem);
+        align-items: start;
+      }
+      .phones div {
+        overflow: hidden;
+        border: 1px solid rgba(238, 211, 248, 0.25);
+        border-radius: clamp(12px, 1.8vw, 22px);
+        background: #35343f;
+        box-shadow: 0 24px 60px rgba(20, 19, 26, 0.4);
+      }
+      .phones div:nth-child(2) {
+        margin-top: 2rem;
+      }
+      .phones img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .st .stack div,
+      .st .lens > div,
+      .st .facts {
+        border-color: rgba(238, 211, 248, 0.18);
+      }
+      .st .stack dd {
+        color: #fff;
+      }
+      .st .built article {
+        background: #35343f;
+        box-shadow: inset 0 0 0 1px rgba(238, 211, 248, 0.14);
+      }
+      .st .facts dd {
+        color: #fff;
+      }
+      .st .facts a {
+        color: #f9dc5c;
+      }
 
-<div class="feat">
-<h3>Sendtally features:</h3>
-<dl>
-<div class="d"><dt class="pm">Kept per climb</dt><dd>Grade in V-scale or Font, send or attempt, tries, and the climb’s name if you give it one.</dd></div>
-<div class="d"><dt class="pm">Effort</dt><dd>Every session scored 1 to 10 against your own rolling eight weeks. Set it yourself or leave it on auto.</dd></div>
-<div class="d"><dt class="pm">Trends</dt><dd>Volume, grade pyramid, hardest send, flash rate and average grade, weekly or all-time. The membership half, five dollars a month, which is what pays for the server.</dd></div>
-<div class="d"><dt class="pm">Strava</dt><dd>Optional and free for everyone. One Rock Climbing activity per session, fingerprinted so it never doubles up.</dd></div>
-<div class="d"><dt class="pm">Imports</dt><dd>None. Sessions are entered by you. sendtally does not import data from board apps or any other third party.</dd></div>
-<div class="d"><dt class="pm">Platforms</dt><dd>Web, iOS and Android. The same account and the same log on all three.</dd></div>
-<div class="d"><dt class="pm">Leaving</dt><dd>Delete your account and every session and token goes with it the same day.</dd></div>
-</dl>
-</div>
-</div></section>
+      /* Build figures, shared by both case studies. Each row sets a card's text beside
+   a drawn figure, sides alternating. Each brand sets the variables below, and the
+   accent marks what a figure is about. */
+      .st {
+        --fx-bg: #35343f;
+        --fx-edge: rgba(238, 211, 248, 0.14);
+        --fx-node: #403f4c;
+        --fx-t1: #fff;
+        --fx-t2: rgba(238, 211, 248, 0.88);
+        --fx-t3: rgba(238, 211, 248, 0.64);
+        --fx-ln: rgba(238, 211, 248, 0.2);
+        --fx-wire: rgba(238, 211, 248, 0.55);
+        --fx-hl: #f9dc5c;
+        --fx-hlt: #f9dc5c;
+        --fx-on: #403f4c;
+        --fx-lf: "IBM Plex Mono", ui-monospace, monospace;
+        --fx-cf: "IBM Plex Mono", ui-monospace, monospace;
+        --fx-lw: 500;
+      }
+      .cc {
+        --fx-bg: #fff;
+        --fx-edge: #dcdee0;
+        --fx-node: #f3f5f7;
+        --fx-t1: #1d2025;
+        --fx-t2: #414952;
+        --fx-t3: #5c6670;
+        --fx-ln: #dcdee0;
+        --fx-wire: #8a949e;
+        --fx-hl: #0096e0;
+        --fx-hlt: #005485;
+        --fx-on: #fff;
+        --fx-lf: "Source Sans 3", system-ui, sans-serif;
+        --fx-cf: "Geist Mono", ui-monospace, monospace;
+        --fx-lw: 700;
+      }
+      .fkey {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: -0.5rem 0 1.5rem;
+        font-size: 0.9375rem;
+        color: var(--fx-t3);
+      }
+      .fkey i {
+        flex: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        background: var(--fx-hl);
+      }
+      .frow {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(1.5rem, 5vw, 4.5rem);
+        align-items: center;
+        padding: clamp(2.25rem, 4.5vw, 3.75rem) 0;
+        border-top: 1px solid var(--fx-ln);
+      }
+      .frow:nth-child(odd) {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      }
+      .frow:nth-child(odd) .ftxt {
+        order: 2;
+      }
+      .ftxt {
+        display: grid;
+        align-content: start;
+        gap: 0.75rem;
+      }
+      .cs .ftxt h4 {
+        font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+        text-wrap: balance;
+      }
+      .ftxt p {
+        max-width: 52ch;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+      }
+      .frow figure,
+      figure.wide {
+        display: grid;
+        gap: 0.875rem;
+        min-width: 0;
+        margin: 0;
+      }
+      .frow figcaption,
+      .wide figcaption {
+        max-width: 62ch;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--fx-t3);
+      }
+      .fx {
+        min-width: 0;
+        padding: clamp(14px, 2.2vw, 24px);
+        border-radius: 20px;
+        background: var(--fx-bg);
+        box-shadow: inset 0 0 0 1px var(--fx-edge);
+      }
+      .fx .lbl {
+        display: block;
+        font-family: var(--fx-lf);
+        font-size: 0.6875rem;
+        font-weight: var(--fx-lw);
+        line-height: 1.3;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--fx-t3);
+      }
+      .fx .node {
+        min-width: 0;
+        padding: 12px 14px;
+        border: 1px solid var(--fx-ln);
+        border-radius: 14px;
+        background: var(--fx-node);
+      }
+      .fx .node.g {
+        border-color: var(--fx-hl);
+      }
+      .fx .node b {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--fx-t1);
+      }
+      .fx .node small {
+        display: block;
+        font-size: 0.78rem;
+        line-height: 1.4;
+        color: var(--fx-t2);
+      }
+      .fx .node code {
+        display: block;
+        font-family: var(--fx-cf);
+        font-size: 0.72rem;
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--fx-hlt);
+        overflow-wrap: anywhere;
+      }
+      .fx .node .lbl {
+        margin-bottom: 4px;
+      }
+      .fx .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .fx .chip {
+        padding: 5px 7px;
+        border: 1px solid var(--fx-ln);
+        border-radius: 6px;
+        font-family: var(--fx-cf);
+        font-size: 0.6875rem;
+        font-weight: 500;
+        line-height: 1;
+        color: var(--fx-t2);
+      }
+      .fx .chip.g {
+        border-color: var(--fx-hl);
+        color: var(--fx-hlt);
+      }
+      .fx .cols {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 12px;
+      }
+      .fx .cols3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 10px;
+      }
+      /* Matches the dashed boundary's border and padding, so lines that cross it stay straight. */
+      .fx .outer {
+        padding: 0 13.5px;
+      }
+      .fx .low {
+        align-self: end;
+      }
+      .fx .wire {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 0;
+        color: var(--fx-wire);
+      }
+      .fx .wire::before {
+        content: "";
+        flex: 1 0 10px;
+        width: 1.5px;
+        background: currentColor;
+      }
+      .fx .wire::after {
+        content: "";
+        flex: none;
+        width: 9px;
+        height: 16px;
+        background: currentColor;
+        clip-path: polygon(
+          41% 0,
+          59% 0,
+          59% 56%,
+          100% 56%,
+          50% 100%,
+          0 56%,
+          41% 56%
+        );
+      }
+      .fx .wire.thru::after {
+        width: 1.5px;
+        height: 10px;
+        clip-path: none;
+      }
+      .fx .wire span {
+        padding: 3px 4px;
+        font-family: var(--fx-lf);
+        font-size: 0.6875rem;
+        font-weight: var(--fx-lw);
+        line-height: 1.25;
+        text-align: center;
+        color: var(--fx-t3);
+      }
+      .fx .wire.g {
+        color: var(--fx-hl);
+      }
+      .fx .wire.g span {
+        color: var(--fx-hlt);
+      }
+      .fx .pass {
+        justify-self: center;
+        width: 1.5px;
+        background: var(--fx-hl);
+      }
+      .fx .bound {
+        position: relative;
+        padding: 0 12px 12px;
+        border: 1.5px dashed var(--fx-ln);
+        border-radius: 18px;
+      }
+      .fx .bound.pad {
+        padding-top: 18px;
+      }
+      .fx .bound.pad > .lbl {
+        left: 14px;
+        transform: none;
+      }
+      .fx .bound > .lbl {
+        position: absolute;
+        top: -0.6em;
+        left: 50%;
+        padding: 0 8px;
+        background: var(--fx-bg);
+        white-space: nowrap;
+        transform: translateX(-50%);
+      }
+      .fx .tok {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 12px 16px;
+        align-items: center;
+        margin: 8px 0 0;
+      }
+      .fx .tok dd {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 8px 16px;
+        margin: 0;
+      }
+      .fx .tok .sw {
+        align-items: center;
+        gap: 8px;
+      }
+      .fx .sw i {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        box-shadow: inset 0 0 0 1px var(--fx-ln);
+      }
+      .fx .sw i.on {
+        outline: 2px solid var(--fx-hl);
+        outline-offset: 2px;
+      }
+      .fx .ty span,
+      .fx .sh span {
+        display: grid;
+        gap: 2px;
+        font-family: var(--fx-cf);
+        font-size: 0.66rem;
+        line-height: 1.2;
+        color: var(--fx-t3);
+      }
+      .fx .ty b {
+        font-size: 1.35rem;
+        font-weight: 400;
+        line-height: 1;
+        color: var(--fx-t1);
+      }
+      .fx .sh i {
+        width: 24px;
+        height: 24px;
+        border: solid var(--fx-t2);
+        border-width: 2px 0 0 2px;
+        border-top-left-radius: var(--r);
+      }
+      .fx .frame {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow: hidden;
+        background: #f7f6f3;
+        color: #403f4c;
+      }
+      .fx .frame.web {
+        border-radius: 10px;
+      }
+      .fx .frame.phone {
+        border: 5px solid #22212a;
+        border-radius: 24px;
+      }
+      .fx .dots {
+        display: flex;
+        gap: 4px;
+        padding: 7px 9px;
+        border-bottom: 1px solid rgba(64, 63, 76, 0.22);
+      }
+      .fx .dots i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(64, 63, 76, 0.22);
+      }
+      .fx .notch {
+        align-self: center;
+        width: 34%;
+        height: 9px;
+        border-radius: 0 0 8px 8px;
+        background: #22212a;
+      }
+      .fx .dlg {
+        display: grid;
+        gap: 4px;
+        width: calc(100% - 20px);
+        max-width: 230px;
+        margin: 14px auto;
+        padding: 12px;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgba(64, 63, 76, 0.22);
+      }
+      .fx .dlg strong {
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .fx .dlg > span {
+        font-size: 0.72rem;
+        line-height: 1.35;
+        color: rgba(64, 63, 76, 0.72);
+      }
+      .fx .dlg div {
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .fx .dlg div span {
+        flex: 1;
+        padding: 8px 4px;
+        border-radius: 10px;
+        box-shadow: inset 0 0 0 1px rgba(64, 63, 76, 0.22);
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1;
+        text-align: center;
+      }
+      .fx .dlg div .del {
+        background: #c4303d;
+        box-shadow: none;
+        color: #fff;
+      }
+      .fx .devs {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      .fx .devs i {
+        width: 13px;
+        height: 23px;
+        border: 1.5px solid var(--fx-t2);
+        border-radius: 4px;
+      }
+      .fx .devs .web {
+        width: 30px;
+        height: 21px;
+        border-top-width: 5px;
+        border-radius: 3px;
+      }
+      .fx .scale,
+      .fx .tools,
+      .fx .rng {
+        display: grid;
+        gap: 8px;
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid var(--fx-ln);
+      }
+      .fx .tools {
+        gap: 12px;
+      }
+      .fx .tools .chips {
+        margin-top: 6px;
+      }
+      .fx .tools .del .chip {
+        border-color: #e84855;
+      }
+      .fx .bar {
+        display: flex;
+        gap: 2px;
+        height: 30px;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+      .fx .bar span {
+        display: grid;
+        place-items: center;
+        flex: 0 1 0;
+        min-width: 0;
+        overflow: hidden;
+        background: var(--fx-node);
+        font-family: var(--fx-cf);
+        font-size: 0.6875rem;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+        color: var(--fx-t2);
+      }
+      .fx .bar .shared {
+        background: var(--fx-hl);
+        color: var(--fx-on);
+      }
+      .fx .api {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 16px;
+      }
+      .fx .code {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border: 1px solid var(--fx-ln);
+        border-radius: 12px;
+        background: var(--fx-node);
+        font-family: var(--fx-cf);
+        font-size: 0.72rem;
+        line-height: 1.65;
+        color: var(--fx-t2);
+        overflow-wrap: anywhere;
+      }
+      .fx .code b {
+        font-weight: 500;
+        color: var(--fx-hlt);
+      }
+      .fx .code i {
+        font-style: normal;
+        color: var(--fx-t3);
+      }
+      .fx .chat {
+        display: grid;
+        gap: 8px;
+      }
+      .fx .chat p {
+        padding: 8px 10px;
+        border-radius: 12px;
+        font-size: 0.78rem;
+        line-height: 1.4;
+      }
+      .fx .chat .ask {
+        border-bottom-right-radius: 4px;
+        background: rgba(238, 211, 248, 0.13);
+        color: #fff;
+      }
+      .fx .chat .rep {
+        border: 1px solid var(--fx-ln);
+        border-bottom-left-radius: 4px;
+      }
+      .fx .chat .call {
+        padding: 0 2px;
+        font-family: var(--fx-cf);
+        font-size: 0.6875rem;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--fx-t3);
+      }
+      .fx .gates {
+        margin: 8px 0 0;
+        padding-left: 1.1em;
+        font-size: 0.75rem;
+        line-height: 1.45;
+        color: var(--fx-t2);
+      }
+      .fx .gates li::marker {
+        color: var(--fx-hl);
+      }
+      .fx .stackv {
+        display: grid;
+        gap: 10px;
+      }
 
-<footer><div class="wrap">
-<svg viewBox="0 0 300 48" width="163" height="26" role="img" aria-label="Chalk &amp; Circuits"><g transform="translate(0 3) scale(.875)" fill="none" stroke-linecap="round" stroke-width="3.9"><path d="M36.73 11.27A18 18 0 1 0 36.73 36.73" stroke="#F8F5EB"></path><path d="M29.45 16.22A9.5 9.5 0 1 0 29.45 31.78" stroke="#E07A5F"></path></g><rect x="22.4" y="22.4" width="3.2" height="3.2" rx=".6" fill="#F8F5EB"></rect><text x="57" y="33" fill="#F8F5EB" font-family="'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="600" font-size="26.5" letter-spacing="-.7">Chalk <tspan fill="#E07A5F">&amp;</tspan> Circuits</text></svg>
-<span class="meta"><span>Chalk &amp; Circuits LLC - 2026</span><span>sendtally · not affiliated with Strava</span></span>
-</div></footer>
+      /* The receipt import section: Car Calculus's own deep blue, full width. */
+      .deep {
+        --fx-bg: hsl(207, 100%, 17%);
+        --fx-edge: hsla(200, 95%, 88%, 0.14);
+        --fx-node: hsl(206, 100%, 22%);
+        --fx-t1: #fff;
+        --fx-t2: hsl(200, 95%, 88%);
+        --fx-t3: hsla(200, 95%, 88%, 0.72);
+        --fx-ln: hsla(200, 95%, 88%, 0.24);
+        --fx-wire: hsla(200, 95%, 88%, 0.6);
+        --fx-hl: hsl(200, 90%, 68%);
+        --fx-hlt: hsl(200, 90%, 68%);
+        --fx-on: hsl(208, 100%, 13%);
+        margin-top: 4.5rem;
+        padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+        background: hsl(208, 100%, 13%);
+        color: hsl(200, 95%, 88%);
+      }
+      .cc .deep h3:not(.cm),
+      .cc .deep h4 {
+        color: #fff;
+      }
+      .cc .deep .cm {
+        color: hsl(200, 90%, 68%);
+      }
+      .deep-head {
+        display: grid;
+        gap: 1.1rem;
+        margin-bottom: 2.5rem;
+      }
+      .cc .deep-head h3 {
+        max-width: 20ch;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.02;
+      }
+      .deep-head p {
+        max-width: 62ch;
+        font-size: 1.1875rem;
+        line-height: 1.55;
+      }
+      .deep-head .status {
+        justify-self: start;
+        max-width: 62ch;
+        padding: 0.7rem 1rem;
+        border: 1px solid var(--fx-ln);
+        border-radius: 12px;
+        font-size: 1rem;
+        line-height: 1.45;
+      }
+      .deep-head .status b {
+        color: #fff;
+      }
+      .deep .frows {
+        margin-top: 2.5rem;
+      }
+      .cc .deep .lens > div,
+      .cc .deep .facts {
+        border-color: var(--fx-ln);
+      }
+      .deep .lens {
+        margin-top: 1.5rem;
+      }
+      .cc .deep .facts dd {
+        color: #fff;
+      }
+      .fx .sortfig {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 8fr);
+        gap: 1.25rem;
+        align-items: center;
+      }
+      .fx .pile,
+      .fx .recs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        margin-top: 12px;
+      }
+      .fx .pile i,
+      .fx .rec i {
+        flex: none;
+        width: 18px;
+        height: 24px;
+        border-radius: 2px;
+        background:
+          repeating-linear-gradient(
+              to bottom,
+              hsla(208, 100%, 13%, 0.32) 0 1px,
+              transparent 1px 4px
+            )
+            3px 4px / 12px 13px no-repeat,
+          hsl(200, 95%, 92%);
+      }
+      .fx .pile i:nth-child(3n + 1) {
+        transform: rotate(-6deg);
+      }
+      .fx .pile i:nth-child(4n + 2) {
+        transform: rotate(5deg) translateY(2px);
+      }
+      .fx .pile i:nth-child(7n) {
+        transform: rotate(11deg);
+      }
+      .fx .rec {
+        display: flex;
+        gap: 3px;
+        padding: 5px;
+        border: 1.5px solid var(--fx-hl);
+        border-radius: 8px;
+      }
+      .fx .rec.aside {
+        border-style: dashed;
+        border-color: var(--fx-wire);
+      }
+      .fx .rec.aside i {
+        opacity: 0.45;
+      }
+      .fx .mid {
+        display: grid;
+        gap: 8px;
+        text-align: center;
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        color: var(--fx-t2);
+      }
+      .fx .go {
+        display: block;
+        height: 10px;
+        background: var(--fx-hl);
+        clip-path: polygon(
+          0 40%,
+          calc(100% - 9px) 40%,
+          calc(100% - 9px) 0,
+          100% 50%,
+          calc(100% - 9px) 100%,
+          calc(100% - 9px) 60%,
+          0 60%
+        );
+      }
+      .fx .steps {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 1.25rem 0.875rem;
+        margin: 1.5rem 0 0;
+        padding: 1.25rem 0 0;
+        border-top: 1px solid var(--fx-ln);
+        list-style: none;
+        counter-reset: step;
+      }
+      .fx .steps li {
+        display: grid;
+        align-content: start;
+        gap: 3px;
+        counter-increment: step;
+      }
+      .fx .steps li::before {
+        content: counter(step);
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        margin-bottom: 5px;
+        border-radius: 50%;
+        background: var(--fx-hl);
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--fx-on);
+      }
+      .fx .steps b {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--fx-t1);
+      }
+      .fx .steps small {
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        color: var(--fx-t2);
+      }
+      .fx .cols:has(> .paper) {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0 14px;
+      }
+      .fx .paper {
+        position: relative;
+        width: clamp(6.5rem, 22vw, 9rem);
+        align-self: center;
+        aspect-ratio: 3 / 4;
+        border-radius: 6px;
+        background:
+          repeating-linear-gradient(
+              to bottom,
+              hsla(208, 100%, 13%, 0.22) 0 2px,
+              transparent 2px 11px
+            )
+            12% 40% / 76% 52% no-repeat,
+          hsl(200, 95%, 94%);
+      }
+      .fx .paper::before {
+        content: "";
+        position: absolute;
+        inset: 8% 12% auto;
+        height: 16%;
+        background:
+          linear-gradient(hsla(208, 100%, 13%, 0.5) 0 0) 0 0 / 46% 30% no-repeat,
+          linear-gradient(hsla(208, 100%, 13%, 0.28) 0 0) 0 70% / 70% 16%
+            no-repeat,
+          linear-gradient(hsla(208, 100%, 13%, 0.28) 0 0) 100% 0 / 28% 16%
+            no-repeat;
+      }
+      .fx .paper::after {
+        content: "closer view";
+        position: absolute;
+        inset: 0 0 auto;
+        display: grid;
+        place-items: end center;
+        height: 33.3%;
+        padding-bottom: 3px;
+        border: 2px solid hsl(200, 100%, 44%);
+        border-radius: 6px 6px 0 0;
+        font-size: 0.625rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: hsl(202, 100%, 26%);
+      }
+      .fx .scroll {
+        overflow-x: auto;
+      }
+      .fx table {
+        width: 100%;
+        min-width: 27rem;
+        border-collapse: collapse;
+        font-size: 0.8125rem;
+        line-height: 1.3;
+        font-variant-numeric: tabular-nums;
+      }
+      .fx th,
+      .fx td {
+        padding: 8px;
+        border-bottom: 1px solid var(--fx-ln);
+        text-align: left;
+        vertical-align: top;
+        font-weight: 400;
+        color: var(--fx-t2);
+      }
+      .fx thead th {
+        font-family: var(--fx-lf);
+        font-size: 0.6875rem;
+        font-weight: var(--fx-lw);
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--fx-t3);
+      }
+      .fx .pick {
+        background: var(--fx-node);
+        font-weight: 600;
+        color: var(--fx-t1);
+      }
+      .fx thead .pick {
+        color: var(--fx-hlt);
+      }
+      .fx td.met::before,
+      .fx td.miss::before,
+      .fx .dotkey i {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 6px;
+        border-radius: 50%;
+        background: var(--fx-hl);
+      }
+      .fx td.miss::before,
+      .fx .dotkey i + i {
+        background: none;
+        box-shadow: inset 0 0 0 1.5px var(--fx-t3);
+      }
+      .fx .dotkey {
+        margin-top: 8px;
+        font-size: 0.75rem;
+        color: var(--fx-t3);
+      }
+      .fx .dotkey i + i {
+        margin-left: 12px;
+      }
+      .fx .rrow {
+        display: grid;
+        grid-template-columns: 5.5rem minmax(0, 1fr) 4.25rem;
+        gap: 10px;
+        align-items: center;
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+        color: var(--fx-t2);
+      }
+      .fx .track {
+        position: relative;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--fx-node);
+      }
+      /* The bar of 3 questions, on a 0 to 30 scale. */
+      .fx .rng .track::before {
+        content: "";
+        position: absolute;
+        top: -4px;
+        bottom: -4px;
+        left: 10%;
+        border-left: 1.5px dashed var(--fx-hl);
+      }
+      .fx .track i {
+        position: absolute;
+        top: 0;
+        min-width: 5px;
+        height: 100%;
+        border-radius: 4px;
+        background: var(--fx-t3);
+      }
+      .fx .track i.pt {
+        width: 8px;
+        background: var(--fx-hl);
+        transform: translateX(-50%);
+      }
+      .fx .nl {
+        display: grid;
+        gap: 6px;
+        margin-top: 14px;
+        padding: 12px 14px;
+        border: 1px solid var(--fx-ln);
+        border-radius: 14px;
+      }
+      /* Image tokens on a 0 to 2,400 scale: the check fails left of 1,650. */
+      .fx .nl .track {
+        height: 12px;
+        margin-top: 4px;
+        background: linear-gradient(
+          to right,
+          var(--fx-node) 68.75%,
+          transparent 68.75%
+        );
+        box-shadow: inset 0 0 0 1px var(--fx-ln);
+      }
+      .fx .nl .track b {
+        position: absolute;
+        top: -4px;
+        bottom: -4px;
+        left: 68.75%;
+        border-left: 2px solid var(--fx-hl);
+      }
+      .fx .nl .track i.ok {
+        background: var(--fx-hl);
+      }
+      .fx .nlab {
+        display: grid;
+        grid-template-columns: 48% minmax(0, 1fr) auto;
+        gap: 8px;
+        font-size: 0.75rem;
+        line-height: 1.35;
+        font-variant-numeric: tabular-nums;
+        color: var(--fx-t2);
+      }
+      .fx .nlab span:nth-child(1) {
+        text-align: right;
+      }
+      .fx .nlab span:nth-child(2) {
+        text-align: center;
+      }
+      .fx .nlab span:nth-child(3) {
+        text-align: right;
+      }
+      .fx .nlab b {
+        display: block;
+        font-weight: 600;
+        color: var(--fx-t1);
+      }
+      @media (min-width: 981px) {
+        .duo {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 980px) {
+        .frow,
+        .frow:nth-child(odd) {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .frow:nth-child(odd) .ftxt {
+          order: 0;
+        }
+        .fx .sortfig {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .fx .go {
+          width: 10px;
+          height: 28px;
+          margin: 0 auto;
+          clip-path: polygon(
+            40% 0,
+            60% 0,
+            60% calc(100% - 9px),
+            100% calc(100% - 9px),
+            50% 100%,
+            0 calc(100% - 9px),
+            40% calc(100% - 9px)
+          );
+        }
+        .fx .steps {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 720px) {
+        .fx .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .deep {
+          margin-top: 3.5rem;
+        }
+      }
 
+      /* Car Calculus */
+      .cc {
+        background: #f3f5f7;
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        color: #5c6670;
+      }
+      .cm {
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #005485;
+      }
+      .cc h2 {
+        font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+        line-height: 1;
+      }
+      .cc h3:not(.cm),
+      .cc h4 {
+        font-family: "Poppins", system-ui, sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: #1d2025;
+      }
+      .cc h3:not(.cm) {
+        font-size: clamp(1.625rem, 2.8vw, 2.125rem);
+        line-height: 1.1;
+      }
+      .cc h4 {
+        font-size: 1.1875rem;
+        line-height: 1.2;
+      }
+      .cc .lead {
+        max-width: 38ch;
+        font-size: 1.1875rem;
+        line-height: 1.5;
+      }
+      .cc .links a {
+        font-weight: 600;
+        color: #005485;
+        background: #fff;
+        border-color: #dcdee0;
+      }
+      .cc .links a:hover {
+        border-color: #005485;
+      }
+      .cc .links a.pri {
+        color: #fff;
+        background: #005485;
+        border-color: #005485;
+      }
+      .cc a:focus-visible {
+        outline-color: #0096e0;
+      }
+      .browser {
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .browser-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 11px 14px;
+        border-bottom: 1px solid #dcdee0;
+        background: #f9fafa;
+      }
+      .browser-bar i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #dcdee0;
+      }
+      .browser-bar span {
+        margin-left: 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.8125rem;
+        color: #5c6670;
+      }
+      .browser img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1/0.86;
+        object-fit: cover;
+        object-position: top;
+      }
+      .browser {
+        background: #fff;
+        box-shadow:
+          0 0 0 1px #dcdee0,
+          0 18px 44px rgba(0, 35, 66, 0.08);
+      }
+      .cc .stack div,
+      .cc .lens > div,
+      .cc .facts {
+        border-color: #dcdee0;
+      }
+      .cc .stack dd {
+        color: #1d2025;
+      }
+      .cc .built article {
+        background: #fff;
+        box-shadow: 0 0 0 1px #dcdee0;
+      }
+      .cc .built p {
+        font-size: 1.0625rem;
+        line-height: 1.5;
+      }
+      .cc .pt p {
+        font-size: 1.0625rem;
+        line-height: 1.5;
+      }
+      .cc .facts dd {
+        color: #1d2025;
+      }
+      .curve {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-top: 0.75rem;
+        overflow: visible;
+      }
+      .curve text {
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+      }
 
-<script>
-// Progressive enhancement for the feature list, and only where it means
-// something. Above 720px the list sits beside one phone, so disclosing a
-// feature is what points the phone at it; each heading becomes a button, and
-// the first choice stops the 26s loop for good. Below that the layout stacks,
-// every feature already shows its own screenshot, and there is nothing left to
-// disclose - so no buttons are built, and a viewport that crosses the boundary
-// gains or loses them.
-(() => {
-  const show = document.querySelector(".show");
-  if (!show) return;
+      /* How the work gets done */
+      .how {
+        padding: 5.5rem 0 6rem;
+      }
+      .how h2 {
+        margin-top: 1.25rem;
+        max-width: 18ch;
+        font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        color: #202234;
+      }
+      .habits {
+        margin: 3.5rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 clamp(1.5rem, 3vw, 2.75rem);
+      }
+      .habits li {
+        display: grid;
+        align-content: start;
+        gap: 0.6rem;
+        padding: 1.75rem 0 2rem;
+        border-top: 1px solid rgba(61, 64, 91, 0.14);
+      }
+      .habits h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        color: #202234;
+      }
+      .habits p {
+        max-width: 50ch;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        color: #565979;
+      }
+      .agents {
+        margin-top: 4.5rem;
+        padding: clamp(1.5rem, 4vw, 3.5rem);
+        border-radius: 24px;
+        background: #202234;
+        color: rgba(248, 245, 235, 0.72);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: start;
+      }
+      .agents > div {
+        display: grid;
+        gap: 1.25rem;
+      }
+      .agents .mono {
+        color: rgba(248, 245, 235, 0.6);
+      }
+      .agents h3 {
+        max-width: 14ch;
+        font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: #f8f5eb;
+      }
+      .agents p {
+        font-size: 1.0625rem;
+        line-height: 1.6;
+      }
+      .rules {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+      }
+      .rules li {
+        display: grid;
+        gap: 0.5rem;
+        padding: 1.25rem 0;
+        border-top: 1px solid rgba(248, 245, 235, 0.14);
+      }
+      .rules li:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+      .rules q {
+        quotes: none;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        color: #f8f5eb;
+      }
+      .rules q::before {
+        content: "";
+        display: inline-block;
+        width: 5px;
+        height: 5px;
+        margin: 0 0.7em 0.15em 0;
+        border-radius: 50%;
+        background: #e07a5f;
+      }
+      .rules cite {
+        display: block;
+        margin-top: 0.25rem;
+        font-style: normal;
+        font-size: 0.6875rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(248, 245, 235, 0.5);
+      }
+      .rules p {
+        font-size: 1rem;
+        line-height: 1.55;
+      }
 
-  const rows = [...show.querySelectorAll(".row")];
-  const shots = [...show.querySelectorAll(".shot")];
-  if (rows.length === 0) return;
+      footer {
+        background-color: #202234;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(248, 245, 235, 0.05) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(248, 245, 235, 0.05) 1px,
+            transparent 1px
+          );
+        background-size: 64px 64px;
+        color: rgba(248, 245, 235, 0.72);
+      }
+      footer .wrap {
+        padding-top: 5.5rem;
+        padding-bottom: 2.5rem;
+        display: grid;
+        gap: 1.25rem;
+      }
+      .contact {
+        display: grid;
+        grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+        gap: clamp(2rem, 5vw, 4.5rem);
+        align-items: center;
+        margin-bottom: 4rem;
+      }
+      .contact img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        object-position: 62% 38%;
+        border-radius: 20px;
+      }
+      .contact > div {
+        display: grid;
+        gap: 1.25rem;
+        justify-items: start;
+      }
+      .contact .mono {
+        color: rgba(248, 245, 235, 0.6);
+      }
+      .contact h2 {
+        max-width: 16ch;
+        font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        color: #f8f5eb;
+      }
+      .contact p {
+        max-width: 48ch;
+        font-size: 1.125rem;
+        line-height: 1.6;
+      }
+      footer .links a {
+        color: #f8f5eb;
+        border-color: rgba(248, 245, 235, 0.3);
+      }
+      footer .links a:hover {
+        border-color: #f8f5eb;
+      }
+      footer .links a.pri {
+        color: #202234;
+        background: #f8f5eb;
+        border-color: #f8f5eb;
+      }
+      footer .links a.mail {
+        text-transform: none;
+        letter-spacing: 0.02em;
+      }
+      footer .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        padding-top: 2rem;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.8125rem;
+        color: rgba(248, 245, 235, 0.5);
+      }
 
-  const beside = matchMedia("(min-width: 721px)");
-  let buttons = [];
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .card {
+          transition: none;
+        }
+      }
+      @media (max-width: 980px) {
+        nav a:not(.cta) {
+          display: none;
+        }
+        .card-kind {
+          order: -1;
+          flex-basis: 100%;
+          margin: 0 0 0.25rem;
+        }
+        .two,
+        .lens,
+        .habits,
+        .agents,
+        .stack {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .built {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .lens {
+          gap: 2.5rem;
+        }
+        .facts {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .facts div:nth-child(n + 4) {
+          margin-top: 1.25rem;
+          border-top: 1px solid;
+          border-color: inherit;
+        }
+      }
+      @media (max-width: 720px) {
+        .index {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .card-what {
+          min-height: 0;
+        }
+        .tally {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .tally div:nth-child(n + 3) {
+          margin-top: 1.25rem;
+          border-top: 1px solid rgba(61, 64, 91, 0.14);
+        }
+        .cs,
+        .how {
+          padding: 4rem 0 4.5rem;
+        }
+        .cs-head {
+          margin-bottom: 2.5rem;
+        }
+        .contact {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .built {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .facts div:nth-child(n + 3) {
+          margin-top: 1.25rem;
+          border-top: 1px solid;
+          border-color: inherit;
+        }
+        .stack div {
+          grid-template-columns: 9rem minmax(0, 1fr);
+        }
+        .contact img {
+          width: min(220px, 60vw);
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap">
+        <a href="#top" aria-label="Chalk &amp; Circuits, back to top"
+          ><svg viewBox="0 0 300 48" width="200" height="32" aria-hidden="true">
+            <g
+              transform="translate(0 3) scale(.875)"
+              fill="none"
+              stroke-linecap="round"
+              stroke-width="3.9"
+            >
+              <path
+                d="M36.73 11.27A18 18 0 1 0 36.73 36.73"
+                stroke="#3D405B"
+              ></path>
+              <path
+                d="M29.45 16.22A9.5 9.5 0 1 0 29.45 31.78"
+                stroke="#E07A5F"
+              ></path>
+            </g>
+            <rect
+              x="22.4"
+              y="22.4"
+              width="3.2"
+              height="3.2"
+              rx=".6"
+              fill="#3D405B"
+            ></rect>
+            <text
+              x="57"
+              y="33"
+              fill="#3D405B"
+              font-family="'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif"
+              font-weight="600"
+              font-size="26.5"
+              letter-spacing="-.7"
+            >
+              Chalk
+              <tspan fill="#E07A5F">&amp;</tspan>
+              Circuits
+            </text>
+          </svg></a
+        >
+        <nav class="mono" aria-label="Sections">
+          <a href="#sendtally">sendtally</a
+          ><a href="#carcalculus">Car Calculus</a><a href="#how">How I build</a
+          ><a class="cta" href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
 
-  const openFeature = (index) => {
-    // Belt and braces. Selecting a feature hides the other four, which is the
-    // right trade beside the phone and the wrong one stacked, where hiding
-    // them takes four screenshots off the page. If a button ever outlives the
-    // width it was built for, it does nothing rather than something harmful.
-    if (!beside.matches) return;
-    show.classList.add("is-interactive");
-    rows.forEach((row, i) => row.classList.toggle("is-open", i === index));
-    shots.forEach((shot, i) => shot.classList.toggle("is-open", i === index));
-    buttons.forEach((button, i) => {
-      button.setAttribute("aria-expanded", String(i === index));
-    });
-  };
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <span class="mono eyebrow">Will Cameron · Chalk &amp; Circuits</span>
+          <h1>Software inspired by life</h1>
+          <p class="lead">
+            I’m Will. I design, build and ship my own products end to end: the
+            design system, the apps, the servers, and the pipeline that gets
+            them to people. Two are live. This is how each one is made.
+          </p>
 
-  const enhance = () => {
-    buttons = rows.map((row, i) => {
-      const body = row.querySelector(".body");
-      const button = document.createElement("button");
-      body.id = `feature-${i + 1}`;
-      button.type = "button";
-      button.className = "row-toggle";
-      button.setAttribute("aria-controls", body.id);
-      button.setAttribute("aria-expanded", "false");
-      // Number and title move inside, so the whole heading is the target
-      // rather than a separate control sitting next to it.
-      button.append(row.querySelector(".num"), row.querySelector(".title"));
-      row.prepend(button);
-      button.addEventListener("click", () => openFeature(i));
-      button.addEventListener("keydown", (event) => {
-        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
-        if (step === undefined) return;
-        event.preventDefault();
-        const nextIndex = (i + step + buttons.length) % buttons.length;
-        buttons[nextIndex].focus();
-        openFeature(nextIndex);
-      });
-      return button;
-    });
-    // With motion reduced there is no auto-advance to wait for, and the CSS
-    // fallback leaves every row open at once. Take over immediately instead.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) openFeature(0);
-  };
+          <div class="index">
+            <a class="card card-st" href="#sendtally">
+              <span class="card-top"
+                ><svg
+                  viewBox="0 0 32 32"
+                  width="32"
+                  height="32"
+                  aria-hidden="true"
+                >
+                  <rect width="32" height="32" rx="8" fill="#F9DC5C"></rect>
+                  <path
+                    d="M9.5 22.5 16 16l6.5-6.5"
+                    fill="none"
+                    stroke="#403F4C"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <circle cx="9.5" cy="22.5" r="3.1" fill="#403F4C"></circle>
+                  <circle cx="16" cy="16" r="3.1" fill="#403F4C"></circle>
+                  <circle
+                    cx="22.5"
+                    cy="9.5"
+                    r="3.1"
+                    fill="#403F4C"
+                  ></circle></svg
+                ><span class="card-name">sendtally</span
+                ><span class="pm card-kind">Case study 01</span></span
+              >
+              <span class="card-what"
+                >A climbing log and training app, on three platforms from one
+                set of shared logic.</span
+              >
+              <dl class="card-facts">
+                <div>
+                  <dt class="pm">Platforms</dt>
+                  <dd>Web, iOS, Android</dd>
+                </div>
+                <div>
+                  <dt class="pm">Runs on</dt>
+                  <dd>Expo, Cloudflare Workers, D1</dd>
+                </div>
+                <div>
+                  <dt class="pm">Shipped</dt>
+                  <dd>251 releases in 16 weeks</dd>
+                </div>
+              </dl>
+              <span class="pm card-go down">How it is built</span>
+            </a>
+            <a class="card card-cc" href="#carcalculus">
+              <span class="card-top"
+                ><svg
+                  viewBox="0 0 512 512"
+                  width="32"
+                  height="32"
+                  aria-hidden="true"
+                >
+                  <rect width="512" height="512" rx="112.64" fill="#fff"></rect>
+                  <rect
+                    x="3.072"
+                    y="3.072"
+                    width="505.856"
+                    height="505.856"
+                    rx="109.57"
+                    fill="none"
+                    stroke="rgba(0,10,20,.15)"
+                    stroke-width="6.144"
+                  ></rect>
+                  <path
+                    id="cc-c"
+                    transform="translate(49.869 355.264) scale(.2816 -.2816)"
+                    d="M33 352Q33 456 78 537.5Q123 619 203.5 664.5Q284 710 386 710Q511 710 600 644Q689 578 719 464L531 464Q510 508 471.5 531Q433 554 384 554Q305 554 256 499Q207 444 207 352Q207 260 256 205Q305 150 384 150Q433 150 471.5 173Q510 196 531 240L719 240Q689 126 600 60.5Q511 -5 386 -5Q284 -5 203.5 40.5Q123 86 78 167Q33 248 33 352Z"
+                    fill="#005485"
+                  ></path>
+                  <use href="#cc-c" x="200.499" fill="#0096E0"></use></svg
+                ><span class="card-name">Car<b>Calculus</b></span
+                ><span class="cm card-kind">Case study 02</span></span
+              >
+              <span class="card-what"
+                >The true cost of owning a car, from a cost engine fed by a
+                fleet of research agents.</span
+              >
+              <dl class="card-facts">
+                <div>
+                  <dt class="cm">Platform</dt>
+                  <dd>Web, in beta</dd>
+                </div>
+                <div>
+                  <dt class="cm">Runs on</dt>
+                  <dd>Next.js, Postgres, Durable Objects</dd>
+                </div>
+                <div>
+                  <dt class="cm">Catalog</dt>
+                  <dd>129 makes, 4,514 models</dd>
+                </div>
+              </dl>
+              <span class="cm card-go down">How it is built</span>
+            </a>
+          </div>
 
-  const revert = () => {
-    // Unwrap rather than rebuild: the heading spans go back where they were.
-    buttons.forEach((button) => button.replaceWith(...button.childNodes));
-    buttons = [];
-    show.classList.remove("is-interactive");
-    rows.forEach((row) => row.classList.remove("is-open"));
-    shots.forEach((shot) => shot.classList.remove("is-open"));
-  };
+          <dl class="tally">
+            <div>
+              <dt class="mono">Products live</dt>
+              <dd>2</dd>
+            </div>
+            <div>
+              <dt class="mono">Platforms: web, iOS, Android</dt>
+              <dd>3</dd>
+            </div>
+            <div>
+              <dt class="mono">Commits since April 2026</dt>
+              <dd>2,883</dd>
+            </div>
+            <div>
+              <dt class="mono">Test files</dt>
+              <dd>1,111</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
-  const sync = () => {
-    if (beside.matches && buttons.length === 0) enhance();
-    else if (!beside.matches && buttons.length > 0) revert();
-  };
+      <section class="cs st" id="sendtally">
+        <div class="wrap">
+          <div class="cs-head">
+            <div>
+              <span class="pm">Case study 01 · web · iOS · Android</span>
+              <span class="lockup">
+                <svg
+                  viewBox="0 0 32 32"
+                  width="40"
+                  height="40"
+                  aria-hidden="true"
+                >
+                  <rect width="32" height="32" rx="8" fill="#F9DC5C"></rect>
+                  <path
+                    d="M9.5 22.5 16 16l6.5-6.5"
+                    fill="none"
+                    stroke="#403F4C"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <circle cx="9.5" cy="22.5" r="3.1" fill="#403F4C"></circle>
+                  <circle cx="16" cy="16" r="3.1" fill="#403F4C"></circle>
+                  <circle cx="22.5" cy="9.5" r="3.1" fill="#403F4C"></circle>
+                </svg>
+                <h2>sendtally</h2>
+              </span>
+              <p class="lead">
+                A climbing log and training app. One product on the web, iOS and
+                Android, built by one person.
+              </p>
+            </div>
+            <div class="links pm">
+              <a class="pri ext" href="https://sendtally.com">sendtally.com</a
+              ><a class="ext" href="https://apps.apple.com/app/id6810779919"
+                >App Store</a
+              ><a
+                class="ext"
+                href="https://play.google.com/store/apps/details?id=com.sendtally.app"
+                >Google Play</a
+              ><a class="ext" href="https://github.com/camerow/sendtally"
+                >Source</a
+              >
+            </div>
+          </div>
 
-  sync();
-  beside.addEventListener("change", sync);
-})();
-</script>
-</body></html>
+          <div class="two">
+            <div class="story">
+              <span class="pm">The brief</span>
+              <h3>Three platforms in sixteen weeks, without three codebases</h3>
+              <p>
+                I wanted my climbing and my training in one place: what I sent,
+                what I trained, and whether any of it is working.
+              </p>
+              <p>
+                The first commit was on 4 August 2026. Sixteen weeks later
+                sendtally is on the web, the App Store and Google Play in four
+                languages, with one account and one log across all three. The
+                source is public, so every claim below can be checked.
+              </p>
+            </div>
+            <div>
+              <div class="phones">
+                <div>
+                  <img
+                    src="assets/img/st-plan.webp"
+                    width="720"
+                    height="1566"
+                    alt="sendtally's Plan tab: this week, with today's workouts ready to start"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div>
+                  <img
+                    src="assets/img/st-live-tally.webp"
+                    width="720"
+                    height="1566"
+                    alt="A live session: a timer, a row of grades, and Fell and Sent buttons"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div>
+                  <img
+                    src="assets/img/st-stats-climbing.webp"
+                    width="720"
+                    height="1566"
+                    alt="The Stats tab: sends by grade as a bar chart"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="pm part">Built with</h3>
+          <dl class="stack">
+            <div>
+              <dt class="pm">Mobile</dt>
+              <dd>
+                Expo 57, React Native 0.86, Expo Router, updates over the air
+              </dd>
+            </div>
+            <div>
+              <dt class="pm">Web</dt>
+              <dd>React Router 7, rendered on Cloudflare Workers</dd>
+            </div>
+            <div>
+              <dt class="pm">Server</dt>
+              <dd>Hono on Workers, Zod, typed calls from server to client</dd>
+            </div>
+            <div>
+              <dt class="pm">Data</dt>
+              <dd>Cloudflare D1 through Drizzle, R2 for media</dd>
+            </div>
+            <div>
+              <dt class="pm">Identity</dt>
+              <dd>Clerk: email codes, Sign in with Apple, Google</dd>
+            </div>
+            <div>
+              <dt class="pm">AI</dt>
+              <dd>Model Context Protocol server, Workers AI</dd>
+            </div>
+            <div>
+              <dt class="pm">Infrastructure</dt>
+              <dd>Terraform, GitHub Actions, Doppler, PostHog</dd>
+            </div>
+            <div>
+              <dt class="pm">Quality</dt>
+              <dd>TypeScript, Vitest, Jest, Maestro, ESLint, commitlint</dd>
+            </div>
+          </dl>
+
+          <h3 class="pm part">How it is built</h3>
+          <p class="fkey">
+            <i></i>In the figures, gold marks what is written once and shared.
+          </p>
+          <div class="frows">
+            <div class="frow">
+              <div class="ftxt">
+                <span class="pm">Design system</span>
+                <h4>One set of tokens, two renderers</h4>
+                <p>
+                  Color, type, spacing and shape are tokens, carried to the web as
+                  CSS variables and to React Native as typed constants, with the
+                  same value on both. One theme, by decision. Fonts are
+                  self-hosted, and contrast ratios are written beside the colors
+                  they apply to. The rules are written down too: red is only for
+                  destructive actions.
+                </p>
+
+              </div>
+              <figure>
+                <div class="fx">
+                  <div class="node g">
+                    <span class="lbl">The token set</span>
+                    <dl class="tok">
+                      <dt class="lbl">Color</dt>
+                      <dd class="sw">
+                        <i style="background: #403f4c"></i>
+                        <i style="background: #f9dc5c"></i>
+                        <i style="background: #e84855"></i>
+                        <i class="on" style="background: #c4303d"></i>
+                        <i style="background: #3185fc"></i>
+                        <i style="background: #cc79ea"></i>
+                        <i style="background: #157f52"></i>
+                        <i style="background: #f7f6f3"></i>
+                      </dd>
+                      <dt class="lbl">Type</dt>
+                      <dd class="ty">
+                        <span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">Aa</b>display</span>
+                        <span><b>Aa</b>sans</span>
+                        <span><b style="font-family: 'IBM Plex Mono', monospace">Aa</b>mono</span>
+                      </dd>
+                      <dt class="lbl">Shape</dt>
+                      <dd class="sh">
+                        <span><i style="--r: 6px"></i>sm 6</span>
+                        <span><i style="--r: 10px"></i>control 10</span>
+                        <span><i style="--r: 14px"></i>card 14</span>
+                        <span><i style="--r: 20px"></i>panel 20</span>
+                      </dd>
+                    </dl>
+                  </div>
+                  <div class="cols">
+                    <div class="wire g"><span>as a CSS variable</span></div>
+                    <div class="wire g"><span>as a typed constant</span></div>
+                    <div class="node">
+                      <span class="lbl">Web</span>
+                      <code>--bs-watermelon-ink:<br />&nbsp;&nbsp;#c4303d;</code>
+                    </div>
+                    <div class="node">
+                      <span class="lbl">React Native</span>
+                      <code>watermelonInk:<br />&nbsp;&nbsp;"#C4303D"</code>
+                    </div>
+                    <div class="wire"></div>
+                    <div class="wire"></div>
+                    <div class="frame web" aria-hidden="true">
+                      <div class="dots"><i></i><i></i><i></i></div>
+                      <div class="dlg">
+                        <strong>Delete this session?</strong>
+                        <span>This cannot be undone.</span>
+                        <div><span>Cancel</span><span class="del">Delete</span></div>
+                      </div>
+                    </div>
+                    <div class="frame phone" aria-hidden="true">
+                      <div class="notch"></div>
+                      <div class="dlg">
+                        <strong>Delete this session?</strong>
+                        <span>This cannot be undone.</span>
+                        <div><span>Cancel</span><span class="del">Delete</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>
+                  One value followed from token to pixel. The ringed red leaves the token set
+                  twice, as a CSS variable and as a typed constant, and paints the same
+                  destructive button in the browser and on the phone.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="frow">
+              <div class="ftxt">
+                <span class="pm">Multi-platform</span>
+                <h4>Shared logic, native screens</h4>
+                <p>
+                  Scoring, grades and importers live in one core package. Above it
+                  sits a headless layer, about 27,000 lines of hooks, queries,
+                  translations and the offline queue, that web and mobile both
+                  import. Screens are written per platform, so each one feels
+                  native. 2,028 strings ship in four languages, and a test fails
+                  if any language is missing one.
+                </p>
+
+              </div>
+              <figure>
+                <div class="fx">
+                  <div class="cols">
+                    <div class="node">
+                      <span class="devs"><i class="web"></i></span>
+                      <b>Web screens</b>
+                      <small>React Router</small>
+                    </div>
+                    <div class="node">
+                      <span class="devs"><i></i><i></i></span>
+                      <b>Native screens</b>
+                      <small>React Native, for iOS and Android</small>
+                    </div>
+                    <div class="wire"><span>import</span></div>
+                    <div class="wire"><span>import</span></div>
+                  </div>
+                  <div class="node g">
+                    <span class="lbl">Shared package</span>
+                    <b>features</b>
+                    <small>Headless: no screen code. About 27,000 lines.</small>
+                    <div class="chips">
+                      <span class="chip">hooks</span>
+                      <span class="chip">queries</span>
+                      <span class="chip">offline queue</span>
+                      <span class="chip">translations: en de fr es</span>
+                    </div>
+                  </div>
+                  <div class="wire"><span>imports</span></div>
+                  <div class="node g">
+                    <span class="lbl">Shared package</span>
+                    <b>core</b>
+                    <small>Pure domain logic.</small>
+                    <div class="chips">
+                      <span class="chip">scoring</span>
+                      <span class="chip">grades</span>
+                      <span class="chip">importers</span>
+                    </div>
+                  </div>
+                  <div class="scale">
+                    <span class="lbl">Client code by where it lives · non-test lines, to scale</span>
+                    <div class="bar">
+                      <span class="shared" style="flex-grow: 34.2">Shared 34k</span>
+                      <span style="flex-grow: 42">Web 42k</span>
+                      <span style="flex-grow: 45.4">Native 45k</span>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>
+                  Screens are the only layer written twice. Everything under them is imported
+                  by both, which comes to about 28% of the client code.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="frow">
+              <div class="ftxt">
+                <span class="pm">Expo and Cloudflare</span>
+                <h4>A typed line from the phone to the edge</h4>
+                <p>
+                  Expo and React Native on the phone. React Router rendering on
+                  Cloudflare Workers for the web. One Hono Worker behind both, on
+                  a D1 database. The client imports the server’s route types
+                  directly, with no generated code, so a changed route fails the
+                  type check before it can fail a user.
+                </p>
+
+              </div>
+              <figure>
+                <div class="fx">
+                  <div class="cols outer">
+                    <div class="node"><b>Phone</b><small>Expo, React Native</small></div>
+                    <div class="node"><b>Browser</b><small>Desktop or phone</small></div>
+                    <div class="wire g thru"><span>hc&lt;AppType&gt;</span></div>
+                    <div class="wire thru"><span>pages, streamed</span></div>
+                  </div>
+                  <div class="bound">
+                    <span class="lbl">Cloudflare</span>
+                    <div class="cols">
+                      <div class="pass"></div>
+                      <div class="wire"></div>
+                      <div class="pass"></div>
+                      <div class="node">
+                        <b>Web Worker</b>
+                        <small>React Router, rendered at the edge</small>
+                      </div>
+                      <div class="wire g"></div>
+                      <div class="wire g"><span>hc&lt;AppType&gt;</span></div>
+                    </div>
+                    <div class="node g api">
+                      <div><b>API Worker</b><small>Hono, inputs validated with Zod</small></div>
+                      <code>export type AppType</code>
+                    </div>
+                    <div class="cols3">
+                      <div class="wire"><span>DB</span></div>
+                      <div class="wire"><span>MEDIA</span></div>
+                      <div class="wire"><span>AI</span></div>
+                      <div class="node"><b>D1</b><small>via Drizzle</small></div>
+                      <div class="node"><b>R2</b><small>media files</small></div>
+                      <div class="node"><b>Workers AI</b><small>for imports</small></div>
+                    </div>
+                  </div>
+                  <div class="code">
+                    <i>// packages/api/src/app.ts</i><br />
+                    export type <b>AppType</b> = typeof app;<br /><br />
+                    <i>// packages/api-client/src/index.ts</i><br />
+                    import type { <b>AppType</b> } from "@sendtally/api/app";<br />
+                    this.client = hc&lt;<b>AppType</b>&gt;(baseUrl, …);
+                  </div>
+                </div>
+                <figcaption>
+                  Phone and web reach one Hono Worker through the same typed client. Gold is
+                  the route type: exported by the server, imported by the client, with nothing
+                  generated in between. After the first render the browser uses the same
+                  client too.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="frow">
+              <div class="ftxt">
+                <span class="pm">Agent tools</span>
+                <h4>A tool server for AI agents, on the same Worker</h4>
+                <p>
+                  The Worker also speaks the Model Context Protocol, so an AI
+                  agent can read a logbook, import an old one and build training
+                  blocks. Fourteen tools, each calling the same functions as the
+                  app’s own routes. Sign in is OAuth. Deletes are marked
+                  destructive and capped, calls are limited to 60 a minute per
+                  user, and tool inputs and outputs are stripped before anything
+                  reaches analytics.
+                </p>
+
+              </div>
+              <figure>
+                <div class="fx">
+                  <div class="cols outer">
+                    <div class="node low">
+                      <span class="lbl">The app</span>
+                      <b>Phone and web</b>
+                      <small>Someone logs a session by hand.</small>
+                    </div>
+                    <div class="node chat">
+                      <span class="lbl">An AI agent</span>
+                      <p class="ask">
+                        Build me a winter strength plan: six weeks, around my Tuesday gym
+                        nights.
+                      </p>
+                      <span class="call">calls save_block</span>
+                      <p class="rep">
+                        Saved “Winter strength” to your sendtally calendar: six weeks,
+                        starting Monday 26 October.
+                      </p>
+                    </div>
+                    <div class="wire thru"><span>typed client</span></div>
+                    <div class="wire thru"><span>OAuth sign-in</span></div>
+                  </div>
+                  <div class="bound">
+                    <span class="lbl">One Hono Worker</span>
+                    <div class="cols">
+                      <div class="wire"></div>
+                      <div class="wire"></div>
+                      <div class="node">
+                        <b>The app’s routes</b>
+                        <small>Inputs validated with Zod.</small>
+                      </div>
+                      <div class="node">
+                        <b>/mcp</b>
+                        <small>Model Context Protocol endpoint, 14 tools.</small>
+                        <ul class="gates">
+                          <li>60 calls a minute per user</li>
+                          <li>Batch deletes capped at 100</li>
+                          <li>Inputs and outputs stripped from analytics</li>
+                        </ul>
+                      </div>
+                      <div class="wire g"><span>calls</span></div>
+                      <div class="wire g"><span>calls</span></div>
+                    </div>
+                    <div class="node g">
+                      <b>The same functions</b>
+                      <div class="chips">
+                        <span class="chip">writeManualSession</span>
+                        <span class="chip">deleteOwnSession</span>
+                        <span class="chip">exerciseBody</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wire"></div>
+                  <div class="node"><b>D1 database</b></div>
+                  <div class="tools">
+                    <div>
+                      <span class="lbl">Read · 4</span>
+                      <div class="chips">
+                        <span class="chip">get_climbing_summary</span>
+                        <span class="chip">list_sessions</span>
+                        <span class="chip">get_training_library</span>
+                        <span class="chip">get_plan</span>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="lbl">Write · 6</span>
+                      <div class="chips">
+                        <span class="chip">save_exercise</span>
+                        <span class="chip">save_workout</span>
+                        <span class="chip">save_block</span>
+                        <span class="chip">import_climbing_log</span>
+                        <span class="chip">log_session</span>
+                        <span class="chip">update_session</span>
+                      </div>
+                    </div>
+                    <div class="del">
+                      <span class="lbl">Delete · 4, marked destructive</span>
+                      <div class="chips">
+                        <span class="chip">delete_exercise</span>
+                        <span class="chip">delete_workout</span>
+                        <span class="chip">delete_block</span>
+                        <span class="chip">delete_session</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>
+                  Two doors into one Worker. A tap in the app and an agent’s tool call end in
+                  the same function, so there is one set of rules to keep right. The exchange
+                  is the example from sendtally’s own page.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="built duo">
+            <article>
+              <span class="pm">Edge and caching</span>
+              <h4>Streamed from the edge, cached by rule</h4>
+              <p>
+                Pages render on the server at the edge and stream as they are
+                ready. Fingerprinted assets are cached for a year and marked
+                immutable. Images are cached for a day and served stale for a
+                week while they refresh. Images are WebP at three widths, and
+                video loads only when asked for. TLS 1.3, HTTP/3 and Brotli are
+                set in Terraform with the rest of the infrastructure.
+              </p>
+            </article>
+            <article>
+              <span class="pm">AI guardrails</span>
+              <h4>A model that can only answer in the shape asked</h4>
+              <p>
+                Importing a spreadsheet uses a model on Workers AI to match its
+                columns. The answer is forced into a schema, parsed a second
+                time, and any column that is not in the file is rejected. Three
+                tries a minute and twenty a day, counted before the call and
+                refunded if the model fails. Every call logs its outcome and
+                token count.
+              </p>
+            </article>
+          </div>
+
+          <h3 class="pm part">More Details</h3>
+          <div class="lens">
+            <div>
+              <span class="pm">Reliability</span>
+              <div class="pt">
+                <h4>Offline support enabled</h4>
+                <p>
+                  Every write goes to the phone’s disk first and drains in order
+                  when the signal returns. Edits to one climb collapse into one,
+                  and deleting something that never synced sends nothing. Each
+                  session carries a fingerprint, and Strava posting checks the
+                  database before it sends, so a retry cannot double post.
+                </p>
+              </div>
+            </div>
+            <div>
+              <span class="pm">Delivery</span>
+              <div class="pt">
+                <h4>
+                  Using OTA Updates to ship without waiting on store review
+                </h4>
+                <p>
+                  Each merge fingerprints the native code. If nothing native
+                  changed, the update goes out over the air. If something did,
+                  the pipeline builds and submits to both stores. So far that is
+                  21 mobile releases and 230 on the web.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <dl class="facts">
+            <div>
+              <dt class="pm">First commit</dt>
+              <dd>4 Aug 2026</dd>
+            </div>
+            <div>
+              <dt class="pm">Commits</dt>
+              <dd>2,112</dd>
+            </div>
+            <div>
+              <dt class="pm">Releases</dt>
+              <dd>251</dd>
+            </div>
+            <div>
+              <dt class="pm">Test files</dt>
+              <dd>372</dd>
+            </div>
+            <div>
+              <dt class="pm">Languages</dt>
+              <dd>4</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="cs cc" id="carcalculus">
+        <div class="wrap">
+          <div class="cs-head">
+            <div>
+              <span class="cm">Case study 02 · web · in beta</span>
+              <span class="lockup">
+                <svg
+                  viewBox="0 0 512 512"
+                  width="44"
+                  height="44"
+                  aria-hidden="true"
+                >
+                  <rect width="512" height="512" rx="112.64" fill="#fff"></rect>
+                  <rect
+                    x="3.072"
+                    y="3.072"
+                    width="505.856"
+                    height="505.856"
+                    rx="109.57"
+                    fill="none"
+                    stroke="rgba(0,10,20,.15)"
+                    stroke-width="6.144"
+                  ></rect>
+                  <use href="#cc-c"></use>
+                  <use href="#cc-c" x="200.499" fill="#0096E0"></use>
+                </svg>
+                <h2>Car<b>Calculus</b></h2>
+              </span>
+              <p class="lead">
+                The true cost of owning a car, truck or motorcycle. Every cost,
+                kept current as the vehicle ages.
+              </p>
+            </div>
+            <div class="links">
+              <a class="pri ext" href="https://carcalculus.com"
+                >carcalculus.com</a
+              ><a class="ext" href="https://carcalculus.com/compare"
+                >Compare two cars</a
+              ><a class="ext" href="https://carcalculus.com/car-cost-calculator"
+                >Cost calculator</a
+              >
+            </div>
+          </div>
+
+          <div class="two">
+            <div class="story">
+              <span class="cm">The brief</span>
+              <h3>
+                A cost engine, the data to feed it, and an app around both
+              </h3>
+              <p>
+                A car payment is the number everyone quotes. Depreciation,
+                insurance, fuel, maintenance, taxes, and the return that money
+                could have earned elsewhere never make it onto the window
+                sticker. Car Calculus adds them up.
+              </p>
+              <p>
+                It is made by a small team in the Pacific Northwest. The
+                engineering is mine: the cost engine, the research pipeline that
+                feeds it, and the app around them.
+              </p>
+            </div>
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <i></i><i></i><i></i
+                ><span
+                  >carcalculus.com/compare/honda-accord-vs-toyota-camry</span
+                >
+              </div>
+              <img
+                src="assets/img/cc-compare.webp"
+                width="1920"
+                height="2415"
+                alt="A Car Calculus comparison page: Honda Accord against Toyota Camry over five years, with depreciation, fuel, maintenance and insurance shown line by line"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <h3 class="cm part">Built with</h3>
+          <dl class="stack">
+            <div>
+              <dt class="cm">Web</dt>
+              <dd>Next.js 16, React 19, Tailwind 4, Radix</dd>
+            </div>
+            <div>
+              <dt class="cm">Server</dt>
+              <dd>tRPC 11, Zod, services behind ports and adapters</dd>
+            </div>
+            <div>
+              <dt class="cm">Data</dt>
+              <dd>Postgres on Supabase through Drizzle, row level security</dd>
+            </div>
+            <div>
+              <dt class="cm">Research</dt>
+              <dd>Cloudflare Workers, Durable Objects, Workflows, R2</dd>
+            </div>
+            <div>
+              <dt class="cm">AI</dt>
+              <dd>AI SDK through a model gateway: Claude and Gemini</dd>
+            </div>
+            <div>
+              <dt class="cm">Services</dt>
+              <dd>Supabase Auth, Stripe, Resend, Sanity, PostHog</dd>
+            </div>
+            <div>
+              <dt class="cm">Infrastructure</dt>
+              <dd>Vercel, SST, GitHub Actions, Doppler</dd>
+            </div>
+            <div>
+              <dt class="cm">Quality</dt>
+              <dd>TypeScript, Vitest, Testing Library, ESLint, Prettier</dd>
+            </div>
+          </dl>
+
+          <h3 class="cm part">How it is built</h3>
+          <p class="fkey">
+            <i></i>In the figures, blue marks the control each one is about.
+          </p>
+          <div class="frows">
+            <div class="frow">
+              <div class="ftxt">
+                <span class="cm">Design system</span>
+                <h4>Generated from the app, checked on every push</h4>
+                <p>
+                  Color comes in three tiers: primitives, semantic tokens, and a
+                  dark mode that re-points the semantic layer. Type has sixteen
+                  fixed roles. The published system is generated from the app’s
+                  own styles: 217 tokens in the standard design token format, with
+                  cards captured from the real components. A check before every
+                  push, and again in the pipeline, fails if that bundle is stale.
+                </p>
+
+              </div>
+              <figure>
+                <div class="fx">
+                  <div class="node g">
+                    <span class="lbl">The app’s own styles: one color, three tiers</span>
+                    <dl class="tok">
+                      <dt class="lbl">Primitive</dt>
+                      <dd class="sw">
+                        <i style="background: hsl(202, 100%, 26%)"></i>
+                        <code>--brand-800: hsl(202, 100%, 26%)</code>
+                      </dd>
+                      <dt class="lbl">Semantic</dt>
+                      <dd class="sw">
+                        <i style="background: hsl(202, 100%, 26%)"></i>
+                        <code>--brand: var(--brand-800)</code>
+                      </dd>
+                      <dt class="lbl">Dark mode</dt>
+                      <dd class="sw">
+                        <i style="background: hsl(200, 100%, 44%)"></i>
+                        <code>.dark { --brand: var(--brand-600) }</code>
+                      </dd>
+                    </dl>
+                  </div>
+                  <div class="wire g"><span>generated from</span></div>
+                  <div class="node">
+                    <span class="lbl">The published system</span>
+                    <b>217 tokens in the standard design token format</b>
+                    <small>With component cards captured from the real components.</small>
+                    <div class="chips">
+                      <span class="chip">car-calculus.tokens.json</span>
+                      <span class="chip">button</span>
+                      <span class="chip">dialog</span>
+                      <span class="chip">tabs</span>
+                      <span class="chip">toast</span>
+                    </div>
+                  </div>
+                  <div class="wire"><span>checked before every push, and in the pipeline</span></div>
+                  <div class="node">
+                    <b>Is the bundle stale?</b>
+                    <small>If the styles changed and the bundle did not, the push fails.</small>
+                  </div>
+                </div>
+                <figcaption>
+                  Components use the semantic name, so dark mode changes one line and no
+                  component. The published bundle is rebuilt from these styles, never edited
+                  beside them.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="frow">
+              <div class="ftxt">
+                <span class="cm">Cloudflare</span>
+                <h4>A research fleet on Durable Objects</h4>
+                <p>
+                  One durable object per make and model owns that vehicle’s
+                  research. Workflows gather generations, known issues and price
+                  history, and a monthly schedule refreshes the stalest first, one
+                  at a time. Calls to the paid price source are reserved against a
+                  locked ledger capped at 1,000 a month, so no bug or retry can
+                  run the bill past the plan.
+                </p>
+
+              </div>
+              <figure>
+                <div class="fx">
+                  <div class="node">
+                    <span class="lbl">Monthly schedule</span>
+                    <b>Refresh the stalest first, one at a time</b>
+                    <small>Never researched comes first, then the oldest.</small>
+                  </div>
+                  <div class="wire"><span>starts</span></div>
+                  <div class="bound pad">
+                    <span class="lbl">One Durable Object per make and model</span>
+                    <div class="cols">
+                      <div class="node">
+                        <span class="lbl">Workflow</span>
+                        <b>Generation research</b>
+                        <small>Generations and known issues, each with its sources.</small>
+                      </div>
+                      <div class="node">
+                        <span class="lbl">Workflow</span>
+                        <b>Price history</b>
+                        <small>List prices, market prices, then a fitted curve.</small>
+                      </div>
+                      <div class="wire"><span>reads</span></div>
+                      <div class="wire g"><span>reserves a call first</span></div>
+                      <div class="node">
+                        <b>Public safety records</b>
+                        <small>Recalls and complaints, a few model years per step.</small>
+                      </div>
+                      <div class="node g">
+                        <b>Locked ledger</b>
+                        <small>1,000 calls a month to the paid price source, and no more.</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wire"><span>writes drafts</span></div>
+                  <div class="node"><b>Staging, for a person to review</b></div>
+                </div>
+                <figcaption>
+                  Each make and model has one object that owns its research and runs one
+                  workflow of each kind at a time. The paid price source sits behind a ledger
+                  that reserves every call before it is made, so a bug or a retry cannot
+                  outspend the plan.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="frow">
+              <div class="ftxt">
+                <span class="cm">AI guardrails</span>
+                <h4>Models draft, people publish</h4>
+                <p>
+                  Every model answer is forced into a schema and parsed again. The
+                  prompt says to leave a field empty before guessing it. Research
+                  may cite only sources that came back in its own evidence. Drafts
+                  land in staging, and a named reviewer promotes them through a
+                  database role that can insert and update, and nothing else.
+                </p>
+
+              </div>
+              <figure>
+                <div class="fx">
+                  <div class="node">
+                    <span class="lbl">A model drafts</span>
+                    <b>Four checks before anything is stored</b>
+                    <ul class="gates">
+                      <li>The answer is forced into a schema, then parsed again</li>
+                      <li>A field is left empty before it is guessed</li>
+                      <li>Only sources that came back in its own evidence</li>
+                      <li>No dollar figure without a source</li>
+                    </ul>
+                  </div>
+                  <div class="wire"><span>writes</span></div>
+                  <div class="bound pad">
+                    <span class="lbl">Staging database</span>
+                    <div class="node"><b>Drafts</b><small>Readable, editable, not public.</small></div>
+                  </div>
+                  <div class="wire g"><span>a named reviewer promotes</span></div>
+                  <div class="bound pad">
+                    <span class="lbl">Production database</span>
+                    <div class="node g">
+                      <b>Published research</b>
+                      <small>Reached through one database role that can insert and update, and nothing else.</small>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>
+                  Everything a model writes lands in staging as a draft. Production has one
+                  way in, and it needs a person’s name on it.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="built">
+            <article>
+              <span class="cm">Edge and caching</span>
+              <h4>Cached pages, a catalog held in memory</h4>
+              <p>
+                Make, model and generation pages are rendered on the server,
+                cached, and refreshed hourly. The whole vehicle catalog is
+                indexed in memory when the server starts, so a lookup never
+                touches the database. Photos are resized and re-encoded at the
+                edge to fit each screen.
+              </p>
+            </article>
+            <article>
+              <span class="cm">AI evaluation</span>
+              <h4>A scorecard for the receipt reader</h4>
+              <p>
+                A model reads photographed service receipts. Its test set is
+                seventeen receipts with known answers, two of which should
+                return nothing at all. Money and line items carry 35% of the
+                score each, date and mileage 20%, shop and vehicle 10%. Runs can
+                be repeated and averaged, and the report gives a pass rate with
+                a confidence interval, so a new model or prompt is judged on
+                numbers.
+              </p>
+            </article>
+            <article>
+              <span class="cm">Architecture</span>
+              <h4>Ports and adapters, wired by hand</h4>
+              <p>
+                Nineteen domain slices sit behind ports and are wired with plain
+                constructors: no container, no decorators. 135 row level
+                security policies are written beside the schema they protect.
+                Migrations only move forward, and the pipeline regenerates them
+                from the schema and fails on any difference.
+              </p>
+            </article>
+          </div>
+
+        </div>
+        <div class="deep" id="receipts">
+          <div class="wrap">
+            <div class="deep-head">
+              <span class="cm">In depth · AI pipeline</span>
+              <h3>A shoebox of receipts in, a service history out</h3>
+              <p>
+                An owner photographs every receipt they have, in any order. The import
+                sorts the pages into service records, reads each one, checks the
+                arithmetic and hands back drafts to review. I designed it, scored it
+                against a written bar before any screen existed, and merged it in
+                fifteen pull requests between 22 and 24 November 2026.
+              </p>
+              <p class="status">
+                <b>Status:</b> running on staging. Production stays switched off until
+                the sorting rules are scored on a stack of receipts they have never
+                seen.
+              </p>
+            </div>
+
+            <figure class="wide">
+              <div class="fx">
+                <div class="sortfig">
+                  <div>
+                    <span class="lbl">As photographed: 25 pages</span>
+                    <div class="pile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="mid">
+                    <span>Labelled by a small model, sorted by plain code</span>
+                    <i class="go"></i>
+                    <span>7 to 9 seconds · 0.10 cents a page</span>
+                  </div>
+                  <div>
+                    <span class="lbl">Sorted: 10 service records, 6 pages set aside</span>
+                    <div class="recs" aria-hidden="true"><span class="rec"><i></i><i></i><i></i></span><span class="rec"><i></i></span><span class="rec"><i></i><i></i></span><span class="rec"><i></i></span><span class="rec"><i></i><i></i></span><span class="rec"><i></i><i></i><i></i></span><span class="rec"><i></i><i></i></span><span class="rec"><i></i><i></i><i></i></span><span class="rec"><i></i></span><span class="rec"><i></i></span><span class="rec aside"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                  </div>
+                </div>
+                <ol class="steps">
+                  <li><b>Open</b><small>The web app checks the owner and the car, then gives the browser a 15 minute signed pass.</small></li>
+                  <li><b>Upload</b><small>The browser shrinks each page and sends it by itself. Storage checks the bytes against their hash.</small></li>
+                  <li><b>Label</b><small>One call per page to a small model, six at a time.</small></li>
+                  <li><b>Group</b><small>Plain functions grade every pair of pages and form service records.</small></li>
+                  <li><b>Read</b><small>A larger model reads each service record whole, four at a time.</small></li>
+                  <li><b>Check</b><small>Arithmetic: line items against the total, dates, mileage against its neighbours.</small></li>
+                  <li><b>Save</b><small>The web app writes each record in one transaction, exactly once.</small></li>
+                </ol>
+              </div>
+              <figcaption>
+                The 25 page test folder from one car, drawn to count: ten service
+                records of one to three pages, and six pages that are not service
+                paperwork. One Durable Object per car holds the whole import, so a
+                closed tab, a lost connection or a second device picks it up where it
+                was.
+              </figcaption>
+            </figure>
+
+            <div class="frows">
+              <div class="frow">
+                <div class="ftxt">
+                  <span class="cm">Two models, one job each</span>
+                  <h4>A small model labels. Plain code sorts.</h4>
+                  <p>
+                    Each page gets one call to a small vision model, with the page and a
+                    closer view of its top third. It answers with labels and nothing
+                    else. Pure, tested functions then grade every pair of pages from
+                    those labels and group them, so no model is ever asked whether two
+                    pages belong together. The larger model runs only once the pages
+                    are sorted, one service record at a time. The owner’s corrections
+                    are stored as choices about pages, and a choice always wins over a
+                    label.
+                  </p>
+                </div>
+                <figure>
+                  <div class="fx">
+                    <div class="cols">
+                      <div class="paper" aria-hidden="true"></div>
+                      <div class="node">
+                        <span class="lbl">One call, eight labels</span>
+                        <b>gemini-3.1-flash-lite</b>
+                        <div class="chips">
+                          <span class="chip">kind of page</span>
+                          <span class="chip">shop</span>
+                          <span class="chip">date</span>
+                          <span class="chip">invoice number</span>
+                          <span class="chip">page position</span>
+                          <span class="chip">sharpness</span>
+                          <span class="chip">which way is up</span>
+                          <span class="chip">the car it names</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="wire g"><span>labels only, no model call</span></div>
+                    <div class="node g">
+                      <span class="lbl">Pure functions</span>
+                      <b>Grade every pair of pages</b>
+                      <small>Invoice number first, then date, shop and page position. Pages added one after the other count as weak evidence.</small>
+                    </div>
+                    <div class="wire"></div>
+                    <div class="cols3">
+                      <div class="node"><b>Service records</b></div>
+                      <div class="node"><b>Set aside</b></div>
+                      <div class="node"><b>Questions</b></div>
+                    </div>
+                    <div class="wire"><span>one service record at a time</span></div>
+                    <div class="node">
+                      <span class="lbl">The full read</span>
+                      <b>gemini-3-flash</b>
+                      <small>Reads up to ten pages into one draft, which arithmetic then checks.</small>
+                    </div>
+                  </div>
+                  <figcaption>
+                    In one test round the closer view was the difference between 26
+                    pages right and 33. Sorting is worked out again from the labels and
+                    the owner’s choices on every change, so the board can never
+                    disagree with them.
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="frow">
+                <div class="ftxt">
+                  <span class="cm">Evaluation</span>
+                  <h4>Scored against a bar before a screen was built</h4>
+                  <p>
+                    Three ways of sorting were scored on 33 real pages from two cars,
+                    with every right answer checked by hand: reading fields with a small
+                    model, and two of Cloudflare’s Clef decision models. The bar was
+                    written first. No approach met all of it. Field reading came closest
+                    by a wide margin, asking two questions a run where the others asked
+                    fifteen or more, so it shipped, with its two known misses written
+                    down beside the reason for each.
+                  </p>
+                </div>
+                <figure>
+                  <div class="fx">
+                    <div class="scroll">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col">Measure</th>
+                            <th scope="col">Bar</th>
+                            <th scope="col" class="pick">Field reading</th>
+                            <th scope="col">Clef</th>
+                            <th scope="col">Clef Flash</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr><th scope="row">Pages right or flagged</th><td>33 of 33</td><td class="pick miss">32</td><td>29 to 32</td><td>32 to 33</td></tr>
+                          <tr><th scope="row">Service records found</th><td>13 of 13</td><td class="pick miss">11</td><td>8 to 10</td><td>7 to 10</td></tr>
+                          <tr><th scope="row">Questions asked per run</th><td>3 or fewer</td><td class="pick met">2</td><td>15 to 19</td><td>22 to 27</td></tr>
+                          <tr><th scope="row">Time to sort 25 pages</th><td>60 s</td><td class="pick met">7 to 9 s</td><td>9 to 18 s</td><td>9 to 11 s</td></tr>
+                          <tr><th scope="row">Cost per page</th><td>0.2 cents</td><td class="pick met">0.10 cents</td><td>0.13 cents</td><td>0.02 cents</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p class="dotkey"><i></i>met the bar<i></i>missed it</p>
+                    <div class="rng">
+                      <span class="lbl">Questions asked per run, to scale · the dashed line is the bar</span>
+                      <div class="rrow"><span>Field reading</span><div class="track"><i class="pt" style="left: 6.67%"></i></div><span>2</span></div>
+                      <div class="rrow"><span>Clef</span><div class="track"><i style="left: 50%; width: 13.33%"></i></div><span>15 to 19</span></div>
+                      <div class="rrow"><span>Clef Flash</span><div class="track"><i style="left: 73.33%; width: 16.67%"></i></div><span>22 to 27</span></div>
+                    </div>
+                  </div>
+                  <figcaption>
+                    Scores from 22 November 2026: 16 runs of field reading, in file
+                    order, reversed and through two gateways. The two misses are a
+                    handwritten inspection form with no date or number, and a
+                    handwritten deposit slip. The first led to a rule change: pages
+                    added one after the other now count as weak evidence that they
+                    belong together.
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="frow">
+                <div class="ftxt">
+                  <span class="cm">Failure handling</span>
+                  <h4>Three kinds of failure, three different answers</h4>
+                  <p>
+                    A page the model cannot read is retried twice, then shown to the
+                    owner as unreadable with a way to try again. A call the gateway
+                    refuses will never succeed, so it is logged and ended. An outage
+                    proves nothing about the page, so the page waits, backing off to
+                    five minutes, for up to a day. One more check came from a real
+                    fault: in October a hosted model dropped the image on 20 of 38
+                    calls with no error. Every call is now checked against what it was
+                    billed for.
+                  </p>
+                </div>
+                <figure>
+                  <div class="fx">
+                    <div class="stackv">
+                      <div class="node">
+                        <span class="lbl">The answer cannot be used</span>
+                        <b>Wrong shape, or billed for fewer images than were sent</b>
+                        <div class="chips">
+                          <span class="chip">counts as an attempt</span>
+                          <span class="chip">again after 1 s, then 2 s</span>
+                          <span class="chip">third failure: the owner is asked</span>
+                        </div>
+                      </div>
+                      <div class="node">
+                        <span class="lbl">The gateway refused the call</span>
+                        <b>A request it will never accept</b>
+                        <div class="chips">
+                          <span class="chip">counts as an attempt</span>
+                          <span class="chip">logged as failed for good</span>
+                        </div>
+                      </div>
+                      <div class="node g">
+                        <span class="lbl">An outage</span>
+                        <b>Provider down, credits spent, or no answer in 60 seconds</b>
+                        <div class="chips">
+                          <span class="chip g">never counts as an attempt</span>
+                          <span class="chip">waits 2 s, doubling to 5 minutes</span>
+                          <span class="chip">keeps waiting for a day</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="nl">
+                      <span class="lbl">Did the model see both images? Image tokens billed, to scale</span>
+                      <div class="track" aria-hidden="true">
+                        <i style="left: 44.3%; width: 1.5%"></i>
+                        <i class="ok" style="left: 90.2%; width: 0.6%"></i>
+                        <b></b>
+                      </div>
+                      <div class="nlab">
+                        <span><b>One image</b>1,064 to 1,100</span>
+                        <span><b>Fails under</b>1,650</span>
+                        <span><b>Both images</b>2,164 to 2,178</span>
+                      </div>
+                    </div>
+                  </div>
+                  <figcaption>
+                    Each page call sends two images. Measured on 22 November 2026, one
+                    image bills about 1,100 tokens whatever its size, so a call billed
+                    for fewer than 1,650 lost an image and is treated as unreadable.
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="frow">
+                <div class="ftxt">
+                  <span class="cm">Consistency</span>
+                  <h4>Saved once, however often it is tried</h4>
+                  <p>
+                    The scan Worker never connects to the database, and nothing a
+                    browser can send marks a draft saved. Saving is three steps, each
+                    safe to repeat: the web app claims a draft, writes it in one
+                    transaction under a unique draft id, then tells the Worker with a
+                    pass only its server can sign. A crash at any point leaves a state
+                    the next attempt finishes. Saved pages are copied out of the import
+                    first, so the 30 day expiry can only delete what was never saved.
+                  </p>
+                </div>
+                <figure>
+                  <div class="fx">
+                    <div class="node">
+                      <span class="lbl">1 · Claim · web app to scan Worker</span>
+                      <b>The Worker locks the draft and copies its pages</b>
+                      <small>It gives the draft a service record id the first time.</small>
+                      <div class="chips"><span class="chip g">repeat: same ids, copies what is missing</span></div>
+                    </div>
+                    <div class="wire"></div>
+                    <div class="node">
+                      <span class="lbl">2 · Write · web app to Postgres</span>
+                      <b>One transaction, under a unique draft id</b>
+                      <small>The record, its receipt rows and any modifications together.</small>
+                      <div class="chips"><span class="chip g">repeat: hits the unique key, which means saved</span></div>
+                    </div>
+                    <div class="wire"></div>
+                    <div class="node">
+                      <span class="lbl">3 · Tell · web app to scan Worker</span>
+                      <b>A server-signed pass names the saved draft</b>
+                      <small>The Worker marks it saved and moves its pages out of the import.</small>
+                      <div class="chips"><span class="chip g">repeat: any later call catches up</span></div>
+                    </div>
+                  </div>
+                  <figcaption>
+                    Postgres is the only source of truth for whether a draft is saved,
+                    and only the web app’s server can ask it. The Worker learns the
+                    answer from a signature, never from a browser.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="lens">
+              <div>
+                <span class="cm">Trade-off</span>
+                <div class="pt">
+                  <h4>An alarm, after building both</h4>
+                  <p>
+                    The job runner was built twice, on the object’s own alarm and on
+                    Cloudflare Workflows, and both passed the same checks. The alarm
+                    needed about 100 lines of its own and Workflows about 200.
+                    Workflows still needed the alarm as a safety net, and could not
+                    limit work per car. A drill kills the Worker mid-run and expects
+                    every job done exactly once.
+                  </p>
+                </div>
+              </div>
+              <div>
+                <span class="cm">Privacy</span>
+                <div class="pt">
+                  <h4>A receipt is never logged</h4>
+                  <p>
+                    Every model call leaves through a gateway with zero data retention
+                    on and request logging off, and each call asks for both again in
+                    case the settings drift. The browser holds a 15 minute signed pass,
+                    which is the whole of the Worker’s authority. An import expires 30
+                    days after its owner last touched it.
+                  </p>
+                </div>
+              </div>
+              <div>
+                <span class="cm">Restraint</span>
+                <div class="pt">
+                  <h4>Tuning stopped on purpose</h4>
+                  <p>
+                    Every sorting rule was shaped on the same 33 pages, so more tuning
+                    would only fit those pages. Pages are not turned automatically
+                    either: the model turned one page upside down in 7 of 16 runs, so
+                    the review screen has a rotate control.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <dl class="facts">
+              <div>
+                <dt class="cm">Pull requests</dt>
+                <dd>15</dd>
+              </div>
+              <div>
+                <dt class="cm">Merged</dt>
+                <dd>22 to 24 Nov 2026</dd>
+              </div>
+              <div>
+                <dt class="cm">Worker and sorting code</dt>
+                <dd>About 5,100 lines</dd>
+              </div>
+              <div>
+                <dt class="cm">Their tests</dt>
+                <dd>About 6,700 lines</dd>
+              </div>
+              <div>
+                <dt class="cm">Cost to sort a page</dt>
+                <dd>0.10 cents</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <div class="wrap">
+          <h3 class="cm part">Judgment calls</h3>
+          <div class="lens">
+            <div>
+              <span class="cm">Business judgment</span>
+              <div class="pt">
+                <h4>Two front doors</h4>
+                <p>
+                  Research pages answer what people already type into a search
+                  box: what does this car cost, and which of these two costs
+                  less. The garage is the reason to come back, and its service
+                  history helps on the day the car sells.
+                </p>
+              </div>
+            </div>
+            <div>
+              <span class="cm">Modelling</span>
+              <div class="pt">
+                <h4>Depreciation is a curve, and some cars climb back</h4>
+                <p>
+                  Value drops fast in year one, slower after, and settles toward
+                  a floor. Some cars then recover. The engine fits that shape to
+                  observed prices by weighted least squares, with bounds on
+                  every parameter.
+                </p>
+                <svg
+                  class="curve"
+                  viewBox="0 0 300 132"
+                  role="img"
+                  aria-label="Two depreciation curves over 25 years. Most cars fall quickly and level off near a third of their original price. Cars that recover fall to about half, then climb back toward their original price."
+                >
+                  <path
+                    d="M0 10.9H300M0 65.5H300M0 120H300"
+                    stroke="#DCDEE0"
+                    stroke-width="1"
+                    fill="none"
+                  ></path>
+                  <path
+                    d="M0.0 10.9L6.0 22.8L12.0 32.7L18.0 41.0L24.0 47.8L30.0 53.5L36.0 58.3L42.0 62.2L48.0 65.5L54.0 68.3L60.0 70.5L66.0 72.4L72.0 74.0L78.0 75.3L84.0 76.4L90.0 77.3L96.0 78.1L102.0 78.7L108.0 79.2L114.0 79.7L120.0 80.0L126.0 80.3L132.0 80.6L138.0 80.8L144.0 81.0L150.0 81.1L156.0 81.2L162.0 81.3L168.0 81.4L174.0 81.5L180.0 81.5L186.0 81.6L192.0 81.6L198.0 81.7L204.0 81.7L210.0 81.7L216.0 81.7L222.0 81.7L228.0 81.8L300.0 81.8"
+                    fill="none"
+                    stroke="#005485"
+                    stroke-width="2.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M0.0 10.9L6.0 17.9L12.0 24.0L18.0 28.4L24.0 32.3L30.0 35.8L36.0 38.9L42.0 41.7L48.0 44.2L54.0 46.5L60.0 48.5L66.0 50.3L72.0 51.9L78.0 53.3L84.0 54.6L90.0 55.7L96.0 56.8L102.0 54.6L108.0 52.6L114.0 50.6L120.0 48.7L126.0 46.8L132.0 45.1L138.0 43.3L144.0 41.7L150.0 40.1L156.0 38.6L162.0 37.2L168.0 35.8L174.0 34.4L180.0 33.2L186.0 32.0L192.0 30.8L198.0 29.7L204.0 28.6L210.0 27.6L216.0 26.7L222.0 25.8L228.0 24.9L234.0 24.1L240.0 23.3L246.0 22.5L252.0 21.8L258.0 21.1L264.0 20.5L270.0 19.9L276.0 19.3L282.0 18.8L288.0 18.2L294.0 17.7L300.0 17.3"
+                    fill="none"
+                    stroke="#0096E0"
+                    stroke-width="2.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <text x="300" y="96" text-anchor="end" fill="#005485">
+                    Most cars
+                  </text>
+                  <text x="300" y="45" text-anchor="end" fill="#0079B8">
+                    The ones that recover
+                  </text>
+                  <text x="0" y="131" fill="#5C6670">New</text>
+                  <text x="300" y="131" text-anchor="end" fill="#5C6670">
+                    25 years
+                  </text>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <span class="cm">Problem solving</span>
+              <div class="pt">
+                <h4>The same dollar, charged twice</h4>
+                <p>
+                  Opportunity cost was being charged on equity, on every loan
+                  payment and on the down payment. A down payment is already
+                  inside equity, and interest is already an expense. The fix
+                  went in with a written decision record, so the reasoning
+                  outlives the pull request.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <dl class="facts">
+            <div>
+              <dt class="cm">First commit</dt>
+              <dd>3 Apr 2026</dd>
+            </div>
+            <div>
+              <dt class="cm">Commits</dt>
+              <dd>771</dd>
+            </div>
+            <div>
+              <dt class="cm">Migrations</dt>
+              <dd>126</dd>
+            </div>
+            <div>
+              <dt class="cm">Test files</dt>
+              <dd>739</dd>
+            </div>
+            <div>
+              <dt class="cm">Written plans</dt>
+              <dd>81</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="how" id="how">
+        <div class="wrap">
+          <span class="mono eyebrow">Both products, the same habits</span>
+          <h2>How the work gets done</h2>
+          <ol class="habits">
+            <li>
+              <span class="mono">01</span>
+              <h3>Small changes, shipped the day they are ready</h3>
+              <p>
+                sendtally has had 251 tagged releases in 16 weeks. Every pull
+                request deploys to staging and, when the native code is
+                unchanged, sends an update to open on a phone. Merging to main
+                deploys to production.
+              </p>
+            </li>
+            <li>
+              <span class="mono">02</span>
+              <h3>Checks on every pull request</h3>
+              <p>
+                Types, lint, formatting and 810 test files across the two
+                products. Migrations are applied to a fresh database, or
+                regenerated from the schema and compared. Commit messages are
+                linted too, because version numbers are derived from them.
+              </p>
+            </li>
+            <li>
+              <span class="mono">03</span>
+              <h3>Plans and decisions on the record</h3>
+              <p>
+                Car Calculus carries 81 written plans, each with a status from
+                proposed to shipped, and decision records for the calls that
+                would be easy to undo by accident. A plan is reviewed as a
+                rendered page, before the code exists.
+              </p>
+            </li>
+          </ol>
+
+          <div class="agents">
+            <div>
+              <span class="mono eyebrow">AI practice</span>
+              <h3>AI agents, managed like a team</h3>
+              <p>
+                Most of the typing is done by AI coding agents. The quality
+                comes from what surrounds them: a written brief, isolation,
+                checks they cannot skip, and a person who reviews the work and
+                owns what ships.
+              </p>
+              <p>
+                These are lines from the rule files in the two repositories.
+                Agents cannot apply infrastructure changes or run destructive
+                database commands without my say.
+              </p>
+            </div>
+            <ul class="rules">
+              <li>
+                <q>Green unit tests are not proof a feature works.</q>
+                <p>
+                  Every change is verified the way a user meets it: in a real
+                  browser, or in the app on a simulator.
+                </p>
+              </li>
+              <li>
+                <q
+                  >Creating a worktree and doing the work in the originating
+                  session is a bug.</q
+                >
+                <p>
+                  One task, one isolated copy of the repository, one agent.
+                  Parallel work never shares a working tree.
+                </p>
+              </li>
+              <li>
+                <q
+                  >Architecture decisions (settled - do not relitigate without
+                  Will)</q
+                >
+                <p>
+                  The brief records what has been decided and why, so an agent
+                  builds on a decision instead of reopening it.
+                </p>
+              </li>
+              <li>
+                <q>The Markdown spec is never the review surface.</q>
+                <p>
+                  Plans are reviewed once, in the browser, as a rendered page.
+                  Approval is recorded on the plan before the code exists.
+                </p>
+              </li>
+              <li>
+                <q>Never reach for a primitive ramp step or a raw hex.</q>
+                <p>
+                  Design rules are enforced where they can be: a formatter runs
+                  on every edit, lint bans hand-built grade and unit strings,
+                  and a stale design system fails the push.
+                </p>
+              </li>
+              <li>
+                <q
+                  >Report only findings that matter: correctness bugs, security
+                  or privacy issues, data loss</q
+                >
+                <p>
+                  A second model reviews a pull request on request, with
+                  read-only tools and a brief that rules out style nits.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <img
+            src="assets/img/will-cameron.webp"
+            width="750"
+            height="1000"
+            alt="Will Cameron at a desert boulder field, carrying two crash pads"
+            loading="lazy"
+            decoding="async"
+          />
+          <div>
+            <span class="mono eyebrow">Contact</span>
+            <h2>Have an opportunity for me? I’d like to hear about it.</h2>
+            <p>
+              I’m Will Cameron. I build software in the Pacific Northwest and
+              climb when I am not at the keyboard. I'm looking for high
+              ownersip, high impact work, and a team that values collaboration,
+              quality and craft.
+            </p>
+            <div class="links mono">
+              <a class="pri mail" href="mailto:will@chalkandcircuits.com"
+                >will@chalkandcircuits.com</a
+              ><a class="ext" href="https://github.com/camerow">GitHub</a
+              ><a class="ext" href="https://github.com/camerow/sendtally"
+                >sendtally source</a
+              ><a class="ext" href="https://sendtally.com">sendtally.com</a
+              ><a class="ext" href="https://carcalculus.com">carcalculus.com</a>
+            </div>
+          </div>
+        </div>
+        <svg
+          viewBox="0 0 300 48"
+          width="163"
+          height="26"
+          role="img"
+          aria-label="Chalk &amp; Circuits"
+        >
+          <g
+            transform="translate(0 3) scale(.875)"
+            fill="none"
+            stroke-linecap="round"
+            stroke-width="3.9"
+          >
+            <path
+              d="M36.73 11.27A18 18 0 1 0 36.73 36.73"
+              stroke="#F8F5EB"
+            ></path>
+            <path
+              d="M29.45 16.22A9.5 9.5 0 1 0 29.45 31.78"
+              stroke="#E07A5F"
+            ></path>
+          </g>
+          <rect
+            x="22.4"
+            y="22.4"
+            width="3.2"
+            height="3.2"
+            rx=".6"
+            fill="#F8F5EB"
+          ></rect>
+          <text
+            x="57"
+            y="33"
+            fill="#F8F5EB"
+            font-family="'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif"
+            font-weight="600"
+            font-size="26.5"
+            letter-spacing="-.7"
+          >
+            Chalk
+            <tspan fill="#E07A5F">&amp;</tspan>
+            Circuits
+          </text>
+        </svg>
+        <span class="meta"
+          ><span
+            >Chalk &amp; Circuits LLC - 2026 · this page is one HTML file, no
+            framework, no scripts</span
+          ><span>sendtally is not affiliated with Strava</span></span
+        >
+      </div>
+    </footer>
+  </body>
+</html>

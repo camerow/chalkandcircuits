@@ -2,3 +2,6 @@
 
 # Build output - regenerate with "bun build.js"
 build/
+
+# macOS folder metadata
+.DS_Store
