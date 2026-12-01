@@ -2041,14 +2041,14 @@ figure.wide {
   padding-top: 0;
   border-top: 0;
 }
-.rules q {
-  quotes: none;
+.rules strong {
+  font-weight: inherit;
   font-family: "Geist Mono", ui-monospace, monospace;
   font-size: 0.9375rem;
   line-height: 1.5;
   color: #f8f5eb;
 }
-.rules q::before {
+.rules strong::before {
   content: "";
   display: inline-block;
   width: 5px;
