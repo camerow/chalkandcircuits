@@ -16,6 +16,7 @@ export interface Home {
   hero_eyebrow?: string;
   hero_title?: string;
   hero_lead?: string;
+  work_label?: string;
   tally?: { "label": string; "value": string }[];
   how_eyebrow?: string;
   how_title?: string;
@@ -24,6 +25,9 @@ export interface Home {
   agents_title?: string;
   agents_body?: PortableTextBlock[];
   rules?: { "quote": string; "note"?: string | null }[];
+  history_eyebrow?: string;
+  history_title?: string;
+  history_lead?: string;
   contact_eyebrow?: string;
   contact_title?: string;
   contact_body?: string;
@@ -89,10 +93,30 @@ export interface DeepDive {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface WorkHistory {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  organization: string;
+  kind: "independent" | "employment" | "education";
+  start?: string;
+  end?: string;
+  highlights?: { "text": string }[];
+  case_study?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
     home: Home;
     case_studies: CaseStudy;
     deep_dives: DeepDive;
+    work_history: WorkHistory;
   }
 }

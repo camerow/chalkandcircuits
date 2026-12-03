@@ -1,0 +1,214 @@
+---
+// The work history: a small chart of the whole span, then one block per
+// tenure. Consecutive entries at one organization read as one tenure with role
+// steps, and independent products sit side by side as cards.
+export interface TimelineEntry {
+	/** Slug, used in the entry's anchor. */
+	id: string;
+	/** The role. */
+	title: string;
+	/** The employer, or the product for independent work. */
+	organization: string;
+	kind: "independent" | "employment" | "education";
+	/** "YYYY-MM". */
+	start?: string;
+	/** "YYYY-MM" or "YYYY". Without one, the entry runs to the present. */
+	end?: string;
+	/** Up to 3 short sentences. */
+	highlights: string[];
+	/** A body-of-work page, such as "/work/sendtally". */
+	href?: string;
+}
+
+interface Props {
+	/** Newest first. */
+	entries: TimelineEntry[];
+	/** "YYYY-MM", to pin the present. The render date is used without it. */
+	now?: string;
+}
+
+const { entries, now } = Astro.props;
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DASH = "–";
+
+/** Months since year 0, so dates subtract. A bare year counts as its January. */
+const monthIndex = (value: string) => {
+	const [year, month] = value.split("-").map(Number);
+	return year * 12 + (month ? month - 1 : 0);
+};
+const monthLabel = (value: string) => {
+	const [year, month] = value.split("-");
+	return month ? `${MONTHS[Number(month) - 1]} ${year}` : year;
+};
+const yearOf = (value: string) => value.slice(0, 4);
+const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
+const duration = (months: number) => {
+	const years = Math.floor(months / 12);
+	const rest = months % 12;
+	return [years && plural(years, "yr"), rest && plural(rest, "mo")].filter(Boolean).join(" ");
+};
+
+const today = new Date();
+const present = now ? monthIndex(now) : today.getUTCFullYear() * 12 + today.getUTCMonth();
+
+// Consecutive entries join one group: every role at one employer, the
+// independent products, the education lines.
+interface Group {
+	kind: TimelineEntry["kind"];
+	entries: TimelineEntry[];
+}
+const groups: Group[] = [];
+for (const entry of entries) {
+	const last = groups.at(-1);
+	const joins =
+		last?.kind === entry.kind &&
+		(entry.kind !== "employment" || last.entries[0]?.organization === entry.organization);
+	if (last && joins) last.entries.push(entry);
+	else groups.push({ kind: entry.kind, entries: [entry] });
+}
+
+/** "2018 – 2024", "2026 – Present", or one year. */
+const yearSpan = (list: TimelineEntry[]) => {
+	const starts = list.flatMap((entry) => (entry.start ? [entry.start] : []));
+	const first = starts.length ? yearOf(starts.reduce((a, b) => (a < b ? a : b))) : undefined;
+	const open = list.some((entry) => !entry.end);
+	const ends = list.flatMap((entry) => (entry.end ? [entry.end] : []));
+	const last = open ? "Present" : ends.length ? yearOf(ends.reduce((a, b) => (a > b ? a : b))) : undefined;
+	if (!first || first === last) return last ?? "";
+	return `${first} ${DASH} ${last}`;
+};
+const tenureNote = (list: TimelineEntry[]) => {
+	const starts = list.flatMap((entry) => (entry.start ? [monthIndex(entry.start)] : []));
+	if (!starts.length) return "";
+	const end = Math.max(...list.map((entry) => (entry.end ? monthIndex(entry.end) : present)));
+	const length = duration(end - Math.min(...starts));
+	return list.length > 1 ? `${length} · ${plural(list.length, "role")}` : length;
+};
+const overlaps = (list: TimelineEntry[]) =>
+	list.some((a, i) =>
+		list.slice(i + 1).some((b) => {
+			if (!a.start || !b.start) return false;
+			const aEnd = a.end ? monthIndex(a.end) : present + 1;
+			const bEnd = b.end ? monthIndex(b.end) : present + 1;
+			return monthIndex(a.start) < bEnd && monthIndex(b.start) < aEnd;
+		}),
+	);
+const independentNote = (list: TimelineEntry[]) =>
+	`${plural(list.length, "product")}${list.length > 1 && overlaps(list) ? ", in parallel" : ""}`;
+
+// The chart. Its scale runs from the January of the first start to the end of
+// the present year. A tenure is one row, and each later role in it stands a
+// step taller, so a promotion reads as a step up.
+const dated = entries.filter((entry) => entry.start);
+const from = dated.length ? Math.min(...dated.map((entry) => Number(yearOf(entry.start!)))) * 12 : present;
+const to = (Math.floor(present / 12) + 1) * 12;
+const percent = (index: number) => `${(((index - from) / (to - from)) * 100).toFixed(2)}%`;
+const bar = (entry: TimelineEntry, step: number) => {
+	const start = monthIndex(entry.start!);
+	const end = Math.min(entry.end ? monthIndex(entry.end) : present + 1, to);
+	return `--a:${percent(start)};--w:${percent(from + end - start)};--i:${step}`;
+};
+const rows = groups.flatMap((group) => {
+	const list = group.entries.filter((entry) => entry.start);
+	if (group.kind === "independent")
+		return list.map((entry) => ({ kind: "ind", name: entry.organization, span: yearSpan([entry]), bars: [bar(entry, 0)] }));
+	if (group.kind !== "employment" || !list.length) return [];
+	const oldestFirst = list.toReversed();
+	return [
+		{
+			kind: "emp",
+			name: list[0]!.organization,
+			span: yearSpan(list),
+			bars: oldestFirst.map((entry, step) => bar(entry, step)),
+		},
+	];
+});
+const years = Array.from({ length: (to - from) / 12 }, (_, i) => ({ label: from / 12 + i, at: percent(from + i * 12) }));
+---
+
+<div class="tl">
+	{
+		rows.length > 0 && (
+			<div class="tl-chart" aria-hidden="true">
+				<div class="tl-grid">
+					{years.map((year) => <i style={`--a:${year.at}`} />)}
+					<i style="--a:100%" />
+				</div>
+				{rows.map((row) => (
+					<div class={`tl-row ${row.kind}`}>
+						<span class="tl-label"><span class="tl-name">{row.name}</span><span class="mono">{row.span}</span></span>
+						<span class="tl-track">{row.bars.map((style) => <i style={style} />)}</span>
+					</div>
+				))}
+				<div class="tl-row tl-axis">
+					<span class="tl-track mono">{years.map((year) => <b style={`--a:${year.at}`}>{year.label}</b>)}</span>
+				</div>
+			</div>
+		)
+	}
+	<ol class="tl-list">
+		{
+			groups.map((group) => {
+				if (group.kind === "independent")
+					return (
+						<li class="tl-group tl-ind">
+							<div class="tl-side">
+								<span class="mono">{yearSpan(group.entries)}</span>
+								<p class="tl-org">Independent</p>
+								<span class="mono tl-note">{independentNote(group.entries)}</span>
+							</div>
+							<ol class="tl-cards">
+								{group.entries.map((entry) => (
+									<li class="tl-card" id={`history-${entry.id}`}>
+										<span class="mono eyebrow">{entry.start && <Fragment><time datetime={entry.start}>{monthLabel(entry.start)}</time>{` ${DASH} `}</Fragment>}{entry.end ? <time datetime={entry.end}>{monthLabel(entry.end)}</time> : "Present"}</span>
+										<h3>{entry.organization}</h3>
+										<p class="tl-role">{entry.title}</p>
+										{entry.highlights.length > 0 && <ul class="tl-points">{entry.highlights.map((point) => <li>{point}</li>)}</ul>}
+										{entry.href && <a class="mono tl-go" href={entry.href} aria-label={`See the work: ${entry.organization}`}>See the work</a>}
+									</li>
+								))}
+							</ol>
+						</li>
+					);
+				if (group.kind === "education")
+					return (
+						<li class="tl-group tl-edu">
+							<div class="tl-side">
+								<span class="mono">Education</span>
+							</div>
+							<ol class="tl-schools">
+								{group.entries.map((entry) => (
+									<li id={`history-${entry.id}`}>
+										<h3>{entry.organization}</h3>
+										<p>{entry.title}</p>
+										{(entry.start || entry.end) && <span class="mono">{entry.start && <Fragment><time datetime={entry.start}>{monthLabel(entry.start)}</time>{entry.end && ` ${DASH} `}</Fragment>}{entry.end && <time datetime={entry.end}>{monthLabel(entry.end)}</time>}</span>}
+									</li>
+								))}
+							</ol>
+						</li>
+					);
+				return (
+					<li class="tl-group">
+						<div class="tl-side">
+							<span class="mono">{yearSpan(group.entries)}</span>
+							<h3 class="tl-org">{group.entries[0]?.organization}</h3>
+							<span class="mono tl-note">{tenureNote(group.entries)}</span>
+						</div>
+						<ol class="tl-roles">
+							{group.entries.map((entry) => (
+								<li id={`history-${entry.id}`}>
+									<div class="tl-head">
+										<h4>{entry.title}</h4>
+										<span class="mono">{entry.start && <Fragment><time datetime={entry.start}>{monthLabel(entry.start)}</time>{` ${DASH} `}</Fragment>}{entry.end ? <time datetime={entry.end}>{monthLabel(entry.end)}</time> : "Present"}</span>
+									</div>
+									{entry.highlights.length > 0 && <ul class="tl-points">{entry.highlights.map((point) => <li>{point}</li>)}</ul>}
+								</li>
+							))}
+						</ol>
+					</li>
+				);
+			})
+		}
+	</ol>
+</div>

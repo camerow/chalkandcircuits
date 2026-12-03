@@ -412,29 +412,331 @@ header .wrap {
   text-transform: uppercase;
   color: #676a88;
 }
-nav {
+/* Header navigation (src/components/SiteNav.astro).
+Replaces the old element rules: delete `nav`, `nav a`, `nav a:hover`,
+`nav a.cta`, `nav a.cta:hover`, and `nav a:not(.cta) { display: none }` in the
+980px block. */
+.site-nav {
   display: flex;
   align-items: center;
   gap: clamp(1rem, 2.2vw, 1.75rem);
 }
-nav a {
+.site-nav button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.site-nav > a,
+.nav-work > button {
+  padding: 10px 0;
   text-decoration: none;
+  white-space: nowrap;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   color: #565979;
 }
-nav a:hover {
+.site-nav > a:hover,
+.nav-work > button:hover,
+.nav-work:has(:popover-open) > button {
   color: #202234;
 }
-nav a.cta {
+.site-nav > a.cta {
   padding: 9px 14px;
   border-radius: 8px;
   color: #f8f5eb;
   background: #3d405b;
 }
-nav a.cta:hover {
+.site-nav > a.cta:hover {
   color: #fff;
   background: #202234;
+}
+.site-nav button:focus-visible {
+  outline: 2px solid #e07a5f;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+/* The page you are on: the dot from the eyebrows. */
+.site-nav > a[aria-current],
+.nav-work > .here {
+  color: #202234;
+}
+.site-nav > a[aria-current]:not(.cta)::before,
+.nav-work > .here::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.7em;
+  border-radius: 50%;
+  background: #e07a5f;
+  vertical-align: 0.18em;
+}
+.nav-work > button::after {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.6em;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  transform: translateY(-0.3em) rotate(135deg);
+  transition: transform 0.16s;
+}
+.nav-work:has(:popover-open) > button::after {
+  transform: translateY(0.05em) rotate(-45deg);
+}
+/* The list of work. A popover sits in the top layer, so it is placed against
+the viewport: under the header, on the right edge of the page column. */
+.nav-panel {
+  position: fixed;
+  inset: 74px
+    max(
+      clamp(1.25rem, 5vw, 4rem),
+      calc((100% - 1280px) / 2 + clamp(1.25rem, 5vw, 4rem))
+    )
+    auto auto;
+  width: min(23rem, calc(100% - 2.5rem));
+  max-height: calc(100dvh - 90px);
+  margin: 0;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 16px;
+  overflow: auto;
+  background: #fdfbf4;
+  box-shadow:
+    0 0 0 1px rgba(61, 64, 91, 0.12),
+    0 18px 44px rgba(32, 34, 52, 0.16);
+  font-family:
+    "Schibsted Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2c2f45;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.16s,
+    transform 0.16s,
+    overlay 0.16s allow-discrete,
+    display 0.16s allow-discrete;
+}
+.nav-panel:popover-open {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .nav-panel:popover-open {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.nav-panel.many {
+  width: min(42rem, calc(100% - 2.5rem));
+}
+.nav-panel p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.75rem 0.7rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+}
+.nav-panel ul {
+  margin: 0;
+  padding: 0.25rem 0 0;
+  list-style: none;
+  display: grid;
+  border-top: 1px solid rgba(61, 64, 91, 0.14);
+}
+.nav-panel.many ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 0.25rem;
+}
+.nav-panel a {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  text-decoration: none;
+}
+.nav-panel a:hover,
+.nav-panel a[aria-current] {
+  background: rgba(61, 64, 91, 0.07);
+}
+.nav-panel a:focus-visible {
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+/* Wins over `header svg`, which sizes the logo. */
+.nav-panel svg,
+.nav-panel i {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.nav-panel i {
+  display: grid;
+  place-items: center;
+  background: rgba(61, 64, 91, 0.1);
+  font-style: normal;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #3d405b;
+}
+.nav-panel b {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #202234;
+}
+.nav-panel a[aria-current] b::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 0.55em;
+  border-radius: 50%;
+  background: #e07a5f;
+  vertical-align: 0.15em;
+}
+.nav-panel small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #565979;
+}
+.nav-panel > button {
+  display: none;
+}
+/* Browsers from before 2024 have no popover: the list opens while Work has focus. */
+@supports not selector(:popover-open) {
+  .nav-work {
+    position: relative;
+  }
+  .nav-panel {
+    display: none;
+    position: absolute;
+    inset: calc(100% + 14px) auto auto -1rem;
+    opacity: 1;
+    transform: none;
+  }
+  .nav-work:focus-within .nav-panel {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel,
+  .nav-work > button::after {
+    transition: none;
+  }
+}
+/* Phones: the header becomes two rows. The logo row scrolls away and the row
+of links stays, so every section is one tap away with nothing to open. Work
+opens as a sheet from the bottom edge. */
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 60px;
+  }
+  header {
+    top: -52px;
+    height: auto;
+  }
+  header .wrap {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  header .wrap > a {
+    display: flex;
+    align-items: center;
+    height: 52px;
+  }
+  header .wrap > a svg {
+    width: 176px;
+  }
+  .site-nav {
+    flex: 0 0 calc(100% + 2 * clamp(1.25rem, 5vw, 4rem));
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 46px;
+    margin: 0 calc(-1 * clamp(1.25rem, 5vw, 4rem));
+    padding: 0 clamp(1.25rem, 5vw, 4rem);
+    border-top: 1px solid rgba(61, 64, 91, 0.1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .site-nav > a,
+  .nav-work > button {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+  .site-nav > a.cta {
+    padding: 7px 11px;
+  }
+  .nav-panel,
+  .nav-panel.many {
+    inset: auto 0 0;
+    width: 100%;
+    max-height: min(82dvh, 36rem);
+    padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    transform: translateY(16px);
+  }
+  .nav-panel::backdrop {
+    background: rgba(32, 34, 52, 0.36);
+  }
+  .nav-panel.many ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nav-panel.many small {
+    -webkit-line-clamp: 1;
+  }
+  .nav-panel > button {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.9rem;
+    border-top: 1px solid rgba(61, 64, 91, 0.14);
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #3d405b;
+  }
+}
+@media (max-width: 720px) {
+  @starting-style {
+    .nav-panel:popover-open {
+      transform: translateY(16px);
+    }
+  }
+}
+/* The narrowest phones: tighten the row so Contact stays in view. */
+@media (max-width: 350px) {
+  .site-nav {
+    gap: 0.5rem;
+  }
+  .site-nav > a,
+  .nav-work > button {
+    letter-spacing: 0.04em;
+  }
+  .site-nav > a.cta {
+    padding: 7px 9px;
+  }
 }
 a:focus-visible {
   outline: 2px solid #e07a5f;
@@ -2110,6 +2412,390 @@ figure.wide {
   color: #565979;
 }
 
+/* Work history (src/components/Timeline.astro). New rules, nothing to delete. */
+.tl {
+  --tl-gap: clamp(1.5rem, 3vw, 2.75rem);
+  --tl-side: calc((100% - var(--tl-gap)) / 3);
+  margin-top: 3.5rem;
+}
+.tl ol,
+.tl ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tl .mono {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+/* The chart: one row per tenure on a shared scale of years. Each later role
+in a tenure stands a step taller. */
+.tl-chart {
+  position: relative;
+  margin-bottom: 3.5rem;
+  padding-top: 0.5rem;
+}
+.tl-grid {
+  position: absolute;
+  inset: 0 0 0 calc(var(--tl-side) + var(--tl-gap));
+}
+.tl-grid i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--a);
+  border-left: 1px solid rgba(61, 64, 91, 0.09);
+}
+.tl-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-side) minmax(0, 1fr);
+  column-gap: var(--tl-gap);
+  align-items: end;
+  padding: 0.55rem 0;
+}
+.tl-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  line-height: 1;
+}
+.tl-name {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #202234;
+}
+.tl-row.ind .tl-name::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.6em;
+  border-radius: 50%;
+  background: #e07a5f;
+  vertical-align: 0.2em;
+}
+.tl-track {
+  position: relative;
+  height: 18px;
+  border-bottom: 1px solid rgba(61, 64, 91, 0.22);
+}
+.tl-track i {
+  position: absolute;
+  bottom: 0;
+  left: var(--a);
+  width: var(--w);
+  min-width: 5px;
+  height: calc(8px + var(--i) * 5px);
+  border-radius: 2px 2px 0 0;
+  background: #3d405b;
+}
+.tl-track i + i {
+  box-shadow: -2px 0 0 #f8f5eb;
+}
+.tl-row.ind .tl-track i {
+  background: #e07a5f;
+}
+.tl-axis {
+  padding: 0;
+}
+.tl-axis .tl-track {
+  grid-column: 2;
+  height: 1.75rem;
+  border: 0;
+}
+.tl-axis b {
+  position: absolute;
+  top: 0.5rem;
+  left: var(--a);
+  padding-left: 6px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+/* The list: a block per tenure, the organization on the left and its roles on
+the right, newest first. */
+.tl-group {
+  display: grid;
+  grid-template-columns: var(--tl-side) minmax(0, 1fr);
+  column-gap: var(--tl-gap);
+  row-gap: 1.25rem;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid rgba(61, 64, 91, 0.14);
+}
+.tl-side {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+.tl-org {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #202234;
+}
+.tl-roles li {
+  position: relative;
+  padding: 0 0 1.75rem 2rem;
+}
+.tl-roles li:last-child {
+  padding-bottom: 0;
+}
+/* The rail: a node per role, joined into one run. The newest is filled. */
+.tl-roles > li::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #3d405b;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.tl-roles > li:first-child::before {
+  background: #3d405b;
+}
+.tl-roles > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(0.4rem + 15px);
+  bottom: calc(-0.4rem + 4px);
+  left: 4.75px;
+  width: 1.5px;
+  background: rgba(61, 64, 91, 0.3);
+}
+.tl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  flex-wrap: wrap;
+}
+.tl-head h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #202234;
+}
+.tl-head .mono {
+  white-space: nowrap;
+}
+.tl .tl-points {
+  margin-top: 0.6rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.tl-points li {
+  position: relative;
+  max-width: 62ch;
+  padding: 0 0 0 1.1rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: #565979;
+}
+.tl-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.78em;
+  left: 0;
+  width: 7px;
+  height: 1.5px;
+  background: rgba(61, 64, 91, 0.4);
+}
+/* Independent products: cards rather than rows, and each one a way in. */
+.tl-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.tl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  border-radius: 20px;
+  background: #fdfbf4;
+  box-shadow:
+    0 0 0 1px rgba(61, 64, 91, 0.12),
+    0 18px 44px rgba(32, 34, 52, 0.08);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tl-card:has(.tl-go):hover {
+  transform: translateY(-3px);
+}
+.tl-card:has(.tl-go:focus-visible) {
+  outline: 2px solid #e07a5f;
+  outline-offset: 4px;
+}
+.tl-card h3 {
+  margin-top: 1rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #202234;
+}
+.tl-role {
+  margin-top: 0.4rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: #3d405b;
+}
+.tl .tl-card .tl-points {
+  margin: 1.1rem 0 1.5rem;
+}
+.tl-card .tl-points li {
+  font-size: 1rem;
+}
+.tl-go {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(61, 64, 91, 0.14);
+  text-decoration: none;
+  color: #202234;
+}
+/* The whole card is the link. */
+.tl-go::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+.tl-go:focus-visible {
+  outline: 0;
+}
+.tl-go::after {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.5em;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  transform: translateY(-0.08em) rotate(45deg);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tl-card:hover .tl-go::after {
+  transform: translate(0.3em, -0.08em) rotate(45deg);
+}
+/* Education: a closing note. */
+.tl-edu {
+  padding: 1.5rem 0 0;
+}
+.tl-schools {
+  display: grid;
+  gap: 1rem;
+}
+.tl-schools li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1.5rem;
+  align-items: baseline;
+}
+.tl-schools h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #3d405b;
+}
+.tl-schools p {
+  grid-column: 1;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #565979;
+}
+.tl-schools .mono {
+  grid-area: 1 / 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-card,
+  .tl-go::after {
+    transition: none;
+  }
+}
+@media (max-width: 980px) {
+  .tl {
+    --tl-side: 11.5rem;
+  }
+  .tl-label .mono {
+    display: none;
+  }
+  .tl-ind {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tl-ind .tl-side {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+  .tl-ind .tl-side .mono:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 720px) {
+  .tl {
+    margin-top: 2.5rem;
+  }
+  .tl-chart {
+    margin-bottom: 2.5rem;
+    padding-top: 0;
+  }
+  .tl-grid {
+    display: none;
+  }
+  .tl-row,
+  .tl-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tl-row {
+    row-gap: 0.3rem;
+    padding: 0.5rem 0;
+  }
+  .tl-label .mono {
+    display: inline;
+  }
+  .tl-axis {
+    padding: 0;
+  }
+  .tl-axis .tl-track {
+    grid-column: 1;
+  }
+  .tl-axis b {
+    padding-left: 0;
+  }
+  .tl-axis b:nth-child(even) {
+    display: none;
+  }
+  .tl-group {
+    padding: 1.75rem 0 2.25rem;
+  }
+  .tl-side,
+  .tl-ind .tl-side {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+  .tl-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tl-roles li {
+    padding-left: 1.6rem;
+  }
+  .tl-edu {
+    padding-bottom: 0;
+  }
+  .tl-schools li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tl-schools .mono {
+    grid-area: auto;
+  }
+}
+
 /* Closes a body-of-work page: the other bodies of work. */
 .more {
   padding: 4.5rem 0 5rem;
@@ -2236,9 +2922,6 @@ footer .meta {
   }
 }
 @media (max-width: 980px) {
-  nav a:not(.cta) {
-    display: none;
-  }
   .card-kind {
     order: -1;
     flex-basis: 100%;
