@@ -7,6 +7,7 @@ Will Cameron's portfolio site: a home page and a page per body of work, rendered
 ```bash
 pnpm dev          # Astro dev server on http://localhost:4321
 pnpm typecheck    # generate Worker types, then astro check
+pnpm format       # format with Prettier (CI runs pnpm format:check)
 pnpm build        # production build into dist/
 pnpm preview      # serve the production build locally
 pnpm deploy       # build and deploy to Cloudflare (ask Will first)
@@ -20,24 +21,24 @@ Local content lives in `.wrangler/state`; delete that folder to start again from
 
 ## Where things live
 
-| Path | What it holds |
-| --- | --- |
-| `seed/seed.json` | The content model and the starting copy. It is applied once, to an empty database. |
-| `src/pages/index.astro` | The home page: introduction, a card per body of work, working habits, work history. |
-| `src/pages/work/[slug].astro` | One body of work on its own page, at `/work/<case study slug>`. |
-| `src/pages/404.astro` | Any other address. |
-| `src/layouts/Base.astro` | Document head, header, contact footer. |
-| `src/components/SiteNav.astro` | Header navigation: a Work menu listing every case study, then the `primary` menu's links. |
-| `src/components/CaseStudy.astro` | One case study, with its in-depth sections. |
-| `src/components/WorkCard.astro` | The card that links to a body of work, on the home page and at the foot of the other work pages. |
-| `src/components/Timeline.astro` | The work history timeline. |
-| `src/lib/site.ts` | Loads what every page needs: the home entry and the case studies. |
-| `src/figures/*.html` | Hand-made HTML and CSS diagrams. Editors pick one by file name. |
-| `src/marks/*.svg` | Logos and wordmarks. |
-| `src/lib/brands.ts` | Theme classes and marks for each case study, picked by slug. |
-| `src/styles/site.css` | All styles. They are inlined into the page at build time. |
-| `public/assets` | Fonts and screenshots, served as static files. |
-| `tools/og-image.html` | Source for the link preview image. |
+| Path                             | What it holds                                                                                    |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `seed/seed.json`                 | The content model and the starting copy. It is applied once, to an empty database.               |
+| `src/pages/index.astro`          | The home page: introduction, a card per body of work, working habits, work history.              |
+| `src/pages/work/[slug].astro`    | One body of work on its own page, at `/work/<case study slug>`.                                  |
+| `src/pages/404.astro`            | Any other address.                                                                               |
+| `src/layouts/Base.astro`         | Document head, header, contact footer.                                                           |
+| `src/components/SiteNav.astro`   | Header navigation: a Work menu listing every case study, then the `primary` menu's links.        |
+| `src/components/CaseStudy.astro` | One case study, with its in-depth sections.                                                      |
+| `src/components/WorkCard.astro`  | The card that links to a body of work, on the home page and at the foot of the other work pages. |
+| `src/components/Timeline.astro`  | The work history timeline.                                                                       |
+| `src/lib/site.ts`                | Loads what every page needs: the home entry and the case studies.                                |
+| `src/figures/*.html`             | Hand-made HTML and CSS diagrams. Editors pick one by file name.                                  |
+| `src/marks/*.svg`                | Logos and wordmarks.                                                                             |
+| `src/lib/brands.ts`              | Theme classes and marks for each case study, picked by slug.                                     |
+| `src/styles/site.css`            | All styles. They are inlined into the page at build time.                                        |
+| `public/assets`                  | Fonts and screenshots, served as static files.                                                   |
+| `tools/og-image.html`            | Source for the link preview image.                                                               |
 
 ## Content model
 
@@ -60,4 +61,6 @@ A number that appears in both a figure and the copy has to be changed in both pl
 - Adding a figure means adding the file to `src/figures` and its name to the figure options on the `case_studies` and `deep_dives` fields.
 - `seed/seed.json` does not change a database that already has content. Change a live site's model in the admin, or follow the EmDash schema evolution guide.
 - `emdash-env.d.ts` is generated when the dev server starts. Do not edit it by hand.
+- CI runs `pnpm format:check` and `pnpm typecheck` on every pull request. Run `pnpm format` before committing.
+- Pull requests get a Cloudflare preview through Workers Builds. Previews use the `previews` block in `wrangler.jsonc`: a shared staging database and bucket, never production's, and no cron.
 - EmDash skills for agents are in `.agents/skills`. The EmDash docs are available through the `emdash-docs` server in `.mcp.json`.
