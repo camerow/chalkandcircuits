@@ -1,0 +1,27 @@
+---
+// One body of work on a page of its own: the case study, its in-depth
+// sections, and a way on to the next one.
+import { getEmDashCollection } from "emdash";
+import CaseStudy from "../../components/CaseStudy.astro";
+import WorkPager from "../../components/WorkPager.astro";
+import Base from "../../layouts/Base.astro";
+import { loadSite } from "../../lib/site";
+
+const { slug } = Astro.params;
+const [{ home, studies }, deepResult] = await Promise.all([
+	loadSite(Astro),
+	getEmDashCollection("deep_dives"),
+]);
+if (deepResult.error) throw deepResult.error;
+if (Astro.cache?.enabled) Astro.cache.set(deepResult.cacheHint);
+
+const study = studies.find((entry) => entry.id === slug);
+if (!study) return Astro.rewrite("/404");
+
+const deepDives = deepResult.entries.filter((entry) => entry.data.case_study === study.id);
+---
+
+<Base home={home} studies={studies} title={study.data.title} description={study.data.summary}>
+	<CaseStudy study={study} deepDives={deepDives} />
+	<WorkPager studies={studies} current={study.id} />
+</Base>

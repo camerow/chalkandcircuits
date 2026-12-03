@@ -1,20 +1,26 @@
 ---
 // The document, the header and the footer. The footer carries the contact
-// block, so it takes the home entry.
+// block, so it takes the home entry. The header lists the bodies of work.
 import type { ContentEntry } from "emdash";
 import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { createPublicPageContext } from "emdash/page";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
-import type { Home } from "../../emdash-env";
+import type { CaseStudy, Home } from "../../emdash-env";
+import SiteNav from "../components/SiteNav.astro";
 import footerMark from "../marks/footer.svg?raw";
 import logo from "../marks/logo.svg?raw";
 import "../styles/site.css";
 
 interface Props {
 	home?: ContentEntry<Home>;
+	/** The bodies of work, in order, for the navigation. */
+	studies?: ContentEntry<CaseStudy>[];
+	/** A page's own title. Without one the page is the home page. */
+	title?: string;
+	description?: string;
 }
 
-const { home } = Astro.props;
+const { home, studies = [], title: pageTitle, description } = Astro.props;
 const h = home?.data;
 
 const [settings, menu] = await Promise.all([
@@ -27,17 +33,28 @@ if (Astro.cache?.enabled) {
 }
 
 const siteName = settings.data.title ?? "Chalk & Circuits";
-const title = h?.meta_title ?? siteName;
+const title = pageTitle ? `${pageTitle} - ${siteName}` : (h?.meta_title ?? siteName);
+const works = studies.map((study) => ({
+	slug: study.id,
+	title: study.data.title,
+	summary: study.data.card_summary,
+}));
+// Menu links are written for the home page. An anchor such as "#how" is pointed
+// at the home page so it works from every page, and an anchor to a body of work
+// is dropped: the navigation lists those itself.
+const items = (menu.data?.items ?? [])
+	.filter((item) => !works.some((work) => item.url === `#${work.slug}`))
+	.map((item) => ({ ...item, url: item.url.startsWith("#") ? `/${item.url}` : item.url }));
 const absolute = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
 const page = createPublicPageContext({
 	Astro,
 	kind: "custom",
 	pageType: "website",
 	title,
-	description: h?.meta_description ?? settings.data.tagline,
+	description: description ?? h?.meta_description ?? settings.data.tagline,
 	canonical: absolute(Astro.url.pathname),
 	image: absolute("/assets/og.jpg"),
-	seo: { ogDescription: h?.social_description },
+	seo: { ogDescription: description ?? h?.social_description },
 	siteName,
 });
 ---
@@ -65,10 +82,8 @@ const page = createPublicPageContext({
 		<EmDashBodyStart page={page} />
 		<header>
 			<div class="wrap">
-				<a href="#top" aria-label={`${siteName}, back to top`}><Fragment set:html={logo} /></a>
-				<nav class="mono" aria-label="Sections">
-					{menu.data?.items.map((item) => <a class={item.cssClasses} href={item.url}>{item.label}</a>)}
-				</nav>
+				<a href="/" aria-label={`${siteName}, home`}><Fragment set:html={logo} /></a>
+				<SiteNav works={works} items={items} current={Astro.url.pathname} />
 			</div>
 		</header>
 		<main>

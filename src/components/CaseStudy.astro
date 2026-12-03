@@ -1,12 +1,13 @@
 ---
-// One product's case study. Copy comes from the entry; the brand styling and
-// the screenshots are picked by its slug.
+// One product's case study, which fills its own page. Copy comes from the entry;
+// the brand styling and the screenshots are picked by its slug.
 import type { ContentEntry } from "emdash";
 // The plain renderer: EmDash's own wrapper adds styles for galleries, embeds
 // and other blocks this prose never uses.
 import { PortableText } from "astro-portabletext";
 import type { CaseStudy, DeepDive as DeepDiveData } from "../../emdash-env";
 import { brandFor } from "../lib/brands";
+import { ordinal } from "../lib/site";
 import DeepDive from "./DeepDive.astro";
 import FigureRows from "./FigureRows.astro";
 import Notes from "./Notes.astro";
@@ -21,7 +22,7 @@ const { study, deepDives } = Astro.props;
 const d = study.data;
 const brand = brandFor(study.id);
 const label = brand.label;
-const number = String(d.position).padStart(2, "0");
+const number = ordinal(d.position);
 const cards = d.build_cards ?? [];
 ---
 
@@ -32,7 +33,7 @@ const cards = d.build_cards ?? [];
 				<span class={label}>Case study {number}{d.platforms && ` · ${d.platforms}`}</span>
 				<span class="lockup">
 					<Fragment set:html={brand.lockup} />
-					<h2>{brand.wordmark ? <Fragment set:html={brand.wordmark} /> : d.title}</h2>
+					<h1>{brand.wordmark ? <Fragment set:html={brand.wordmark} /> : d.title}</h1>
 				</span>
 				<p class="lead" {...study.edit.summary}>{d.summary}</p>
 			</div>

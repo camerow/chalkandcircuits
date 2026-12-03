@@ -1,33 +1,42 @@
 ---
-// The whole site is this one page: an introduction, a case study per product,
-// working habits and contact. Every word of copy comes from EmDash.
-import { getEmDashCollection, getEmDashEntry } from "emdash";
+// The home page: an introduction, the way into each body of work, how the work
+// gets done, and a work history. Every word of copy comes from EmDash.
+import { getEmDashCollection } from "emdash";
 // The plain renderer: EmDash's own wrapper adds styles for galleries, embeds
 // and other blocks this prose never uses.
 import { PortableText } from "astro-portabletext";
-import CaseStudy from "../components/CaseStudy.astro";
 import Pairs from "../components/Pairs.astro";
+import Timeline from "../components/Timeline.astro";
+import WorkCard from "../components/WorkCard.astro";
 import Base from "../layouts/Base.astro";
-import { brandFor } from "../lib/brands";
+import { loadSite, ordinal, workPath } from "../lib/site";
 
-const [homeResult, studiesResult, deepResult] = await Promise.all([
-	getEmDashEntry("home", "home"),
-	getEmDashCollection("case_studies"),
-	getEmDashCollection("deep_dives"),
+const [{ home, studies }, rolesResult] = await Promise.all([
+	loadSite(Astro),
+	getEmDashCollection("work_history"),
 ]);
-for (const result of [homeResult, studiesResult, deepResult]) {
-	if (result.error) throw result.error;
-	if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
-}
+// A site whose database predates the work history collection renders without the timeline.
+if (!rolesResult.error && Astro.cache?.enabled) Astro.cache.set(rolesResult.cacheHint);
 
-const home = homeResult.entry;
 const h = home?.data;
-const studies = studiesResult.entries.toSorted((a, b) => a.data.position - b.data.position);
-const deepDives = deepResult.entries;
-const number = (position: number) => String(position).padStart(2, "0");
+const published = new Set(studies.map((study) => study.id));
+// Newest first. A role with no start date, such as a degree, sorts by its end.
+const when = (role: { start?: string; end?: string }) => role.start || role.end || "";
+const roles = (rolesResult.error ? [] : rolesResult.entries)
+	.map(({ id, data }) => ({
+		id,
+		title: data.title,
+		organization: data.organization,
+		kind: data.kind,
+		start: data.start || undefined,
+		end: data.end || undefined,
+		highlights: (data.highlights ?? []).map((highlight) => highlight.text),
+		href: data.case_study && published.has(data.case_study) ? workPath(data.case_study) : undefined,
+	}))
+	.toSorted((a, b) => when(b).localeCompare(when(a)));
 ---
 
-<Base home={home ?? undefined}>
+<Base home={home} studies={studies}>
 	{
 		!home && (
 			<section class="hero">
@@ -48,27 +57,15 @@ const number = (position: number) => String(position).padStart(2, "0");
 					<span class="mono eyebrow" {...home.edit.hero_eyebrow}>{h.hero_eyebrow}</span>
 					<h1 {...home.edit.hero_title}>{h.hero_title}</h1>
 					<p class="lead" {...home.edit.hero_lead}>{h.hero_lead}</p>
+					{studies.length > 0 && <span class="mono work-label" id="work" {...home.edit.work_label}>{h.work_label ?? "Bodies of work"}</span>}
 					<div class="index">
-						{
-							studies.map((study) => {
-								const brand = brandFor(study.id);
-								return (
-									<a class={`card ${brand.card}`} href={`#${study.id}`}>
-										<span class="card-top"><Fragment set:html={brand.cardMark} /><span class="card-name">{brand.wordmark ? <Fragment set:html={brand.wordmark} /> : study.data.title}</span><span class={`${brand.label} card-kind`}>Case study {number(study.data.position)}</span></span>
-										<span class="card-what">{study.data.card_summary}</span>
-										<Pairs class="card-facts" label={brand.label} items={study.data.card_facts} />
-										<span class={`${brand.label} card-go down`}>How it is built</span>
-									</a>
-								);
-							})
-						}
+						{studies.map((study) => <WorkCard study={study} />)}
 					</div>
 					<Pairs class="tally" label="mono" items={h.tally} />
 				</div>
 			</section>
 		)
 	}
-	{studies.map((study) => <CaseStudy study={study} deepDives={deepDives.filter((entry) => entry.data.case_study === study.id)} />)}
 	{
 		home && h && (
 			<section class="how" id="how">
@@ -79,7 +76,7 @@ const number = (position: number) => String(position).padStart(2, "0");
 						{
 							h.habits?.map((habit, i) => (
 								<li>
-									<span class="mono">{number(i + 1)}</span>
+									<span class="mono">{ordinal(i + 1)}</span>
 									<h3>{habit.title}</h3>
 									<p>{habit.body}</p>
 								</li>
@@ -103,6 +100,27 @@ const number = (position: number) => String(position).padStart(2, "0");
 							}
 						</ul>
 					</div>
+				</div>
+			</section>
+		)
+	}
+	{
+		home && h && roles.length > 0 && (
+			<section class="history" id="history">
+				<div class="wrap">
+					<span class="mono eyebrow" {...home.edit.history_eyebrow}>{h.history_eyebrow ?? "Work history"}</span>
+					{h.history_title && <h2 {...home.edit.history_title}>{h.history_title}</h2>}
+					{h.history_lead && <p class="lead" {...home.edit.history_lead}>{h.history_lead}</p>}
+					<Timeline
+						entries={roles}
+						labels={{
+							independent: h.history_independent_label,
+							independentNote: h.history_independent_note,
+							link: h.history_link_label,
+							education: h.history_education_label,
+							present: h.history_present_label,
+						}}
+					/>
 				</div>
 			</section>
 		)
