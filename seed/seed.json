@@ -169,6 +169,31 @@
 					"type": "text"
 				},
 				{
+					"slug": "history_independent_label",
+					"label": "Work history: heading over your own products",
+					"type": "string"
+				},
+				{
+					"slug": "history_independent_note",
+					"label": "Work history: note under that heading (empty counts the products)",
+					"type": "string"
+				},
+				{
+					"slug": "history_link_label",
+					"label": "Work history: link to a body of work",
+					"type": "string"
+				},
+				{
+					"slug": "history_education_label",
+					"label": "Work history: education label",
+					"type": "string"
+				},
+				{
+					"slug": "history_present_label",
+					"label": "Work history: word for an open end date",
+					"type": "string"
+				},
+				{
 					"slug": "contact_eyebrow",
 					"label": "Contact: label",
 					"type": "string"
@@ -870,6 +895,11 @@
 					"history_eyebrow": "Work history",
 					"history_title": "Ten years of building, leading and shipping",
 					"history_lead": "A decade of engineering, after an English literature degree: real-time market charts, a mobile app taken from a blank repo to 80K daily users, a Bitcoin wallet team of thirteen, and now products of my own. I have an uncanny instinct for working with non-technical collaborators without making them feel out of their depth. I’ll walk anyone through setting up a repo so they can participate in the team SDLC.",
+					"history_independent_label": "Independent",
+					"history_independent_note": "2 products, in parallel",
+					"history_link_label": "See the work",
+					"history_education_label": "Education",
+					"history_present_label": "Present",
 					"contact_eyebrow": "Contact",
 					"contact_title": "Have an opportunity for me? I’d like to hear about it.",
 					"contact_body": "I’m Will Cameron. I build software in the Pacific Northwest and climb when I am not at the keyboard. I'm looking for high ownership, high impact work, and a team that values collaboration, quality and craft.",

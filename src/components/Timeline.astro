@@ -25,9 +25,24 @@ interface Props {
 	entries: TimelineEntry[];
 	/** "YYYY-MM", to pin the present. The render date is used without it. */
 	now?: string;
+	/** Wording from the home entry. A missing one falls back to the default. */
+	labels?: {
+		independent?: string;
+		/** Under the independent heading. Without it, a count of the products. */
+		independentNote?: string;
+		link?: string;
+		education?: string;
+		present?: string;
+	};
 }
 
-const { entries, now } = Astro.props;
+const { entries, now, labels = {} } = Astro.props;
+// The words around the dates. Each can be set in EmDash; durations and year
+// spans are worked out from the dates.
+const independentLabel = labels.independent || "Independent";
+const linkLabel = labels.link || "See the work";
+const educationLabel = labels.education || "Education";
+const presentLabel = labels.present || "Present";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DASH = "–";
@@ -74,7 +89,7 @@ const yearSpan = (list: TimelineEntry[]) => {
 	const first = starts.length ? yearOf(starts.reduce((a, b) => (a < b ? a : b))) : undefined;
 	const open = list.some((entry) => !entry.end);
 	const ends = list.flatMap((entry) => (entry.end ? [entry.end] : []));
-	const last = open ? "Present" : ends.length ? yearOf(ends.reduce((a, b) => (a > b ? a : b))) : undefined;
+	const last = open ? presentLabel : ends.length ? yearOf(ends.reduce((a, b) => (a > b ? a : b))) : undefined;
 	if (!first || first === last) return last ?? "";
 	return `${first} ${DASH} ${last}`;
 };
@@ -155,17 +170,17 @@ const years = Array.from({ length: (to - from) / 12 }, (_, i) => ({ label: from 
 						<li class="tl-group tl-ind">
 							<div class="tl-side">
 								<span class="mono">{yearSpan(group.entries)}</span>
-								<p class="tl-org">Independent</p>
-								<span class="mono tl-note">{independentNote(group.entries)}</span>
+								<p class="tl-org">{independentLabel}</p>
+								<span class="mono tl-note">{labels.independentNote || independentNote(group.entries)}</span>
 							</div>
 							<ol class="tl-cards">
 								{group.entries.map((entry) => (
 									<li class="tl-card" id={`history-${entry.id}`}>
-										<span class="mono eyebrow">{entry.start && <Fragment><time datetime={entry.start}>{monthLabel(entry.start)}</time>{` ${DASH} `}</Fragment>}{entry.end ? <time datetime={entry.end}>{monthLabel(entry.end)}</time> : "Present"}</span>
+										<span class="mono eyebrow">{entry.start && <Fragment><time datetime={entry.start}>{monthLabel(entry.start)}</time>{` ${DASH} `}</Fragment>}{entry.end ? <time datetime={entry.end}>{monthLabel(entry.end)}</time> : presentLabel}</span>
 										<h3>{entry.organization}</h3>
 										<p class="tl-role">{entry.title}</p>
 										{entry.highlights.length > 0 && <ul class="tl-points">{entry.highlights.map((point) => <li>{point}</li>)}</ul>}
-										{entry.href && <a class="mono tl-go" href={entry.href} aria-label={`See the work: ${entry.organization}`}>See the work</a>}
+										{entry.href && <a class="mono tl-go" href={entry.href} aria-label={`${linkLabel}: ${entry.organization}`}>{linkLabel}</a>}
 									</li>
 								))}
 							</ol>
@@ -175,7 +190,7 @@ const years = Array.from({ length: (to - from) / 12 }, (_, i) => ({ label: from 
 					return (
 						<li class="tl-group tl-edu">
 							<div class="tl-side">
-								<span class="mono">Education</span>
+								<span class="mono">{educationLabel}</span>
 							</div>
 							<ol class="tl-schools">
 								{group.entries.map((entry) => (
@@ -200,7 +215,7 @@ const years = Array.from({ length: (to - from) / 12 }, (_, i) => ({ label: from 
 								<li id={`history-${entry.id}`}>
 									<div class="tl-head">
 										<h4>{entry.title}</h4>
-										<span class="mono">{entry.start && <Fragment><time datetime={entry.start}>{monthLabel(entry.start)}</time>{` ${DASH} `}</Fragment>}{entry.end ? <time datetime={entry.end}>{monthLabel(entry.end)}</time> : "Present"}</span>
+										<span class="mono">{entry.start && <Fragment><time datetime={entry.start}>{monthLabel(entry.start)}</time>{` ${DASH} `}</Fragment>}{entry.end ? <time datetime={entry.end}>{monthLabel(entry.end)}</time> : presentLabel}</span>
 									</div>
 									{entry.highlights.length > 0 && <ul class="tl-points">{entry.highlights.map((point) => <li>{point}</li>)}</ul>}
 								</li>

@@ -28,6 +28,11 @@ export interface Home {
   history_eyebrow?: string;
   history_title?: string;
   history_lead?: string;
+  history_independent_label?: string;
+  history_independent_note?: string;
+  history_link_label?: string;
+  history_education_label?: string;
+  history_present_label?: string;
   contact_eyebrow?: string;
   contact_title?: string;
   contact_body?: string;

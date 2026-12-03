@@ -111,7 +111,16 @@ const roles = (rolesResult.error ? [] : rolesResult.entries)
 					<span class="mono eyebrow" {...home.edit.history_eyebrow}>{h.history_eyebrow ?? "Work history"}</span>
 					{h.history_title && <h2 {...home.edit.history_title}>{h.history_title}</h2>}
 					{h.history_lead && <p class="lead" {...home.edit.history_lead}>{h.history_lead}</p>}
-					<Timeline entries={roles} />
+					<Timeline
+						entries={roles}
+						labels={{
+							independent: h.history_independent_label,
+							independentNote: h.history_independent_note,
+							link: h.history_link_label,
+							education: h.history_education_label,
+							present: h.history_present_label,
+						}}
+					/>
 				</div>
 			</section>
 		)
