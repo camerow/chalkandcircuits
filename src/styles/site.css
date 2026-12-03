@@ -369,6 +369,7 @@ a {
 a:hover {
   text-decoration: none;
 }
+h1,
 h2,
 h3,
 h4,
@@ -465,6 +466,16 @@ the north-east arrow, and a fallback glyph sits off the line. */
   border-right: 1.5px solid;
   transform: translateY(-0.3em) rotate(135deg);
 }
+.go::after {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.55em;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  transform: translateY(-0.12em) rotate(45deg);
+}
 .eyebrow {
   display: flex;
   align-items: center;
@@ -504,8 +515,14 @@ the north-east arrow, and a fallback glyph sits off the line. */
   line-height: 1.5;
   color: #565979;
 }
+.work-label {
+  display: block;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(61, 64, 91, 0.14);
+}
 .index {
-  margin-top: 3rem;
+  margin-top: 1.5rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
@@ -602,7 +619,7 @@ the north-east arrow, and a fallback glyph sits off the line. */
     0 18px 44px rgba(0, 35, 66, 0.08);
 }
 .card-cc .card-name,
-.cc h2 {
+.cc h1 {
   font-family: "Poppins", system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -613,7 +630,7 @@ the north-east arrow, and a fallback glyph sits off the line. */
   line-height: 1;
 }
 .card-cc .card-name b,
-.cc h2 b {
+.cc h1 b {
   font-weight: 700;
   color: #0096e0;
 }
@@ -804,7 +821,7 @@ typefaces and colours on top, so the two read as two brands in one frame. */
 .st .pm {
   color: #f9dc5c;
 }
-.st h2 {
+.st h1 {
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   font-size: clamp(2.5rem, 4.8vw, 4rem);
   font-weight: 800;
@@ -1837,7 +1854,7 @@ figure.wide {
   text-transform: uppercase;
   color: #005485;
 }
-.cc h2 {
+.cc h1 {
   font-size: clamp(2.25rem, 4.4vw, 3.5rem);
   line-height: 1;
 }
@@ -2071,6 +2088,59 @@ figure.wide {
   line-height: 1.55;
 }
 
+/* Work history. The timeline's own rules follow. */
+.history {
+  padding: 5.5rem 0 6rem;
+  border-top: 1px solid rgba(61, 64, 91, 0.1);
+}
+.history h2 {
+  margin-top: 1.25rem;
+  max-width: 18ch;
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #202234;
+}
+.history .lead {
+  margin-top: 1.5rem;
+  max-width: 56ch;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: #565979;
+}
+
+/* Closes a body-of-work page: the other bodies of work. */
+.more {
+  padding: 4.5rem 0 5rem;
+}
+.more-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+}
+.more .back {
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #565979;
+}
+.more .back:hover {
+  color: #202234;
+}
+.more .back::before {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.7em;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
+  transform: translateY(-0.12em) rotate(45deg);
+}
+
 footer {
   background-color: #202234;
   background-image:
@@ -2211,7 +2281,8 @@ footer .meta {
     border-top: 1px solid rgba(61, 64, 91, 0.14);
   }
   .cs,
-  .how {
+  .how,
+  .history {
     padding: 4rem 0 4.5rem;
   }
   .cs-head {

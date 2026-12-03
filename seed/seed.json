@@ -3,7 +3,7 @@
 	"version": "1",
 	"meta": {
 		"name": "Chalk & Circuits",
-		"description": "Will Cameron's portfolio: a home page, case studies and in-depth sections.",
+		"description": "Will Cameron's portfolio: a home page, a page per body of work, in-depth sections and a work history.",
 		"author": "Will Cameron"
 	},
 	"settings": {
@@ -15,7 +15,7 @@
 			"slug": "home",
 			"label": "Home page",
 			"labelSingular": "Home page",
-			"description": "Everything on the page that is not a case study: the introduction, working habits, contact and footer. The site reads the entry with the slug \"home\".",
+			"description": "Everything on the home page that is not a case study: the introduction, working habits, work history heading, contact and footer. The site reads the entry with the slug \"home\".",
 			"icon": "house",
 			"supports": [
 				"drafts",
@@ -61,6 +61,11 @@
 					"slug": "hero_lead",
 					"label": "Introduction: lead",
 					"type": "text"
+				},
+				{
+					"slug": "work_label",
+					"label": "Bodies of work: label",
+					"type": "string"
 				},
 				{
 					"slug": "tally",
@@ -149,6 +154,21 @@
 					}
 				},
 				{
+					"slug": "history_eyebrow",
+					"label": "Work history: label",
+					"type": "string"
+				},
+				{
+					"slug": "history_title",
+					"label": "Work history: heading",
+					"type": "string"
+				},
+				{
+					"slug": "history_lead",
+					"label": "Work history: lead",
+					"type": "text"
+				},
+				{
 					"slug": "contact_eyebrow",
 					"label": "Contact: label",
 					"type": "string"
@@ -205,7 +225,7 @@
 			"slug": "case_studies",
 			"label": "Case studies",
 			"labelSingular": "Case study",
-			"description": "One entry per product. The slug is the section's anchor on the page and picks its brand styling.",
+			"description": "One entry per body of work. The slug is the page's address under /work/ and picks its brand styling.",
 			"icon": "briefcase",
 			"supports": [
 				"drafts",
@@ -226,7 +246,7 @@
 				},
 				{
 					"slug": "position",
-					"label": "Position on the page",
+					"label": "Position in the list",
 					"type": "integer",
 					"required": true
 				},
@@ -476,7 +496,7 @@
 			"slug": "deep_dives",
 			"label": "In-depth sections",
 			"labelSingular": "In-depth section",
-			"description": "A full-width section inside a case study. The slug is its anchor on the page.",
+			"description": "A full-width section inside a case study. The slug is its anchor on the case study's page.",
 			"icon": "magnifying-glass",
 			"supports": [
 				"drafts",
@@ -656,6 +676,82 @@
 					}
 				}
 			]
+		},
+		{
+			"slug": "work_history",
+			"label": "Work history",
+			"labelSingular": "Role",
+			"description": "One entry per role, shown as the timeline on the home page. Roles are ordered by start date, newest first. Roles next to each other with the same organization are drawn as one tenure.",
+			"icon": "clock-counter-clockwise",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 4,
+			"admin": {
+				"listColumns": [
+					"organization",
+					"start",
+					"end"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Role",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "organization",
+					"label": "Organization or product",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "kind",
+					"label": "Kind",
+					"type": "select",
+					"required": true,
+					"validation": {
+						"options": [
+							"independent",
+							"employment",
+							"education"
+						]
+					}
+				},
+				{
+					"slug": "start",
+					"label": "Start (YYYY-MM)",
+					"type": "string"
+				},
+				{
+					"slug": "end",
+					"label": "End (YYYY-MM or YYYY, empty for present)",
+					"type": "string"
+				},
+				{
+					"slug": "highlights",
+					"label": "Highlights",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "text",
+								"label": "Highlight",
+								"type": "text",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "case_study",
+					"label": "Case study slug (links the role to its page)",
+					"type": "string"
+				}
+			]
 		}
 	],
 	"menus": [
@@ -665,23 +761,18 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "sendtally",
-					"url": "#sendtally"
+					"label": "How I work",
+					"url": "/#how"
 				},
 				{
 					"type": "custom",
-					"label": "Car Calculus",
-					"url": "#carcalculus"
-				},
-				{
-					"type": "custom",
-					"label": "How I build",
-					"url": "#how"
+					"label": "History",
+					"url": "/#history"
 				},
 				{
 					"type": "custom",
 					"label": "Contact",
-					"url": "#contact",
+					"url": "/#contact",
 					"cssClasses": "cta"
 				}
 			]
@@ -700,7 +791,8 @@
 					"social_description": "Will Cameron designs, builds and ships software. Case studies of sendtally and Car Calculus: how each is designed, built, tested and served.",
 					"hero_eyebrow": "Will Cameron · Chalk & Circuits",
 					"hero_title": "Software inspired by life",
-					"hero_lead": "I’m Will. I design, build and ship my own products end to end: the design system, the apps, the servers, and the pipeline that gets them to people. Two are live. This is how each one is made.",
+					"hero_lead": "I’m Will. I design, build and ship my own products end to end: the design system, the apps, the servers, and the pipeline that gets them to people. I'm currently building a climbing and training app and a car cost of ownership and service tracking app. \n\nRead on to see how I'm building products in the era of AI.",
+					"work_label": "Bodies of work",
 					"tally": [
 						{
 							"label": "Products live",
@@ -711,12 +803,12 @@
 							"value": "3"
 						},
 						{
-							"label": "Commits since April 2026",
-							"value": "2,883"
+							"label": "Website visitors in the last 90 days",
+							"value": "4,500+"
 						},
 						{
-							"label": "Test files",
-							"value": "1,111"
+							"label": "Response to a tap or click, both apps",
+							"value": "<200ms"
 						}
 					],
 					"how_eyebrow": "Both products, the same habits",
@@ -728,7 +820,7 @@
 						},
 						{
 							"title": "Checks on every pull request",
-							"body": "Types, lint, formatting and 810 test files across the two products. Migrations are applied to a fresh database, or regenerated from the schema and compared. Commit messages are linted too, because version numbers are derived from them."
+							"body": "Types, lint, formatting and tests. Migrations are applied to a fresh database, or regenerated from the schema and compared. Commit messages are linted too, because version numbers are derived from them."
 						},
 						{
 							"title": "Plans and decisions on the record",
@@ -747,21 +839,7 @@
 								{
 									"_type": "span",
 									"_key": "k0002",
-									"text": "Most of the typing is done by AI coding agents. The quality comes from what surrounds them: a written brief, isolation, checks they cannot skip, and a person who reviews the work and owns what ships.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k0003",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k0004",
-									"text": "These are lines from the rule files in the two repositories. Agents cannot apply infrastructure changes or run destructive database commands without my say.",
+									"text": "Most of the typing is done by AI coding agents. I design the system, set the bar, check the result as a user would meet it, and own what ships. The quality comes from the process around the agents, not from catching their mistakes one by one.",
 									"marks": []
 								}
 							]
@@ -769,33 +847,32 @@
 					],
 					"rules": [
 						{
-							"quote": "Green unit tests are not proof a feature works.",
-							"note": "Every change is verified the way a user meets it: in a real browser, or in the app on a simulator."
+							"quote": "I design the system. Agents write the code.",
+							"note": "I outline the feature, and an agent turns the outline into a full spec. I own the architecture, the patterns and the system design. Implementation is delegated."
 						},
 						{
-							"quote": "Creating a worktree and doing the work in the originating session is a bug.",
-							"note": "One task, one isolated copy of the repository, one agent. Parallel work never shares a working tree."
+							"quote": "Specs are reviewed as pages, not text.",
+							"note": "Agents present each spec as an interactive page I can click through. I refine it until I'm happy, and approve it before any code exists."
 						},
 						{
-							"quote": "Architecture decisions (settled - do not relitigate without Will)",
-							"note": "The brief records what has been decided and why, so an agent builds on a decision instead of reopening it."
+							"quote": "Elephant-Goldfish Model (EGM) Planning",
+							"note": "The planning agent holds the whole conversation. The reviewing agent starts with no memory and sees only what was written, so any assumption left out of the spec shows up as a gap before it shows up as a bug."
 						},
 						{
-							"quote": "The Markdown spec is never the review surface.",
-							"note": "Plans are reviewed once, in the browser, as a rendered page. Approval is recorded on the plan before the code exists."
+							"quote": "Small pull requests, large launches.",
+							"note": "Stacked pull requests keep each change small enough to review properly, and a large effort can still ship all at once when the stack is done."
 						},
 						{
-							"quote": "Never reach for a primitive ramp step or a raw hex.",
-							"note": "Design rules are enforced where they can be: a formatter runs on every edit, lint bans hand-built grade and unit strings, and a stale design system fails the push."
-						},
-						{
-							"quote": "Report only findings that matter: correctness bugs, security or privacy issues, data loss",
-							"note": "A second model reviews a pull request on request, with read-only tools and a brief that rules out style nits."
+							"quote": "Three reviews before anything merges.",
+							"note": "I use the feature as a user would, in a browser or on a simulator. Several agent reviews run on the pull request, and then I review it myself."
 						}
 					],
+					"history_eyebrow": "Work history",
+					"history_title": "Ten years of building, leading and shipping",
+					"history_lead": "An English literature degree, then a decade of engineering: real-time market charts, a mobile app taken from a blank repo to 80K daily users, a Bitcoin wallet team of thirteen, and now products of my own.",
 					"contact_eyebrow": "Contact",
 					"contact_title": "Have an opportunity for me? I’d like to hear about it.",
-					"contact_body": "I’m Will Cameron. I build software in the Pacific Northwest and climb when I am not at the keyboard. I'm looking for high ownersip, high impact work, and a team that values collaboration, quality and craft.",
+					"contact_body": "I’m Will Cameron. I build software in the Pacific Northwest and climb when I am not at the keyboard. I'm looking for high ownership, high impact work, and a team that values collaboration, quality and craft.",
 					"contact_email": "will@chalkandcircuits.com",
 					"contact_links": [
 						{
@@ -815,8 +892,8 @@
 							"url": "https://carcalculus.com"
 						}
 					],
-					"footer_note": "Chalk & Circuits LLC - 2026 · rendered on Cloudflare Workers, copy managed in EmDash",
-					"footer_disclaimer": "sendtally is not affiliated with Strava"
+					"footer_note": "Chalk & Circuits LLC - 2026 · rendered on Cloudflare Workers with EmDash",
+					"footer_disclaimer": ""
 				}
 			}
 		],
@@ -1278,6 +1355,179 @@
 							"value": "0.10 cents"
 						}
 					]
+				}
+			}
+		],
+		"work_history": [
+			{
+				"id": "role-sendtally",
+				"slug": "sendtally",
+				"status": "published",
+				"data": {
+					"title": "Designer and Engineer",
+					"organization": "Sendtally",
+					"kind": "independent",
+					"start": "2026-09",
+					"highlights": [
+						{
+							"text": "Designed and shipped Sendtally, a climbing session log, from first concept to a live Google Play app in under 3 months."
+						},
+						{
+							"text": "Built an agent interface (MCP) so an AI assistant can log sessions, read history, and build training plans in conversation, turning a log into something you talk to."
+						},
+						{
+							"text": "Designed a personal 1 to 10 effort score that rates each session against the climber’s own last 8 weeks, so the number means something to that person."
+						}
+					],
+					"case_study": "sendtally"
+				}
+			},
+			{
+				"id": "role-car-calculus",
+				"slug": "car-calculus",
+				"status": "published",
+				"data": {
+					"title": "Designer and Engineer",
+					"organization": "Car Calculus",
+					"kind": "independent",
+					"start": "2026-05",
+					"highlights": [
+						{
+							"text": "Designed and built carcalculus.com, interactive tools that make a car’s hidden costs visible as one number: true monthly cost, cost per mile, and equity."
+						},
+						{
+							"text": "Designed side-by-side comparisons that break each result into depreciation, opportunity cost, insurance, fuel, maintenance, taxes, and loan payment, making a complex decision easy to read."
+						},
+						{
+							"text": "Built in React, TypeScript, and Next.js with a multi-agent AI workflow (Claude Code and Codex), moving from idea to working product in days."
+						}
+					],
+					"case_study": "carcalculus"
+				}
+			},
+			{
+				"id": "role-leather-director",
+				"slug": "leather-director",
+				"status": "published",
+				"data": {
+					"title": "Director, Leather Wallet",
+					"organization": "Trust Machines",
+					"kind": "employment",
+					"start": "2025-06",
+					"end": "2026-04",
+					"highlights": [
+						{
+							"text": "Owned Leather, the leading Bitcoin wallet on Stacks (100K+ users), across engineering, design, marketing, and support, with 13 reports."
+						},
+						{
+							"text": "Ran marketing and release communications after the team departed, telling the product’s story to users and community."
+						},
+						{
+							"text": "Presented weekly to executive leadership on product performance and where to invest."
+						}
+					]
+				}
+			},
+			{
+				"id": "role-leather-engineering-manager",
+				"slug": "leather-engineering-manager",
+				"status": "published",
+				"data": {
+					"title": "Engineering Manager, Leather Wallet",
+					"organization": "Trust Machines",
+					"kind": "employment",
+					"start": "2024-06",
+					"end": "2025-06",
+					"highlights": [
+						{
+							"text": "Shipped Leather’s first iOS and Android app within 6 months by narrowing scope to the core experience."
+						},
+						{
+							"text": "Expanded a cross-platform design system so one team ships extension, mobile, and desktop with one visual language."
+						}
+					]
+				}
+			},
+			{
+				"id": "role-cryptowatch-engineering-lead",
+				"slug": "cryptowatch-engineering-lead",
+				"status": "published",
+				"data": {
+					"title": "Engineering Lead, Cryptowatch Mobile",
+					"organization": "Kraken",
+					"kind": "employment",
+					"start": "2021-12",
+					"end": "2024-06",
+					"highlights": [
+						{
+							"text": "Grew Cryptowatch mobile past the established web app in daily active users, and scaled the team from 1 to 11 engineers."
+						}
+					]
+				}
+			},
+			{
+				"id": "role-cryptowatch-founding-mobile-engineer",
+				"slug": "cryptowatch-founding-mobile-engineer",
+				"status": "published",
+				"data": {
+					"title": "Founding Mobile Engineer, Cryptowatch Mobile",
+					"organization": "Kraken",
+					"kind": "employment",
+					"start": "2020-10",
+					"end": "2021-12",
+					"highlights": [
+						{
+							"text": "Built the Cryptowatch app from zero to launch in Flutter, reaching 80K DAU and a 4.8-star rating."
+						},
+						{
+							"text": "Engineered real-time charts and order books over WebSockets, rendering at 60fps."
+						}
+					]
+				}
+			},
+			{
+				"id": "role-cryptowatch-lead-frontend-engineer",
+				"slug": "cryptowatch-lead-frontend-engineer",
+				"status": "published",
+				"data": {
+					"title": "Lead Frontend Engineer, Cryptowatch",
+					"organization": "Kraken",
+					"kind": "employment",
+					"start": "2018-02",
+					"end": "2020-10",
+					"highlights": [
+						{
+							"text": "Built high-fidelity, real-time market visualizations with live charting, partnering closely with design on visual quality and interaction."
+						}
+					]
+				}
+			},
+			{
+				"id": "role-emergency-reporting",
+				"slug": "emergency-reporting",
+				"status": "published",
+				"data": {
+					"title": "Full Stack Engineer",
+					"organization": "Emergency Reporting",
+					"kind": "employment",
+					"start": "2016-08",
+					"end": "2018-01",
+					"highlights": [
+						{
+							"text": "Built React, PHP, and MySQL features for software used by fire departments and EMS agencies."
+						}
+					]
+				}
+			},
+			{
+				"id": "role-western-washington-university",
+				"slug": "western-washington-university",
+				"status": "published",
+				"data": {
+					"title": "BA, English Literature · Post-bac, Secondary Education",
+					"organization": "Western Washington University",
+					"kind": "education",
+					"end": "2010"
 				}
 			}
 		]

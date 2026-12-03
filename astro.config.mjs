@@ -9,13 +9,14 @@ export default defineConfig({
 	site: "https://chalkandcircuits.com",
 	output: "server",
 	adapter: cloudflare(),
-	// The page is one document with its styles inline, as it was when it was a static file.
+	// Each page is one document with its styles inline, as it was when it was a static file.
 	build: { inlineStylesheets: "always" },
 	// A cache hit is served from Cloudflare's cache without running the Worker.
 	// EmDash purges these tags when an entry in the named collection is published.
 	cache: { provider: cacheCloudflare() },
 	routeRules: {
-		"/": { maxAge: 86_400, swr: 604_800, tags: ["home", "case_studies", "deep_dives", "all"] },
+		"/": { maxAge: 86_400, swr: 604_800, tags: ["home", "case_studies", "work_history", "all"] },
+		"/work/[slug]": { maxAge: 86_400, swr: 604_800, tags: ["home", "case_studies", "deep_dives", "all"] },
 	},
 	integrations: [
 		react(), // the EmDash admin is a React app; the public page ships no scripts

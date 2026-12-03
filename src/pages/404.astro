@@ -1,0 +1,27 @@
+---
+// Any address the site does not have, including a body of work that is not published.
+import Base from "../layouts/Base.astro";
+import { loadSite, workPath } from "../lib/site";
+
+const { home, studies } = await loadSite(Astro);
+Astro.response.status = 404;
+---
+
+<Base home={home} studies={studies} title="Page not found">
+	<section class="hero">
+		<div class="wrap">
+			<span class="mono eyebrow">404</span>
+			<h1>Nothing lives at this address</h1>
+			<p class="lead">
+				The work is at <a href="/">the home page</a>{studies.length > 0 && ", or go straight to "}{
+					studies.map((study, i) => (
+						<Fragment>
+							{i > 0 && (i === studies.length - 1 ? " or " : ", ")}
+							<a href={workPath(study.id)}>{study.data.title}</a>
+						</Fragment>
+					))
+				}.
+			</p>
+		</div>
+	</section>
+</Base>
