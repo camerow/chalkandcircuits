@@ -19,25 +19,23 @@ const d = entry.data;
 <div class="deep" id={entry.id}>
 	<div class="wrap">
 		<div class="deep-head">
-			<span class={label} {...entry.edit.kicker}>{d.kicker}</span>
+			<span class={label} {...entry.edit.kicker}>
+				{d.kicker}
+			</span>
 			<h3 {...entry.edit.title}>{d.title}</h3>
 			<p {...entry.edit.intro}>{d.intro}</p>
-			{
-				d.release_status && (
-					<p class="status">
-						<b>Status:</b> {d.release_status}
-					</p>
-				)
-			}
+			{d.release_status && (
+				<p class="status">
+					<b>Status:</b> {d.release_status}
+				</p>
+			)}
 		</div>
-		{
-			d.overview_figure && (
-				<figure class="wide">
-					<Figure name={d.overview_figure} />
-					<figcaption {...entry.edit.overview_caption}>{d.overview_caption}</figcaption>
-				</figure>
-			)
-		}
+		{d.overview_figure && (
+			<figure class="wide">
+				<Figure name={d.overview_figure} />
+				<figcaption {...entry.edit.overview_caption}>{d.overview_caption}</figcaption>
+			</figure>
+		)}
 		<FigureRows rows={d.rows} label={label} />
 		<Notes notes={d.notes} facts={d.facts} label={label} />
 	</div>

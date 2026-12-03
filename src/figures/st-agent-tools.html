@@ -1,86 +1,82 @@
 <div class="fx">
-  <div class="cols outer">
-    <div class="node low">
-      <span class="lbl">The app</span>
-      <b>Phone and web</b>
-      <small>Someone logs a session by hand.</small>
-    </div>
-    <div class="node chat">
-      <span class="lbl">An AI agent</span>
-      <p class="ask">
-        Build me a winter strength plan: six weeks, around my Tuesday gym
-        nights.
-      </p>
-      <span class="call">calls save_block</span>
-      <p class="rep">
-        Saved “Winter strength” to your sendtally calendar: six weeks,
-        starting Monday 26 October.
-      </p>
-    </div>
-    <div class="wire thru"><span>typed client</span></div>
-    <div class="wire thru"><span>OAuth sign-in</span></div>
-  </div>
-  <div class="bound">
-    <span class="lbl">One Hono Worker</span>
-    <div class="cols">
-      <div class="wire"></div>
-      <div class="wire"></div>
-      <div class="node">
-        <b>The app’s routes</b>
-        <small>Inputs validated with Zod.</small>
-      </div>
-      <div class="node">
-        <b>/mcp</b>
-        <small>Model Context Protocol endpoint, 14 tools.</small>
-        <ul class="gates">
-          <li>60 calls a minute per user</li>
-          <li>Batch deletes capped at 100</li>
-          <li>Inputs and outputs stripped from analytics</li>
-        </ul>
-      </div>
-      <div class="wire g"><span>calls</span></div>
-      <div class="wire g"><span>calls</span></div>
-    </div>
-    <div class="node g">
-      <b>The same functions</b>
-      <div class="chips">
-        <span class="chip">writeManualSession</span>
-        <span class="chip">deleteOwnSession</span>
-        <span class="chip">exerciseBody</span>
-      </div>
-    </div>
-  </div>
-  <div class="wire"></div>
-  <div class="node"><b>D1 database</b></div>
-  <div class="tools">
-    <div>
-      <span class="lbl">Read · 4</span>
-      <div class="chips">
-        <span class="chip">get_climbing_summary</span>
-        <span class="chip">list_sessions</span>
-        <span class="chip">get_training_library</span>
-        <span class="chip">get_plan</span>
-      </div>
-    </div>
-    <div>
-      <span class="lbl">Write · 6</span>
-      <div class="chips">
-        <span class="chip">save_exercise</span>
-        <span class="chip">save_workout</span>
-        <span class="chip">save_block</span>
-        <span class="chip">import_climbing_log</span>
-        <span class="chip">log_session</span>
-        <span class="chip">update_session</span>
-      </div>
-    </div>
-    <div class="del">
-      <span class="lbl">Delete · 4, marked destructive</span>
-      <div class="chips">
-        <span class="chip">delete_exercise</span>
-        <span class="chip">delete_workout</span>
-        <span class="chip">delete_block</span>
-        <span class="chip">delete_session</span>
-      </div>
-    </div>
-  </div>
+	<div class="cols outer">
+		<div class="node low">
+			<span class="lbl">The app</span>
+			<b>Phone and web</b>
+			<small>Someone logs a session by hand.</small>
+		</div>
+		<div class="node chat">
+			<span class="lbl">An AI agent</span>
+			<p class="ask">Build me a winter strength plan: six weeks, around my Tuesday gym nights.</p>
+			<span class="call">calls save_block</span>
+			<p class="rep">
+				Saved “Winter strength” to your sendtally calendar: six weeks, starting Monday 26 October.
+			</p>
+		</div>
+		<div class="wire thru"><span>typed client</span></div>
+		<div class="wire thru"><span>OAuth sign-in</span></div>
+	</div>
+	<div class="bound">
+		<span class="lbl">One Hono Worker</span>
+		<div class="cols">
+			<div class="wire"></div>
+			<div class="wire"></div>
+			<div class="node">
+				<b>The app’s routes</b>
+				<small>Inputs validated with Zod.</small>
+			</div>
+			<div class="node">
+				<b>/mcp</b>
+				<small>Model Context Protocol endpoint, 14 tools.</small>
+				<ul class="gates">
+					<li>60 calls a minute per user</li>
+					<li>Batch deletes capped at 100</li>
+					<li>Inputs and outputs stripped from analytics</li>
+				</ul>
+			</div>
+			<div class="wire g"><span>calls</span></div>
+			<div class="wire g"><span>calls</span></div>
+		</div>
+		<div class="node g">
+			<b>The same functions</b>
+			<div class="chips">
+				<span class="chip">writeManualSession</span>
+				<span class="chip">deleteOwnSession</span>
+				<span class="chip">exerciseBody</span>
+			</div>
+		</div>
+	</div>
+	<div class="wire"></div>
+	<div class="node"><b>D1 database</b></div>
+	<div class="tools">
+		<div>
+			<span class="lbl">Read · 4</span>
+			<div class="chips">
+				<span class="chip">get_climbing_summary</span>
+				<span class="chip">list_sessions</span>
+				<span class="chip">get_training_library</span>
+				<span class="chip">get_plan</span>
+			</div>
+		</div>
+		<div>
+			<span class="lbl">Write · 6</span>
+			<div class="chips">
+				<span class="chip">save_exercise</span>
+				<span class="chip">save_workout</span>
+				<span class="chip">save_block</span>
+				<span class="chip">import_climbing_log</span>
+				<span class="chip">log_session</span>
+				<span class="chip">update_session</span>
+			</div>
+		</div>
+		<div class="del">
+			<span class="lbl">Delete · 4, marked destructive</span>
+			<div class="chips">
+				<span class="chip">delete_exercise</span>
+				<span class="chip">delete_workout</span>
+				<span class="chip">delete_block</span>
+				<span class="chip">delete_session</span>
+			</div>
+		</div>
+	</div>
 </div>

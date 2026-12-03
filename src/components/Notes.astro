@@ -18,17 +18,15 @@ const { title, notes = [], facts, label } = Astro.props;
 
 {title && <h3 class={`${label} part`}>{title}</h3>}
 <div class="lens">
-	{
-		notes.map((note) => (
-			<div>
-				<span class={label}>{note.tag}</span>
-				<div class="pt">
-					<h4>{note.title}</h4>
-					<p>{note.body}</p>
-					<Figure name={note.figure} />
-				</div>
+	{notes.map((note) => (
+		<div>
+			<span class={label}>{note.tag}</span>
+			<div class="pt">
+				<h4>{note.title}</h4>
+				<p>{note.body}</p>
+				<Figure name={note.figure} />
 			</div>
-		))
-	}
+		</div>
+	))}
 </div>
 <Pairs class="facts" label={label} items={facts} />

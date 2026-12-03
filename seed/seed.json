@@ -17,10 +17,7 @@
 			"labelSingular": "Home page",
 			"description": "Everything on the home page that is not a case study: the introduction, working habits, work history heading, contact and footer. The site reads the entry with the slug \"home\".",
 			"icon": "house",
-			"supports": [
-				"drafts",
-				"revisions"
-			],
+			"supports": ["drafts", "revisions"],
 			"sortOrder": 1,
 			"admin": {
 				"quickCreate": false
@@ -252,15 +249,10 @@
 			"labelSingular": "Case study",
 			"description": "One entry per body of work. The slug is the page's address under /work/ and picks its brand styling.",
 			"icon": "briefcase",
-			"supports": [
-				"drafts",
-				"revisions"
-			],
+			"supports": ["drafts", "revisions"],
 			"sortOrder": 2,
 			"admin": {
-				"listColumns": [
-					"position"
-				]
+				"listColumns": ["position"]
 			},
 			"fields": [
 				{
@@ -523,10 +515,7 @@
 			"labelSingular": "In-depth section",
 			"description": "A full-width section inside a case study. The slug is its anchor on the case study's page.",
 			"icon": "magnifying-glass",
-			"supports": [
-				"drafts",
-				"revisions"
-			],
+			"supports": ["drafts", "revisions"],
 			"sortOrder": 3,
 			"fields": [
 				{
@@ -708,17 +697,10 @@
 			"labelSingular": "Role",
 			"description": "One entry per role, shown as the timeline on the home page. Roles are ordered by start date, newest first. Roles next to each other with the same organization are drawn as one tenure.",
 			"icon": "clock-counter-clockwise",
-			"supports": [
-				"drafts",
-				"revisions"
-			],
+			"supports": ["drafts", "revisions"],
 			"sortOrder": 4,
 			"admin": {
-				"listColumns": [
-					"organization",
-					"start",
-					"end"
-				]
+				"listColumns": ["organization", "start", "end"]
 			},
 			"fields": [
 				{
@@ -739,11 +721,7 @@
 					"type": "select",
 					"required": true,
 					"validation": {
-						"options": [
-							"independent",
-							"employment",
-							"education"
-						]
+						"options": ["independent", "employment", "education"]
 					}
 				},
 				{

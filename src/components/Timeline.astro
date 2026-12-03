@@ -89,7 +89,11 @@ const yearSpan = (list: TimelineEntry[]) => {
 	const first = starts.length ? yearOf(starts.reduce((a, b) => (a < b ? a : b))) : undefined;
 	const open = list.some((entry) => !entry.end);
 	const ends = list.flatMap((entry) => (entry.end ? [entry.end] : []));
-	const last = open ? presentLabel : ends.length ? yearOf(ends.reduce((a, b) => (a > b ? a : b))) : undefined;
+	const last = open
+		? presentLabel
+		: ends.length
+			? yearOf(ends.reduce((a, b) => (a > b ? a : b)))
+			: undefined;
 	if (!first || first === last) return last ?? "";
 	return `${first} ${DASH} ${last}`;
 };
@@ -116,7 +120,9 @@ const independentNote = (list: TimelineEntry[]) =>
 // the present year. A tenure is one row, and each later role in it stands a
 // step taller, so a promotion reads as a step up.
 const dated = entries.filter((entry) => entry.start);
-const from = dated.length ? Math.min(...dated.map((entry) => Number(yearOf(entry.start!)))) * 12 : present;
+const from = dated.length
+	? Math.min(...dated.map((entry) => Number(yearOf(entry.start!)))) * 12
+	: present;
 const to = (Math.floor(present / 12) + 1) * 12;
 const percent = (index: number) => `${(((index - from) / (to - from)) * 100).toFixed(2)}%`;
 const bar = (entry: TimelineEntry, step: number) => {
@@ -127,7 +133,12 @@ const bar = (entry: TimelineEntry, step: number) => {
 const rows = groups.flatMap((group) => {
 	const list = group.entries.filter((entry) => entry.start);
 	if (group.kind === "independent")
-		return list.map((entry) => ({ kind: "ind", name: entry.organization, span: yearSpan([entry]), bars: [bar(entry, 0)] }));
+		return list.map((entry) => ({
+			kind: "ind",
+			name: entry.organization,
+			span: yearSpan([entry]),
+			bars: [bar(entry, 0)],
+		}));
 	if (group.kind !== "employment" || !list.length) return [];
 	const oldestFirst = list.toReversed();
 	return [
@@ -139,91 +150,159 @@ const rows = groups.flatMap((group) => {
 		},
 	];
 });
-const years = Array.from({ length: (to - from) / 12 }, (_, i) => ({ label: from / 12 + i, at: percent(from + i * 12) }));
+const years = Array.from({ length: (to - from) / 12 }, (_, i) => ({
+	label: from / 12 + i,
+	at: percent(from + i * 12),
+}));
 ---
 
 <div class="tl">
-	{
-		rows.length > 0 && (
-			<div class="tl-chart" aria-hidden="true">
-				<div class="tl-grid">
-					{years.map((year) => <i style={`--a:${year.at}`} />)}
-					<i style="--a:100%" />
-				</div>
-				{rows.map((row) => (
-					<div class={`tl-row ${row.kind}`}>
-						<span class="tl-label"><span class="tl-name">{row.name}</span><span class="mono">{row.span}</span></span>
-						<span class="tl-track">{row.bars.map((style) => <i style={style} />)}</span>
-					</div>
+	{rows.length > 0 && (
+		<div class="tl-chart" aria-hidden="true">
+			<div class="tl-grid">
+				{years.map((year) => (
+					<i style={`--a:${year.at}`} />
 				))}
-				<div class="tl-row tl-axis">
-					<span class="tl-track mono">{years.map((year) => <b style={`--a:${year.at}`}>{year.label}</b>)}</span>
-				</div>
+				<i style="--a:100%" />
 			</div>
-		)
-	}
+			{rows.map((row) => (
+				<div class={`tl-row ${row.kind}`}>
+					<span class="tl-label">
+						<span class="tl-name">{row.name}</span>
+						<span class="mono">{row.span}</span>
+					</span>
+					<span class="tl-track">
+						{row.bars.map((style) => (
+							<i style={style} />
+						))}
+					</span>
+				</div>
+			))}
+			<div class="tl-row tl-axis">
+				<span class="tl-track mono">
+					{years.map((year) => (
+						<b style={`--a:${year.at}`}>{year.label}</b>
+					))}
+				</span>
+			</div>
+		</div>
+	)}
 	<ol class="tl-list">
-		{
-			groups.map((group) => {
-				if (group.kind === "independent")
-					return (
-						<li class="tl-group tl-ind">
-							<div class="tl-side">
-								<span class="mono">{yearSpan(group.entries)}</span>
-								<p class="tl-org">{independentLabel}</p>
-								<span class="mono tl-note">{labels.independentNote || independentNote(group.entries)}</span>
-							</div>
-							<ol class="tl-cards">
-								{group.entries.map((entry) => (
-									<li class="tl-card" id={`history-${entry.id}`}>
-										<span class="mono eyebrow">{entry.start && <Fragment><time datetime={entry.start}>{monthLabel(entry.start)}</time>{` ${DASH} `}</Fragment>}{entry.end ? <time datetime={entry.end}>{monthLabel(entry.end)}</time> : presentLabel}</span>
-										<h3>{entry.organization}</h3>
-										<p class="tl-role">{entry.title}</p>
-										{entry.highlights.length > 0 && <ul class="tl-points">{entry.highlights.map((point) => <li>{point}</li>)}</ul>}
-										{entry.href && <a class="mono tl-go" href={entry.href} aria-label={`${linkLabel}: ${entry.organization}`}>{linkLabel}</a>}
-									</li>
-								))}
-							</ol>
-						</li>
-					);
-				if (group.kind === "education")
-					return (
-						<li class="tl-group tl-edu">
-							<div class="tl-side">
-								<span class="mono">{educationLabel}</span>
-							</div>
-							<ol class="tl-schools">
-								{group.entries.map((entry) => (
-									<li id={`history-${entry.id}`}>
-										<h3>{entry.organization}</h3>
-										<p>{entry.title}</p>
-										{(entry.start || entry.end) && <span class="mono">{entry.start && <Fragment><time datetime={entry.start}>{monthLabel(entry.start)}</time>{entry.end && ` ${DASH} `}</Fragment>}{entry.end && <time datetime={entry.end}>{monthLabel(entry.end)}</time>}</span>}
-									</li>
-								))}
-							</ol>
-						</li>
-					);
+		{groups.map((group) => {
+			if (group.kind === "independent")
 				return (
-					<li class="tl-group">
+					<li class="tl-group tl-ind">
 						<div class="tl-side">
 							<span class="mono">{yearSpan(group.entries)}</span>
-							<h3 class="tl-org">{group.entries[0]?.organization}</h3>
-							<span class="mono tl-note">{tenureNote(group.entries)}</span>
+							<p class="tl-org">{independentLabel}</p>
+							<span class="mono tl-note">
+								{labels.independentNote || independentNote(group.entries)}
+							</span>
 						</div>
-						<ol class="tl-roles">
+						<ol class="tl-cards">
 							{group.entries.map((entry) => (
-								<li id={`history-${entry.id}`}>
-									<div class="tl-head">
-										<h4>{entry.title}</h4>
-										<span class="mono">{entry.start && <Fragment><time datetime={entry.start}>{monthLabel(entry.start)}</time>{` ${DASH} `}</Fragment>}{entry.end ? <time datetime={entry.end}>{monthLabel(entry.end)}</time> : presentLabel}</span>
-									</div>
-									{entry.highlights.length > 0 && <ul class="tl-points">{entry.highlights.map((point) => <li>{point}</li>)}</ul>}
+								<li class="tl-card" id={`history-${entry.id}`}>
+									<span class="mono eyebrow">
+										{entry.start && (
+											<Fragment>
+												<time datetime={entry.start}>{monthLabel(entry.start)}</time>
+												{` ${DASH} `}
+											</Fragment>
+										)}
+										{entry.end ? (
+											<time datetime={entry.end}>{monthLabel(entry.end)}</time>
+										) : (
+											presentLabel
+										)}
+									</span>
+									<h3>{entry.organization}</h3>
+									<p class="tl-role">{entry.title}</p>
+									{entry.highlights.length > 0 && (
+										<ul class="tl-points">
+											{entry.highlights.map((point) => (
+												<li>{point}</li>
+											))}
+										</ul>
+									)}
+									{entry.href && (
+										<a
+											class="mono tl-go"
+											href={entry.href}
+											aria-label={`${linkLabel}: ${entry.organization}`}
+										>
+											{linkLabel}
+										</a>
+									)}
 								</li>
 							))}
 						</ol>
 					</li>
 				);
-			})
-		}
+			if (group.kind === "education")
+				return (
+					<li class="tl-group tl-edu">
+						<div class="tl-side">
+							<span class="mono">{educationLabel}</span>
+						</div>
+						<ol class="tl-schools">
+							{group.entries.map((entry) => (
+								<li id={`history-${entry.id}`}>
+									<h3>{entry.organization}</h3>
+									<p>{entry.title}</p>
+									{(entry.start || entry.end) && (
+										<span class="mono">
+											{entry.start && (
+												<Fragment>
+													<time datetime={entry.start}>{monthLabel(entry.start)}</time>
+													{entry.end && ` ${DASH} `}
+												</Fragment>
+											)}
+											{entry.end && <time datetime={entry.end}>{monthLabel(entry.end)}</time>}
+										</span>
+									)}
+								</li>
+							))}
+						</ol>
+					</li>
+				);
+			return (
+				<li class="tl-group">
+					<div class="tl-side">
+						<span class="mono">{yearSpan(group.entries)}</span>
+						<h3 class="tl-org">{group.entries[0]?.organization}</h3>
+						<span class="mono tl-note">{tenureNote(group.entries)}</span>
+					</div>
+					<ol class="tl-roles">
+						{group.entries.map((entry) => (
+							<li id={`history-${entry.id}`}>
+								<div class="tl-head">
+									<h4>{entry.title}</h4>
+									<span class="mono">
+										{entry.start && (
+											<Fragment>
+												<time datetime={entry.start}>{monthLabel(entry.start)}</time>
+												{` ${DASH} `}
+											</Fragment>
+										)}
+										{entry.end ? (
+											<time datetime={entry.end}>{monthLabel(entry.end)}</time>
+										) : (
+											presentLabel
+										)}
+									</span>
+								</div>
+								{entry.highlights.length > 0 && (
+									<ul class="tl-points">
+										{entry.highlights.map((point) => (
+											<li>{point}</li>
+										))}
+									</ul>
+								)}
+							</li>
+						))}
+					</ol>
+				</li>
+			);
+		})}
 	</ol>
 </div>

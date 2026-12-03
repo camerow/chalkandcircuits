@@ -16,7 +16,11 @@ export default defineConfig({
 	cache: { provider: cacheCloudflare() },
 	routeRules: {
 		"/": { maxAge: 86_400, swr: 604_800, tags: ["home", "case_studies", "work_history", "all"] },
-		"/work/[slug]": { maxAge: 86_400, swr: 604_800, tags: ["home", "case_studies", "deep_dives", "all"] },
+		"/work/[slug]": {
+			maxAge: 86_400,
+			swr: 604_800,
+			tags: ["home", "case_studies", "deep_dives", "all"],
+		},
 	},
 	integrations: [
 		react(), // the EmDash admin is a React app; the public page ships no scripts
