@@ -107,7 +107,7 @@ export interface WorkHistory {
   kind: "independent" | "employment" | "education";
   start?: string;
   end?: string;
-  highlights?: { "text": string }[];
+  highlights?: string;
   case_study?: string;
   createdAt: Date;
   updatedAt: Date;

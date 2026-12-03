@@ -22,6 +22,14 @@ const h = home?.data;
 const published = new Set(studies.map((study) => study.id));
 // Newest first. A role with no start date, such as a degree, sorts by its end.
 const when = (role: { start?: string; end?: string }) => role.start || role.end || "";
+// Highlights are typed one per line. A database that still holds them as a
+// list of { text } rows reads the same way.
+const lines = (value: unknown): string[] => {
+	const list = typeof value === "string" ? value.split("\n") : Array.isArray(value) ? value : [];
+	return list
+		.map((item) => (typeof item === "string" ? item : String(item?.text ?? "")).trim())
+		.filter(Boolean);
+};
 const roles = (rolesResult.error ? [] : rolesResult.entries)
 	.map(({ id, data }) => ({
 		id,
@@ -30,7 +38,7 @@ const roles = (rolesResult.error ? [] : rolesResult.entries)
 		kind: data.kind,
 		start: data.start || undefined,
 		end: data.end || undefined,
-		highlights: (data.highlights ?? []).map((highlight) => highlight.text),
+		highlights: lines(data.highlights),
 		href: data.case_study && published.has(data.case_study) ? workPath(data.case_study) : undefined,
 	}))
 	.toSorted((a, b) => when(b).localeCompare(when(a)));
