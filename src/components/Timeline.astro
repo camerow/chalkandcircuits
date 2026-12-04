@@ -1,4 +1,5 @@
 ---
+import Logo from "./Logo.astro";
 // The work history: a small chart of the whole span, then one block per
 // tenure. Consecutive entries at one organization read as one tenure with role
 // steps, and independent products sit side by side as cards.
@@ -18,6 +19,10 @@ export interface TimelineEntry {
 	highlights: string[];
 	/** A body-of-work page, such as "/work/sendtally". */
 	href?: string;
+	/** The product's own mark, as inline SVG. Wins over the logo. */
+	mark?: string;
+	/** A logo uploaded in EmDash. Without a mark or a logo, the first letter stands in. */
+	logo?: { id: string; src?: string; alt?: string; width?: number; height?: number } | null;
 }
 
 interface Props {
@@ -215,7 +220,10 @@ const years = Array.from({ length: (to - from) / 12 }, (_, i) => ({
 											presentLabel
 										)}
 									</span>
-									<h3>{entry.organization}</h3>
+									<h3 class="tl-named">
+										<Logo entry={entry} />
+										{entry.organization}
+									</h3>
 									<p class="tl-role">{entry.title}</p>
 									{entry.highlights.length > 0 && (
 										<ul class="tl-points">
@@ -269,7 +277,10 @@ const years = Array.from({ length: (to - from) / 12 }, (_, i) => ({
 				<li class="tl-group">
 					<div class="tl-side">
 						<span class="mono">{yearSpan(group.entries)}</span>
-						<h3 class="tl-org">{group.entries[0]?.organization}</h3>
+						<h3 class="tl-org tl-named">
+							<Logo entry={group.entries[0]!} />
+							{group.entries[0]?.organization}
+						</h3>
 						<span class="mono tl-note">{tenureNote(group.entries)}</span>
 					</div>
 					<ol class="tl-roles">

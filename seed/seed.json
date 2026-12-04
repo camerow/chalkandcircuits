@@ -736,23 +736,18 @@
 				},
 				{
 					"slug": "highlights",
-					"label": "Highlights",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "text",
-								"label": "Highlight",
-								"type": "text",
-								"required": true
-							}
-						]
-					}
+					"label": "Highlights (one per line)",
+					"type": "text"
 				},
 				{
 					"slug": "case_study",
 					"label": "Case study slug (links the role to its page)",
 					"type": "string"
+				},
+				{
+					"slug": "logo",
+					"label": "Logo (square works best; a linked case study uses its own mark)",
+					"type": "image"
 				}
 			]
 		}
@@ -1376,17 +1371,7 @@
 					"organization": "Sendtally",
 					"kind": "independent",
 					"start": "2026-09",
-					"highlights": [
-						{
-							"text": "Designed and shipped Sendtally, a climbing session log, from first concept to a live Google Play app in under 3 months."
-						},
-						{
-							"text": "Built an agent interface (MCP) so an AI assistant can log sessions, read history, and build training plans in conversation, turning a log into something you talk to."
-						},
-						{
-							"text": "Designed a personal 1 to 10 effort score that rates each session against the climber’s own last 8 weeks, so the number means something to that person."
-						}
-					],
+					"highlights": "Designed and shipped Sendtally, a climbing session log, from first concept to a live Google Play app in under 3 months.\nBuilt an agent interface (MCP) so an AI assistant can log sessions, read history, and build training plans in conversation, turning a log into something you talk to.\nDesigned a personal 1 to 10 effort score that rates each session against the climber’s own last 8 weeks, so the number means something to that person.",
 					"case_study": "sendtally"
 				}
 			},
@@ -1399,17 +1384,7 @@
 					"organization": "Car Calculus",
 					"kind": "independent",
 					"start": "2026-05",
-					"highlights": [
-						{
-							"text": "Designed and built carcalculus.com, interactive tools that make a car’s hidden costs visible as one number: true monthly cost, cost per mile, and equity."
-						},
-						{
-							"text": "Designed side-by-side comparisons that break each result into depreciation, opportunity cost, insurance, fuel, maintenance, taxes, and loan payment, making a complex decision easy to read."
-						},
-						{
-							"text": "Built in React, TypeScript, and Next.js with a multi-agent AI workflow (Claude Code and Codex), moving from idea to working product in days."
-						}
-					],
+					"highlights": "Designed and built carcalculus.com, interactive tools that make a car’s hidden costs visible as one number: true monthly cost, cost per mile, and equity.\nDesigned side-by-side comparisons that break each result into depreciation, opportunity cost, insurance, fuel, maintenance, taxes, and loan payment, making a complex decision easy to read.\nBuilt in React, TypeScript, and Next.js with a multi-agent AI workflow (Claude Code and Codex), moving from idea to working product in days.",
 					"case_study": "carcalculus"
 				}
 			},
@@ -1423,17 +1398,7 @@
 					"kind": "employment",
 					"start": "2025-06",
 					"end": "2026-04",
-					"highlights": [
-						{
-							"text": "Owned Leather, the leading Bitcoin wallet on Stacks (100K+ users), across engineering, design, marketing, and support, with 13 reports."
-						},
-						{
-							"text": "Ran marketing and release communications after the team departed, telling the product’s story to users and community."
-						},
-						{
-							"text": "Presented weekly to executive leadership on product performance and where to invest."
-						}
-					]
+					"highlights": "Owned Leather, the leading Bitcoin wallet on Stacks (100K+ users), across engineering, design, marketing, and support, with 13 reports.\nRan marketing and release communications after the team departed, telling the product’s story to users and community.\nPresented weekly to executive leadership on product performance and where to invest."
 				}
 			},
 			{
@@ -1446,14 +1411,7 @@
 					"kind": "employment",
 					"start": "2024-06",
 					"end": "2025-06",
-					"highlights": [
-						{
-							"text": "Shipped Leather’s first iOS and Android app within 6 months by narrowing scope to the core experience."
-						},
-						{
-							"text": "Expanded a cross-platform design system so one team ships extension, mobile, and desktop with one visual language."
-						}
-					]
+					"highlights": "Shipped Leather’s first iOS and Android app within 6 months by narrowing scope to the core experience.\nExpanded a cross-platform design system so one team ships extension, mobile, and desktop with one visual language."
 				}
 			},
 			{
@@ -1466,11 +1424,7 @@
 					"kind": "employment",
 					"start": "2021-12",
 					"end": "2024-06",
-					"highlights": [
-						{
-							"text": "Grew Cryptowatch mobile past the established web app in daily active users, and scaled the team from 1 to 11 engineers."
-						}
-					]
+					"highlights": "Grew Cryptowatch mobile past the established web app in daily active users, and scaled the team from 1 to 11 engineers."
 				}
 			},
 			{
@@ -1483,14 +1437,7 @@
 					"kind": "employment",
 					"start": "2020-10",
 					"end": "2021-12",
-					"highlights": [
-						{
-							"text": "Built the Cryptowatch app from zero to launch in Flutter, reaching 80K DAU and a 4.8-star rating."
-						},
-						{
-							"text": "Engineered real-time charts and order books over WebSockets, rendering at 60fps."
-						}
-					]
+					"highlights": "Built the Cryptowatch app from zero to launch in Flutter, reaching 80K DAU and a 4.8-star rating.\nEngineered real-time charts and order books over WebSockets, rendering at 60fps."
 				}
 			},
 			{
@@ -1503,11 +1450,7 @@
 					"kind": "employment",
 					"start": "2018-02",
 					"end": "2020-10",
-					"highlights": [
-						{
-							"text": "Built high-fidelity, real-time market visualizations with live charting, partnering closely with design on visual quality and interaction."
-						}
-					]
+					"highlights": "Built high-fidelity, real-time market visualizations with live charting, partnering closely with design on visual quality and interaction."
 				}
 			},
 			{
@@ -1520,11 +1463,7 @@
 					"kind": "employment",
 					"start": "2016-08",
 					"end": "2018-01",
-					"highlights": [
-						{
-							"text": "Built React, PHP, and MySQL features for software used by fire departments and EMS agencies."
-						}
-					]
+					"highlights": "Built React, PHP, and MySQL features for software used by fire departments and EMS agencies."
 				}
 			},
 			{
