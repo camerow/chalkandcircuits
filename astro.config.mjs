@@ -8,6 +8,8 @@ import emdash from "emdash/astro";
 export default defineConfig({
 	site: "https://chalkandcircuits.com",
 	output: "server",
+	// EmDash fixes the admin at /_emdash/admin, so /admin is a short alias for it.
+	redirects: { "/admin": { status: 302, destination: "/_emdash/admin" } },
 	adapter: cloudflare(),
 	// Each page is one document with its styles inline, as it was when it was a static file.
 	build: { inlineStylesheets: "always" },
