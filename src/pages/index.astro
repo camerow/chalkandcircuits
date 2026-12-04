@@ -32,7 +32,8 @@ const lines = (value: unknown): string[] => {
 		.filter(Boolean);
 };
 // The same mark is also on the page in a card and in the navigation, so its ids get a prefix here.
-const markFor = (slug: string) => brandFor(slug).cardMark.replace(/\b(id="|href="#)/g, "$1tl-") || undefined;
+const markFor = (slug: string) =>
+	brandFor(slug).cardMark.replace(/\b(id="|href="#)/g, "$1tl-") || undefined;
 const roles = (rolesResult.error ? [] : rolesResult.entries)
 	.map(({ id, data }) => ({
 		id,
@@ -50,92 +51,100 @@ const roles = (rolesResult.error ? [] : rolesResult.entries)
 ---
 
 <Base home={home} studies={studies}>
-	{
-		!home && (
-			<section class="hero">
-				<div class="wrap">
-					<h1>Nothing is published yet</h1>
-					<p class="lead">
-						Finish setup in the <a href="/_emdash/admin">admin</a>, with the sample content included, and
-						this page fills in.
+	{!home && (
+		<section class="hero">
+			<div class="wrap">
+				<h1>Nothing is published yet</h1>
+				<p class="lead">
+					Finish setup in the <a href="/_emdash/admin">admin</a>, with the sample content included,
+					and this page fills in.
+				</p>
+			</div>
+		</section>
+	)}
+	{home && h && (
+		<section class="hero">
+			<div class="wrap">
+				<span class="mono eyebrow" {...home.edit.hero_eyebrow}>
+					{h.hero_eyebrow}
+				</span>
+				<h1 {...home.edit.hero_title}>{h.hero_title}</h1>
+				<p class="lead" {...home.edit.hero_lead}>
+					{h.hero_lead}
+				</p>
+				{studies.length > 0 && (
+					<span class="mono work-label" id="work" {...home.edit.work_label}>
+						{h.work_label ?? "Bodies of work"}
+					</span>
+				)}
+				<div class="index">
+					{studies.map((study) => (
+						<WorkCard study={study} />
+					))}
+				</div>
+				<Pairs class="tally" label="mono" items={h.tally} />
+			</div>
+		</section>
+	)}
+	{home && h && roles.length > 0 && (
+		<section class="history" id="history">
+			<div class="wrap">
+				<span class="mono eyebrow" {...home.edit.history_eyebrow}>
+					{h.history_eyebrow ?? "Work history"}
+				</span>
+				{h.history_title && <h2 {...home.edit.history_title}>{h.history_title}</h2>}
+				{h.history_lead && (
+					<p class="lead" {...home.edit.history_lead}>
+						{h.history_lead}
 					</p>
-				</div>
-			</section>
-		)
-	}
-	{
-		home && h && (
-			<section class="hero">
-				<div class="wrap">
-					<span class="mono eyebrow" {...home.edit.hero_eyebrow}>{h.hero_eyebrow}</span>
-					<h1 {...home.edit.hero_title}>{h.hero_title}</h1>
-					<p class="lead" {...home.edit.hero_lead}>{h.hero_lead}</p>
-					{studies.length > 0 && <span class="mono work-label" id="work" {...home.edit.work_label}>{h.work_label ?? "Bodies of work"}</span>}
-					<div class="index">
-						{studies.map((study) => <WorkCard study={study} />)}
+				)}
+				<Timeline
+					entries={roles}
+					labels={{
+						independent: h.history_independent_label,
+						independentNote: h.history_independent_note,
+						link: h.history_link_label,
+						education: h.history_education_label,
+						present: h.history_present_label,
+					}}
+				/>
+			</div>
+		</section>
+	)}
+	{home && h && (
+		<section class="how" id="how">
+			<div class="wrap">
+				<span class="mono eyebrow" {...home.edit.how_eyebrow}>
+					{h.how_eyebrow}
+				</span>
+				<h2 {...home.edit.how_title}>{h.how_title}</h2>
+				<ol class="habits">
+					{h.habits?.map((habit, i) => (
+						<li>
+							<span class="mono">{ordinal(i + 1)}</span>
+							<h3>{habit.title}</h3>
+							<p>{habit.body}</p>
+						</li>
+					))}
+				</ol>
+				<div class="agents">
+					<div>
+						<span class="mono eyebrow" {...home.edit.agents_eyebrow}>
+							{h.agents_eyebrow}
+						</span>
+						<h3 {...home.edit.agents_title}>{h.agents_title}</h3>
+						<PortableText value={h.agents_body} />
 					</div>
-					<Pairs class="tally" label="mono" items={h.tally} />
+					<ul class="rules">
+						{h.rules?.map((rule) => (
+							<li>
+								<strong>{rule.quote}</strong>
+								<p>{rule.note}</p>
+							</li>
+						))}
+					</ul>
 				</div>
-			</section>
-		)
-	}
-	{
-		home && h && roles.length > 0 && (
-			<section class="history" id="history">
-				<div class="wrap">
-					<span class="mono eyebrow" {...home.edit.history_eyebrow}>{h.history_eyebrow ?? "Work history"}</span>
-					{h.history_title && <h2 {...home.edit.history_title}>{h.history_title}</h2>}
-					{h.history_lead && <p class="lead" {...home.edit.history_lead}>{h.history_lead}</p>}
-					<Timeline
-						entries={roles}
-						labels={{
-							independent: h.history_independent_label,
-							independentNote: h.history_independent_note,
-							link: h.history_link_label,
-							education: h.history_education_label,
-							present: h.history_present_label,
-						}}
-					/>
-				</div>
-			</section>
-		)
-	}
-	{
-		home && h && (
-			<section class="how" id="how">
-				<div class="wrap">
-					<span class="mono eyebrow" {...home.edit.how_eyebrow}>{h.how_eyebrow}</span>
-					<h2 {...home.edit.how_title}>{h.how_title}</h2>
-					<ol class="habits">
-						{
-							h.habits?.map((habit, i) => (
-								<li>
-									<span class="mono">{ordinal(i + 1)}</span>
-									<h3>{habit.title}</h3>
-									<p>{habit.body}</p>
-								</li>
-							))
-						}
-					</ol>
-					<div class="agents">
-						<div>
-							<span class="mono eyebrow" {...home.edit.agents_eyebrow}>{h.agents_eyebrow}</span>
-							<h3 {...home.edit.agents_title}>{h.agents_title}</h3>
-							<PortableText value={h.agents_body} />
-						</div>
-						<ul class="rules">
-							{
-								h.rules?.map((rule) => (
-									<li>
-										<strong>{rule.quote}</strong>
-										<p>{rule.note}</p>
-									</li>
-								))
-							}
-						</ul>
-					</div>
-				</div>
-			</section>
-		)
-	}
+			</div>
+		</section>
+	)}
 </Base>

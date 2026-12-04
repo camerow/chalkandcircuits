@@ -30,15 +30,24 @@ const cards = d.build_cards ?? [];
 	<div class="wrap">
 		<div class="cs-head">
 			<div>
-				<span class={label}>Case study {number}{d.platforms && ` · ${d.platforms}`}</span>
+				<span class={label}>
+					Case study {number}
+					{d.platforms && ` · ${d.platforms}`}
+				</span>
 				<span class="lockup">
 					<Fragment set:html={brand.lockup} />
 					<h1>{brand.wordmark ? <Fragment set:html={brand.wordmark} /> : d.title}</h1>
 				</span>
-				<p class="lead" {...study.edit.summary}>{d.summary}</p>
+				<p class="lead" {...study.edit.summary}>
+					{d.summary}
+				</p>
 			</div>
 			<div class={brand.links}>
-				{d.links?.map((link, i) => <a class={i === 0 ? "pri ext" : "ext"} href={link.url}>{link.label}</a>)}
+				{d.links?.map((link, i) => (
+					<a class={i === 0 ? "pri ext" : "ext"} href={link.url}>
+						{link.label}
+					</a>
+				))}
 			</div>
 		</div>
 		<div class="two">
@@ -47,86 +56,90 @@ const cards = d.build_cards ?? [];
 				<h3 {...study.edit.brief_title}>{d.brief_title}</h3>
 				<PortableText value={d.brief_body} />
 			</div>
-			{
-				study.id === "sendtally" && (
-					<div>
-						<div class="phones">
-							<div>
-								<img
-									src="/assets/img/st-plan.webp"
-									width="720"
-									height="1566"
-									alt="sendtally's Plan tab: this week, with today's workouts ready to start"
-									loading="lazy"
-									decoding="async"
-								/>
-							</div>
-							<div>
-								<img
-									src="/assets/img/st-live-tally.webp"
-									width="720"
-									height="1566"
-									alt="A live session: a timer, a row of grades, and Fell and Sent buttons"
-									loading="lazy"
-									decoding="async"
-								/>
-							</div>
-							<div>
-								<img
-									src="/assets/img/st-stats-climbing.webp"
-									width="720"
-									height="1566"
-									alt="The Stats tab: sends by grade as a bar chart"
-									loading="lazy"
-									decoding="async"
-								/>
-							</div>
+			{study.id === "sendtally" && (
+				<div>
+					<div class="phones">
+						<div>
+							<img
+								src="/assets/img/st-plan.webp"
+								width="720"
+								height="1566"
+								alt="sendtally's Plan tab: this week, with today's workouts ready to start"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						<div>
+							<img
+								src="/assets/img/st-live-tally.webp"
+								width="720"
+								height="1566"
+								alt="A live session: a timer, a row of grades, and Fell and Sent buttons"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						<div>
+							<img
+								src="/assets/img/st-stats-climbing.webp"
+								width="720"
+								height="1566"
+								alt="The Stats tab: sends by grade as a bar chart"
+								loading="lazy"
+								decoding="async"
+							/>
 						</div>
 					</div>
-				)
-			}
-			{
-				study.id === "carcalculus" && (
-					<div class="browser">
-						<div class="browser-bar" aria-hidden="true">
-							<i /><i /><i /><span>carcalculus.com/compare/honda-accord-vs-toyota-camry</span>
-						</div>
-						<img
-							src="/assets/img/cc-compare.webp"
-							width="1920"
-							height="2415"
-							alt="A Car Calculus comparison page: Honda Accord against Toyota Camry over five years, with depreciation, fuel, maintenance and insurance shown line by line"
-							loading="lazy"
-							decoding="async"
-						/>
+				</div>
+			)}
+			{study.id === "carcalculus" && (
+				<div class="browser">
+					<div class="browser-bar" aria-hidden="true">
+						<i />
+						<i />
+						<i />
+						<span>carcalculus.com/compare/honda-accord-vs-toyota-camry</span>
 					</div>
-				)
-			}
+					<img
+						src="/assets/img/cc-compare.webp"
+						width="1920"
+						height="2415"
+						alt="A Car Calculus comparison page: Honda Accord against Toyota Camry over five years, with depreciation, fuel, maintenance and insurance shown line by line"
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+			)}
 		</div>
 		<h3 class={`${label} part`}>Built with</h3>
 		<Pairs class="stack" label={label} items={d.stack} />
 		<h3 class={`${label} part`}>How it is built</h3>
-		{d.figure_key && <p class="fkey"><i />{d.figure_key}</p>}
+		{d.figure_key && (
+			<p class="fkey">
+				<i />
+				{d.figure_key}
+			</p>
+		)}
 		<FigureRows rows={d.build_rows} label={label} />
 		<div class={cards.length === 2 ? "built duo" : "built"}>
-			{
-				cards.map((card) => (
-					<article>
-						<span class={label}>{card.tag}</span>
-						<h4>{card.title}</h4>
-						<p>{card.body}</p>
-					</article>
-				))
-			}
+			{cards.map((card) => (
+				<article>
+					<span class={label}>{card.tag}</span>
+					<h4>{card.title}</h4>
+					<p>{card.body}</p>
+				</article>
+			))}
 		</div>
-		{deepDives.length === 0 && <Notes title={d.notes_title} notes={d.notes} facts={d.facts} label={label} />}
+		{deepDives.length === 0 && (
+			<Notes title={d.notes_title} notes={d.notes} facts={d.facts} label={label} />
+		)}
 	</div>
-	{deepDives.map((entry) => <DeepDive entry={entry} label={label} />)}
-	{
-		deepDives.length > 0 && (
-			<div class="wrap">
-				<Notes title={d.notes_title} notes={d.notes} facts={d.facts} label={label} />
-			</div>
-		)
-	}
+	{deepDives.map((entry) => (
+		<DeepDive entry={entry} label={label} />
+	))}
+	{deepDives.length > 0 && (
+		<div class="wrap">
+			<Notes title={d.notes_title} notes={d.notes} facts={d.facts} label={label} />
+		</div>
+	)}
 </section>

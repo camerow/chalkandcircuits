@@ -13,19 +13,17 @@ const { rows = [], label } = Astro.props;
 ---
 
 <div class="frows">
-	{
-		rows.map((row) => (
-			<div class="frow">
-				<div class="ftxt">
-					<span class={label}>{row.tag}</span>
-					<h4>{row.title}</h4>
-					<p>{row.body}</p>
-				</div>
-				<figure>
-					<Figure name={row.figure} />
-					<figcaption>{row.caption}</figcaption>
-				</figure>
+	{rows.map((row) => (
+		<div class="frow">
+			<div class="ftxt">
+				<span class={label}>{row.tag}</span>
+				<h4>{row.title}</h4>
+				<p>{row.body}</p>
 			</div>
-		))
-	}
+			<figure>
+				<Figure name={row.figure} />
+				<figcaption>{row.caption}</figcaption>
+			</figure>
+		</div>
+	))}
 </div>

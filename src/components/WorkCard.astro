@@ -16,7 +16,13 @@ const brand = brandFor(study.id);
 
 <!-- The id keeps old links to the home page's #sendtally and #carcalculus landing somewhere useful. -->
 <a class={`card ${brand.card}`} id={study.id} href={workPath(study.id)}>
-	<span class="card-top"><Fragment set:html={brand.cardMark} /><span class="card-name">{brand.wordmark ? <Fragment set:html={brand.wordmark} /> : study.data.title}</span><span class={`${brand.label} card-kind`}>Case study {ordinal(study.data.position)}</span></span>
+	<span class="card-top">
+		<Fragment set:html={brand.cardMark} />
+		<span class="card-name">
+			{brand.wordmark ? <Fragment set:html={brand.wordmark} /> : study.data.title}
+		</span>
+		<span class={`${brand.label} card-kind`}>Case study {ordinal(study.data.position)}</span>
+	</span>
 	<span class="card-what">{study.data.card_summary}</span>
 	<Pairs class="card-facts" label={brand.label} items={study.data.card_facts} />
 	<span class={`${brand.label} card-go go`}>Read the case study</span>

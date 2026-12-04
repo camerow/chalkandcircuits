@@ -82,7 +82,9 @@ const page = createPublicPageContext({
 		<EmDashBodyStart page={page} />
 		<header>
 			<div class="wrap">
-				<a href="/" aria-label={`${siteName}, home`}><Fragment set:html={logo} /></a>
+				<a href="/" aria-label={`${siteName}, home`}>
+					<Fragment set:html={logo} />
+				</a>
 				<SiteNav works={works} items={items} current={Astro.url.pathname} />
 			</div>
 		</header>
@@ -91,30 +93,42 @@ const page = createPublicPageContext({
 		</main>
 		<footer id="contact">
 			<div class="wrap">
-				{
-					home && h && (
-						<div class="contact">
-							<img
-								src="/assets/img/will-cameron.webp"
-								width="750"
-								height="1000"
-								alt="Will Cameron at a desert boulder field, carrying two crash pads"
-								loading="lazy"
-								decoding="async"
-							/>
-							<div>
-								<span class="mono eyebrow" {...home.edit.contact_eyebrow}>{h.contact_eyebrow}</span>
-								<h2 {...home.edit.contact_title}>{h.contact_title}</h2>
-								<p {...home.edit.contact_body}>{h.contact_body}</p>
-								<div class="links mono">
-									{h.contact_email && <a class="pri mail" href={`mailto:${h.contact_email}`}>{h.contact_email}</a>}{h.contact_links?.map((link) => <a class="ext" href={link.url}>{link.label}</a>)}
-								</div>
+				{home && h && (
+					<div class="contact">
+						<img
+							src="/assets/img/will-cameron.webp"
+							width="750"
+							height="1000"
+							alt="Will Cameron at a desert boulder field, carrying two crash pads"
+							loading="lazy"
+							decoding="async"
+						/>
+						<div>
+							<span class="mono eyebrow" {...home.edit.contact_eyebrow}>
+								{h.contact_eyebrow}
+							</span>
+							<h2 {...home.edit.contact_title}>{h.contact_title}</h2>
+							<p {...home.edit.contact_body}>{h.contact_body}</p>
+							<div class="links mono">
+								{h.contact_email && (
+									<a class="pri mail" href={`mailto:${h.contact_email}`}>
+										{h.contact_email}
+									</a>
+								)}
+								{h.contact_links?.map((link) => (
+									<a class="ext" href={link.url}>
+										{link.label}
+									</a>
+								))}
 							</div>
 						</div>
-					)
-				}
+					</div>
+				)}
 				<Fragment set:html={footerMark} />
-				<span class="meta"><span {...home?.edit.footer_note}>{h?.footer_note}</span><span {...home?.edit.footer_disclaimer}>{h?.footer_disclaimer}</span></span>
+				<span class="meta">
+					<span {...home?.edit.footer_note}>{h?.footer_note}</span>
+					<span {...home?.edit.footer_disclaimer}>{h?.footer_disclaimer}</span>
+				</span>
 			</div>
 		</footer>
 		<EmDashBodyEnd page={page} />

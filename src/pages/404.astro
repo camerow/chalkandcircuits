@@ -13,14 +13,15 @@ Astro.response.status = 404;
 			<span class="mono eyebrow">404</span>
 			<h1>Nothing lives at this address</h1>
 			<p class="lead">
-				The work is at <a href="/">the home page</a>{studies.length > 0 && ", or go straight to "}{
-					studies.map((study, i) => (
-						<Fragment>
-							{i > 0 && (i === studies.length - 1 ? " or " : ", ")}
-							<a href={workPath(study.id)}>{study.data.title}</a>
-						</Fragment>
-					))
-				}.
+				The work is at <a href="/">the home page</a>
+				{studies.length > 0 && ", or go straight to "}
+				{studies.map((study, i) => (
+					<Fragment>
+						{i > 0 && (i === studies.length - 1 ? " or " : ", ")}
+						<a href={workPath(study.id)}>{study.data.title}</a>
+					</Fragment>
+				))}
+				.
 			</p>
 		</div>
 	</section>

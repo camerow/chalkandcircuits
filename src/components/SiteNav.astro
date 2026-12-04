@@ -25,30 +25,50 @@ const count = String(works.length).padStart(2, "0");
 ---
 
 <nav class="site-nav mono" aria-label="Site">
-	{
-		works.length > 0 && (
-			<div class="nav-work">
-				<button type="button" class={inWork ? "here" : undefined} popovertarget="nav-work">Work</button>
-				<div id="nav-work" class={works.length > 4 ? "nav-panel many" : "nav-panel"} popover>
-					<p class="mono"><span>Bodies of work</span><span>{count}</span></p>
-					<ul>
-						{works.map((work) => {
-							const mark = markFor(work.slug);
-							const href = `/work/${work.slug}`;
-							return (
-								<li>
-									<a href={href} aria-current={here === href ? "page" : undefined}>
-										{mark ? <Fragment set:html={mark} /> : <i aria-hidden="true">{work.title.trim().charAt(0)}</i>}
-										<span><b>{work.title}</b>{work.summary && <small>{work.summary}</small>}</span>
-									</a>
-								</li>
-							);
-						})}
-					</ul>
-					<button type="button" class="mono" popovertarget="nav-work" popovertargetaction="hide">Close</button>
-				</div>
+	{works.length > 0 && (
+		<div class="nav-work">
+			<button type="button" class={inWork ? "here" : undefined} popovertarget="nav-work">
+				Work
+			</button>
+			<div id="nav-work" class={works.length > 4 ? "nav-panel many" : "nav-panel"} popover>
+				<p class="mono">
+					<span>Bodies of work</span>
+					<span>{count}</span>
+				</p>
+				<ul>
+					{works.map((work) => {
+						const mark = markFor(work.slug);
+						const href = `/work/${work.slug}`;
+						return (
+							<li>
+								<a href={href} aria-current={here === href ? "page" : undefined}>
+									{mark ? (
+										<Fragment set:html={mark} />
+									) : (
+										<i aria-hidden="true">{work.title.trim().charAt(0)}</i>
+									)}
+									<span>
+										<b>{work.title}</b>
+										{work.summary && <small>{work.summary}</small>}
+									</span>
+								</a>
+							</li>
+						);
+					})}
+				</ul>
+				<button type="button" class="mono" popovertarget="nav-work" popovertargetaction="hide">
+					Close
+				</button>
 			</div>
-		)
-	}
-	{items.map((item) => <a class={item.cssClasses} href={item.url} aria-current={trim(item.url) === here ? "page" : undefined}>{item.label}</a>)}
+		</div>
+	)}
+	{items.map((item) => (
+		<a
+			class={item.cssClasses}
+			href={item.url}
+			aria-current={trim(item.url) === here ? "page" : undefined}
+		>
+			{item.label}
+		</a>
+	))}
 </nav>
