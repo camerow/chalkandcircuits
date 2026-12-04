@@ -9,6 +9,7 @@ import Pairs from "../components/Pairs.astro";
 import Timeline from "../components/Timeline.astro";
 import WorkCard from "../components/WorkCard.astro";
 import Base from "../layouts/Base.astro";
+import { brandFor } from "../lib/brands";
 import { loadSite, ordinal, workPath } from "../lib/site";
 
 const [{ home, studies }, rolesResult] = await Promise.all([
@@ -30,6 +31,8 @@ const lines = (value: unknown): string[] => {
 		.map((item) => (typeof item === "string" ? item : String(item?.text ?? "")).trim())
 		.filter(Boolean);
 };
+// The same mark is also on the page in a card and in the navigation, so its ids get a prefix here.
+const markFor = (slug: string) => brandFor(slug).cardMark.replace(/\b(id="|href="#)/g, "$1tl-") || undefined;
 const roles = (rolesResult.error ? [] : rolesResult.entries)
 	.map(({ id, data }) => ({
 		id,
@@ -40,6 +43,8 @@ const roles = (rolesResult.error ? [] : rolesResult.entries)
 		end: data.end || undefined,
 		highlights: lines(data.highlights),
 		href: data.case_study && published.has(data.case_study) ? workPath(data.case_study) : undefined,
+		mark: data.case_study ? markFor(data.case_study) : undefined,
+		logo: data.logo,
 	}))
 	.toSorted((a, b) => when(b).localeCompare(when(a)));
 ---
@@ -70,6 +75,27 @@ const roles = (rolesResult.error ? [] : rolesResult.entries)
 						{studies.map((study) => <WorkCard study={study} />)}
 					</div>
 					<Pairs class="tally" label="mono" items={h.tally} />
+				</div>
+			</section>
+		)
+	}
+	{
+		home && h && roles.length > 0 && (
+			<section class="history" id="history">
+				<div class="wrap">
+					<span class="mono eyebrow" {...home.edit.history_eyebrow}>{h.history_eyebrow ?? "Work history"}</span>
+					{h.history_title && <h2 {...home.edit.history_title}>{h.history_title}</h2>}
+					{h.history_lead && <p class="lead" {...home.edit.history_lead}>{h.history_lead}</p>}
+					<Timeline
+						entries={roles}
+						labels={{
+							independent: h.history_independent_label,
+							independentNote: h.history_independent_note,
+							link: h.history_link_label,
+							education: h.history_education_label,
+							present: h.history_present_label,
+						}}
+					/>
 				</div>
 			</section>
 		)
@@ -108,27 +134,6 @@ const roles = (rolesResult.error ? [] : rolesResult.entries)
 							}
 						</ul>
 					</div>
-				</div>
-			</section>
-		)
-	}
-	{
-		home && h && roles.length > 0 && (
-			<section class="history" id="history">
-				<div class="wrap">
-					<span class="mono eyebrow" {...home.edit.history_eyebrow}>{h.history_eyebrow ?? "Work history"}</span>
-					{h.history_title && <h2 {...home.edit.history_title}>{h.history_title}</h2>}
-					{h.history_lead && <p class="lead" {...home.edit.history_lead}>{h.history_lead}</p>}
-					<Timeline
-						entries={roles}
-						labels={{
-							independent: h.history_independent_label,
-							independentNote: h.history_independent_note,
-							link: h.history_link_label,
-							education: h.history_education_label,
-							present: h.history_present_label,
-						}}
-					/>
 				</div>
 			</section>
 		)

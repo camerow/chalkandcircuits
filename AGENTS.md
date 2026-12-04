@@ -23,7 +23,7 @@ Local content lives in `.wrangler/state`; delete that folder to start again from
 | Path | What it holds |
 | --- | --- |
 | `seed/seed.json` | The content model and the starting copy. It is applied once, to an empty database. |
-| `src/pages/index.astro` | The home page: introduction, a card per body of work, working habits, work history. |
+| `src/pages/index.astro` | The home page: introduction, a card per body of work, work history, working habits. |
 | `src/pages/work/[slug].astro` | One body of work on its own page, at `/work/<case study slug>`. |
 | `src/pages/404.astro` | Any other address. |
 | `src/layouts/Base.astro` | Document head, header, contact footer. |
@@ -44,7 +44,7 @@ Local content lives in `.wrangler/state`; delete that folder to start again from
 - `home`: one entry with the slug `home`. Introduction, tally, habits, AI practice, work history heading, contact and footer.
 - `case_studies`: one entry per body of work. The slug is the page's address under `/work/` and selects its brand in `src/lib/brands.ts`.
 - `deep_dives`: full-width sections inside a case study, joined by the `case_study` slug field.
-- `work_history`: one entry per role, drawn as the home page's timeline, newest start date first. Neighbouring roles with the same organization read as one tenure. A role's `case_study` slug links it to that page. Highlights are typed one per line.
+- `work_history`: one entry per role, drawn as the home page's timeline, newest start date first. Neighbouring roles with the same organization read as one tenure. A role's `case_study` slug links it to that page. Highlights are typed one per line. A role linked to a case study shows that product's mark; any other role shows its uploaded `logo`, or its first letter.
 - The header lists the published case studies by itself, so a new body of work needs no menu change. The `primary` menu holds the other links, such as `/#how`.
 
 Adding a body of work means publishing a `case_studies` entry. Give it a brand in `src/lib/brands.ts` and screenshots in `CaseStudy.astro`, or it takes the sendtally theme without marks.

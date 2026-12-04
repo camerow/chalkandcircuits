@@ -765,6 +765,11 @@
 					"slug": "case_study",
 					"label": "Case study slug (links the role to its page)",
 					"type": "string"
+				},
+				{
+					"slug": "logo",
+					"label": "Logo (square works best; a linked case study uses its own mark)",
+					"type": "image"
 				}
 			]
 		}

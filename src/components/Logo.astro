@@ -1,0 +1,24 @@
+---
+// The small square beside a name in the work history: a product's own mark, a
+// logo uploaded in EmDash, or the first letter when there is neither.
+import { Image } from "emdash/ui";
+import type { TimelineEntry } from "./Timeline.astro";
+
+interface Props {
+	entry: TimelineEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<span class="tl-logo" aria-hidden="true">
+	{
+		entry.mark ? (
+			<Fragment set:html={entry.mark} />
+		) : entry.logo ? (
+			<Image image={{ ...entry.logo, alt: "" }} />
+		) : (
+			<i>{entry.organization.trim().charAt(0)}</i>
+		)
+	}
+</span>
