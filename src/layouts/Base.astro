@@ -1,60 +1,43 @@
 ---
-// The document, the header and the footer. The footer carries the contact
-// block, so it takes the home entry. The header lists the bodies of work.
+// The document, the sticky header and the footer. The navigation is the
+// "landing" menu; the header button and the footer note come from the landing entry.
 import type { ContentEntry } from "emdash";
-import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { createPublicPageContext } from "emdash/page";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
-import type { CaseStudy, Home } from "../../emdash-env";
-import SiteNav from "../components/SiteNav.astro";
-import footerMark from "../marks/footer.svg?raw";
-import logo from "../marks/logo.svg?raw";
-import "../styles/site.css";
+import type { Landing } from "../../emdash-env";
+import Logo from "../components/Logo.astro";
+import "../styles/landing.css";
 
 interface Props {
-	home?: ContentEntry<Home>;
-	/** The bodies of work, in order, for the navigation. */
-	studies?: ContentEntry<CaseStudy>[];
-	/** A page's own title. Without one the page is the home page. */
+	landing?: ContentEntry<Landing>;
+	nav?: { label: string; url: string }[];
+	siteName: string;
+	/** A page's own title. Without one the page is the landing page. */
 	title?: string;
-	description?: string;
 }
 
-const { home, studies = [], title: pageTitle, description } = Astro.props;
-const h = home?.data;
-
-const [settings, menu] = await Promise.all([
-	getSiteSettingsWithCacheHint(),
-	getMenuWithCacheHint("primary"),
-]);
-if (Astro.cache?.enabled) {
-	Astro.cache.set(settings.cacheHint);
-	Astro.cache.set(menu.cacheHint);
-}
-
-const siteName = settings.data.title ?? "Chalk & Circuits";
-const title = pageTitle ? `${pageTitle} - ${siteName}` : (h?.meta_title ?? siteName);
-const works = studies.map((study) => ({
-	slug: study.id,
-	title: study.data.title,
-	summary: study.data.card_summary,
-}));
-// Menu links are written for the home page. An anchor such as "#how" is pointed
-// at the home page so it works from every page, and an anchor to a body of work
-// is dropped: the navigation lists those itself.
-const items = (menu.data?.items ?? [])
-	.filter((item) => !works.some((work) => item.url === `#${work.slug}`))
-	.map((item) => ({ ...item, url: item.url.startsWith("#") ? `/${item.url}` : item.url }));
+const { landing, nav = [], siteName, title: pageTitle } = Astro.props;
+const l = landing?.data;
+const title = pageTitle ? `${pageTitle} - ${siteName}` : (l?.meta_title ?? siteName);
+// Links in the menu are written for the landing page. On any other page an
+// anchor such as "#services" points back to it.
+const home = Astro.url.pathname === "/";
+const href = (url: string) => (url.startsWith("#") && !home ? `/${url}` : url);
 const absolute = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
+// An uploaded image has no src of its own; EmDash serves it by its storage key.
+const storageKey = l?.social_image?.meta?.storageKey;
+const socialPath =
+	l?.social_image?.src ??
+	(typeof storageKey === "string" ? `/_emdash/api/media/file/${storageKey}` : undefined);
+const social = socialPath ? absolute(socialPath) : undefined;
 const page = createPublicPageContext({
 	Astro,
 	kind: "custom",
 	pageType: "website",
 	title,
-	description: description ?? h?.meta_description ?? settings.data.tagline,
+	description: l?.meta_description,
 	canonical: absolute(Astro.url.pathname),
-	image: absolute("/assets/og.jpg"),
-	seo: { ogDescription: description ?? h?.social_description },
+	image: social,
 	siteName,
 });
 ---
@@ -68,67 +51,145 @@ const page = createPublicPageContext({
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link
+			rel="preload"
+			href="/assets/fonts/schibsted-grotesk-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
 		<meta name="theme-color" content="#F8F5EB" />
 		<EmDashHead page={page} />
-		<meta property="og:image:type" content="image/jpeg" />
-		<meta property="og:image:width" content="2400" />
-		<meta property="og:image:height" content="1260" />
-		<meta
-			property="og:image:alt"
-			content="The Chalk & Circuits wordmark above a products row listing sendtally and Car Calculus."
-		/>
+		{l?.social_image?.alt && <meta property="og:image:alt" content={l.social_image.alt} />}
 	</head>
-	<body id="top">
+	<body>
 		<EmDashBodyStart page={page} />
-		<header>
+		<!-- Chalk textures: the drawn line and markers, and the dry-chalk headlines. -->
+		<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+			<filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+				<feTurbulence
+					type="fractalNoise"
+					baseFrequency="0.85"
+					numOctaves="2"
+					seed="4"
+					result="n"
+				></feTurbulence>
+				<feDisplacementMap in="SourceGraphic" in2="n" scale="3.4"></feDisplacementMap>
+			</filter>
+			<filter id="chalk2" x="-10%" y="-20%" width="120%" height="140%">
+				<feTurbulence
+					type="fractalNoise"
+					baseFrequency="0.9"
+					numOctaves="2"
+					seed="7"
+					result="n"
+				></feTurbulence>
+				<feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"></feDisplacementMap>
+			</filter>
+			<filter id="dry" x="-5%" y="-15%" width="110%" height="130%">
+				<feTurbulence
+					type="fractalNoise"
+					baseFrequency="0.42"
+					numOctaves="3"
+					seed="11"
+					result="streak"
+				></feTurbulence>
+				<feColorMatrix
+					in="streak"
+					type="matrix"
+					values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 5.050"
+					result="mask"
+				></feColorMatrix>
+				<feTurbulence
+					type="fractalNoise"
+					baseFrequency="0.9"
+					numOctaves="2"
+					seed="7"
+					result="n"
+				></feTurbulence>
+				<feDisplacementMap
+					in="SourceGraphic"
+					in2="n"
+					scale="2.4"
+					result="rough"
+				></feDisplacementMap>
+				<feComposite in="rough" in2="mask" operator="in"></feComposite>
+			</filter>
+			<filter id="dryh" x="-5%" y="-15%" width="110%" height="130%">
+				<feTurbulence
+					type="fractalNoise"
+					baseFrequency="0.05 0.42"
+					numOctaves="2"
+					seed="3"
+					result="streak"
+				></feTurbulence>
+				<feColorMatrix
+					in="streak"
+					type="matrix"
+					values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.200 0 0 0 2.050"
+					result="mask"
+				></feColorMatrix>
+				<feTurbulence
+					type="fractalNoise"
+					baseFrequency="0.9"
+					numOctaves="2"
+					seed="7"
+					result="n"
+				></feTurbulence>
+				<feDisplacementMap
+					in="SourceGraphic"
+					in2="n"
+					scale="2.2"
+					result="rough"
+				></feDisplacementMap>
+				<feComposite in="rough" in2="mask" operator="in"></feComposite>
+			</filter>
+		</svg>
+
+		<div class="hdr" id="top">
 			<div class="wrap">
-				<a href="/" aria-label={`${siteName}, home`}>
-					<Fragment set:html={logo} />
+				<a class="logo" href={home ? "#top" : "/"} aria-label={`${siteName}, home`}>
+					<Logo name={siteName} size={34} />
 				</a>
-				<SiteNav works={works} items={items} current={Astro.url.pathname} />
+				{nav.map((item) => (
+					<a class="nv" href={href(item.url)}>
+						{item.label}
+					</a>
+				))}
+				{l?.nav_cta_label && (
+					<a class="bt sm" href={href("#call")} {...landing?.edit.nav_cta_label}>
+						{l.nav_cta_label}
+					</a>
+				)}
 			</div>
-		</header>
+		</div>
+
 		<main>
 			<slot />
 		</main>
-		<footer id="contact">
+
+		<footer>
 			<div class="wrap">
-				{home && h && (
-					<div class="contact">
-						<img
-							src="/assets/img/will-cameron.webp"
-							width="750"
-							height="1000"
-							alt="Will Cameron at a desert boulder field, carrying two crash pads"
-							loading="lazy"
-							decoding="async"
-						/>
-						<div>
-							<span class="mono eyebrow" {...home.edit.contact_eyebrow}>
-								{h.contact_eyebrow}
-							</span>
-							<h2 {...home.edit.contact_title}>{h.contact_title}</h2>
-							<p {...home.edit.contact_body}>{h.contact_body}</p>
-							<div class="links mono">
-								{h.contact_email && (
-									<a class="pri mail" href={`mailto:${h.contact_email}`}>
-										{h.contact_email}
-									</a>
-								)}
-								{h.contact_links?.map((link) => (
-									<a class="ext" href={link.url}>
-										{link.label}
-									</a>
-								))}
-							</div>
-						</div>
-					</div>
+				<a class="logo" href={home ? "#top" : "/"} aria-label="Back to top">
+					<Logo name={siteName} size={30} />
+				</a>
+				<nav class="fnav" aria-label="Footer">
+					{nav.map((item) => (
+						<a class="nv" href={href(item.url)}>
+							{item.label}
+						</a>
+					))}
+					{l?.nav_cta_label && (
+						<a class="nv" href={href("#call")}>
+							{l.nav_cta_label}
+						</a>
+					)}
+				</nav>
+				{l?.footer_note && (
+					<span class="mono" {...landing?.edit.footer_note}>
+						{l.footer_note}
+					</span>
 				)}
-				<Fragment set:html={footerMark} />
-				<span class="meta">
-					<span {...home?.edit.footer_note}>{h?.footer_note}</span>
-					<span {...home?.edit.footer_disclaimer}>{h?.footer_disclaimer}</span>
-				</span>
 			</div>
 		</footer>
 		<EmDashBodyEnd page={page} />

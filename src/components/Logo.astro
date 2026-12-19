@@ -1,22 +1,27 @@
 ---
-// The small square beside a name in the work history: a product's own mark, a
-// logo uploaded in EmDash, or the first letter when there is neither.
-import { Image } from "emdash/ui";
-import type { TimelineEntry } from "./Timeline.astro";
-
+// The C-in-C mark and the site title, with its ampersand in peach.
 interface Props {
-	entry: TimelineEntry;
+	name: string;
+	size: number;
 }
-
-const { entry } = Astro.props;
+const { name, size } = Astro.props;
+const [first, ...rest] = name.split("&");
 ---
 
-<span class="tl-logo" aria-hidden="true">
-	{entry.mark ? (
-		<Fragment set:html={entry.mark} />
-	) : entry.logo ? (
-		<Image image={{ ...entry.logo, alt: "" }} />
-	) : (
-		<i>{entry.organization.trim().charAt(0)}</i>
-	)}
+<svg
+	width={size}
+	height={size}
+	viewBox="0 0 48 48"
+	fill="none"
+	stroke-linecap="round"
+	stroke-width="3.9"
+	aria-hidden="true"
+>
+	<path d="M36.73 11.27A18 18 0 1 0 36.73 36.73" stroke="currentColor"></path>
+	<path d="M29.45 16.22A9.5 9.5 0 1 0 29.45 31.78" stroke="#E07A5F"></path>
+</svg>
+<span>
+	{first}
+	{rest.length > 0 && <span class="amp">&amp;</span>}
+	{rest.join("&")}
 </span>
