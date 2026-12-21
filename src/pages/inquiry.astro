@@ -1,0 +1,52 @@
+---
+// Where the inquiry form posts. The plugin validates the note, keeps it under
+// Submissions and sends the notifications; this page says thanks, or shows the
+// form again with what was typed and what went wrong. Never cached.
+import InquiryForm from "../components/InquiryForm.astro";
+import Base from "../layouts/Base.astro";
+import { loadInquiryForm, submitInquiry, type InquiryResult } from "../lib/inquiry";
+import { loadLanding } from "../lib/site";
+
+if (Astro.request.method !== "POST") return Astro.redirect("/#call", 303);
+
+const result: InquiryResult = await submitInquiry(Astro);
+const [{ landing, nav, siteName }, form] = await Promise.all([
+	loadLanding(Astro),
+	result.ok ? undefined : loadInquiryForm(Astro),
+]);
+const l = landing?.data;
+const values = "fields" in result ? result.fields : {};
+Astro.response.headers.set("Cache-Control", "private, no-store");
+if (!result.ok) Astro.response.status = 422;
+---
+
+<Base
+	landing={landing}
+	nav={nav}
+	siteName={siteName}
+	title={result.ok ? "Note sent" : "Send a note"}
+>
+	<section class="cta sent">
+		<div class="cta-in">
+			<div class="cta-lead">
+				<h2>{result.ok ? "Thank you." : "Almost."}</h2>
+				<div>
+					<p role={result.ok ? "status" : undefined}>
+						{result.ok ? result.message : "Something needs another look before it can be sent."}
+					</p>
+					{result.ok && (
+						<a class="bt ghost" href="/">
+							Back to the page
+						</a>
+					)}
+				</div>
+			</div>
+			{!result.ok && form && <InquiryForm form={form} values={values} error={result.message} />}
+			{!result.ok && !form && l?.contact_email && (
+				<p>
+					Write to <a href={`mailto:${l.contact_email}`}>{l.contact_email}</a> instead.
+				</p>
+			)}
+		</div>
+	</section>
+</Base>

@@ -3,12 +3,19 @@
 // entry, and the trust points, services, steps and products collections.
 // The drawn line, markers, glows and motion are design and live here.
 import { Image } from "emdash/ui";
+import InquiryForm from "../components/InquiryForm.astro";
 import Base from "../layouts/Base.astro";
+import { loadInquiryForm } from "../lib/inquiry";
 import { lines, loadLanding } from "../lib/site";
 
-const { landing, trust, services, steps, products, nav, siteName } = await loadLanding(Astro);
+const [{ landing, trust, services, steps, products, nav, siteName }, inquiry] = await Promise.all([
+	loadLanding(Astro),
+	loadInquiryForm(Astro),
+]);
 const l = landing?.data;
 const bookUrl = l?.booking_url || (l?.contact_email ? `mailto:${l.contact_email}` : "#call");
+// The booking page is another site, so it opens in a new tab.
+const bookExternal = /^https?:/i.test(bookUrl);
 const firstService = services[0];
 // The trail is crayon up to its midpoint and a circuit trace after it, so the
 // stops in the first half get round markers and the rest square pads.
@@ -365,30 +372,45 @@ const windows = [
 						))}
 					</div>
 					<div class="cta-in">
-						<h2 {...landing.edit.closer_heading}>
-							{lines(l.closer_heading).map((line, i) => (
-								<Fragment>
-									{i > 0 && <br />}
-									{line}
-								</Fragment>
-							))}
-						</h2>
-						<div>
-							<p {...landing.edit.closer_text}>{l.closer_text}</p>
-							{l.closer_cta_label && (
-								<a class="bt" href={bookUrl}>
-									{l.closer_cta_label}
-									<svg viewBox="0 0 24 24" aria-hidden="true">
-										<path d="M5 12h14M13 6l6 6-6 6"></path>
-									</svg>
-								</a>
-							)}
-							{l.contact_email && (
-								<span class="cta-mail" {...landing.edit.contact_email}>
-									{l.contact_email}
-								</span>
-							)}
+						<div class="cta-lead">
+							<h2 {...landing.edit.closer_heading}>
+								{lines(l.closer_heading).map((line, i) => (
+									<Fragment>
+										{i > 0 && <br />}
+										{line}
+									</Fragment>
+								))}
+							</h2>
+							<div>
+								<p {...landing.edit.closer_text}>{l.closer_text}</p>
+								{l.closer_cta_label && (
+									<a
+										class="bt"
+										href={bookUrl}
+										target={bookExternal ? "_blank" : undefined}
+										rel={bookExternal ? "noopener" : undefined}
+									>
+										{l.closer_cta_label}
+										<svg viewBox="0 0 24 24" aria-hidden="true">
+											<path d="M5 12h14M13 6l6 6-6 6"></path>
+										</svg>
+									</a>
+								)}
+								{l.contact_email && (
+									<span class="cta-mail" {...landing.edit.contact_email}>
+										{l.contact_email}
+									</span>
+								)}
+							</div>
 						</div>
+						{inquiry && (
+							<InquiryForm
+								form={inquiry}
+								heading={l.form_heading}
+								text={l.form_text}
+								edit={{ heading: landing.edit.form_heading, text: landing.edit.form_text }}
+							/>
+						)}
 					</div>
 					<div class="cta-artw" aria-hidden="true">
 						<Image image={l.closer_image} class="cta-art" alt="" placeholder={false} />

@@ -180,6 +180,16 @@
 					"type": "string"
 				},
 				{
+					"slug": "form_heading",
+					"label": "Inquiry form heading",
+					"type": "string"
+				},
+				{
+					"slug": "form_text",
+					"label": "Inquiry form text",
+					"type": "text"
+				},
+				{
 					"slug": "footer_note",
 					"label": "Footer note",
 					"type": "string"
@@ -495,6 +505,8 @@
 					},
 					"contact_email": "will@chalkandcircuits.com",
 					"booking_url": "",
+					"form_heading": "Or send a note",
+					"form_text": "Not ready for a call? Tell me what you have in mind and I will write back.",
 					"footer_note": "Chalk & Circuits LLC · 2026"
 				}
 			}

@@ -40,6 +40,8 @@ export interface Landing {
   closer_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   contact_email?: string;
   booking_url?: string;
+  form_heading?: string;
+  form_text?: string;
   footer_note?: string;
   createdAt: Date;
   updatedAt: Date;
