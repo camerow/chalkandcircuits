@@ -3,19 +3,19 @@
 	"version": "1",
 	"meta": {
 		"name": "Chalk & Circuits",
-		"description": "Will Cameron's portfolio: a home page, a page per body of work, in-depth sections and a work history.",
+		"description": "The Chalk & Circuits studio page: one landing page with trust points, services, the steps of a project and the live products.",
 		"author": "Will Cameron"
 	},
 	"settings": {
 		"title": "Chalk & Circuits",
-		"tagline": "Software inspired by life"
+		"tagline": "Sketch it in chalk. Ship it in circuits."
 	},
 	"collections": [
 		{
-			"slug": "home",
-			"label": "Home page",
-			"labelSingular": "Home page",
-			"description": "Everything on the home page that is not a case study: the introduction, working habits, work history heading, contact and footer. The site reads the entry with the slug \"home\".",
+			"slug": "landing",
+			"label": "Landing page",
+			"labelSingular": "Landing page",
+			"description": "Every word and picture on the page that is not a trust point, service, step or product. The site reads the entry with the slug \"landing\". In the multi-line fields, each line break is a line break on the page.",
 			"icon": "house",
 			"supports": ["drafts", "revisions"],
 			"sortOrder": 1,
@@ -40,217 +40,273 @@
 					"type": "text"
 				},
 				{
-					"slug": "social_description",
-					"label": "Link preview description",
+					"slug": "social_image",
+					"label": "Link preview image",
+					"type": "image"
+				},
+				{
+					"slug": "nav_cta_label",
+					"label": "Header button",
+					"type": "string"
+				},
+				{
+					"slug": "hero_line_1",
+					"label": "Headline, first line",
+					"type": "string"
+				},
+				{
+					"slug": "hero_chalk_word",
+					"label": "Headline, chalk word",
+					"type": "string"
+				},
+				{
+					"slug": "hero_line_2",
+					"label": "Headline, second line",
+					"type": "string"
+				},
+				{
+					"slug": "hero_circuit_word",
+					"label": "Headline, circuit word",
+					"type": "string"
+				},
+				{
+					"slug": "hero_text",
+					"label": "Introduction",
 					"type": "text"
 				},
 				{
-					"slug": "hero_eyebrow",
-					"label": "Introduction: label",
+					"slug": "hero_cta_label",
+					"label": "Introduction button",
 					"type": "string"
 				},
 				{
-					"slug": "hero_title",
-					"label": "Introduction: headline",
+					"slug": "hero_link_label",
+					"label": "Introduction link",
 					"type": "string"
 				},
 				{
-					"slug": "hero_lead",
-					"label": "Introduction: lead",
+					"slug": "hero_image",
+					"label": "Landscape",
+					"type": "image"
+				},
+				{
+					"slug": "hero_image_phone",
+					"label": "Landscape on phones",
+					"type": "image"
+				},
+				{
+					"slug": "services_heading",
+					"label": "Services heading",
 					"type": "text"
 				},
 				{
-					"slug": "work_label",
-					"label": "Bodies of work: label",
+					"slug": "services_included_label",
+					"label": "Label before the service name",
 					"type": "string"
 				},
 				{
-					"slug": "tally",
-					"label": "Tally",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "label",
-								"label": "Label",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "value",
-								"label": "Value",
-								"type": "string",
-								"required": true
-							}
-						]
-					}
-				},
-				{
-					"slug": "how_eyebrow",
-					"label": "Habits: label",
-					"type": "string"
-				},
-				{
-					"slug": "how_title",
-					"label": "Habits: heading",
-					"type": "string"
-				},
-				{
-					"slug": "habits",
-					"label": "Habits",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "title",
-								"label": "Heading",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "body",
-								"label": "Body",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
-					"slug": "agents_eyebrow",
-					"label": "AI practice: label",
-					"type": "string"
-				},
-				{
-					"slug": "agents_title",
-					"label": "AI practice: heading",
-					"type": "string"
-				},
-				{
-					"slug": "agents_body",
-					"label": "AI practice: body",
-					"type": "portableText"
-				},
-				{
-					"slug": "rules",
-					"label": "AI practice: rules",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "quote",
-								"label": "Quoted rule",
-								"type": "text",
-								"required": true
-							},
-							{
-								"slug": "note",
-								"label": "What it means",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
-					"slug": "history_eyebrow",
-					"label": "Work history: label",
-					"type": "string"
-				},
-				{
-					"slug": "history_title",
-					"label": "Work history: heading",
-					"type": "string"
-				},
-				{
-					"slug": "history_lead",
-					"label": "Work history: lead",
+					"slug": "how_heading",
+					"label": "How it works heading",
 					"type": "text"
 				},
 				{
-					"slug": "history_independent_label",
-					"label": "Work history: heading over your own products",
-					"type": "string"
-				},
-				{
-					"slug": "history_independent_note",
-					"label": "Work history: note under that heading (empty counts the products)",
-					"type": "string"
-				},
-				{
-					"slug": "history_link_label",
-					"label": "Work history: link to a body of work",
-					"type": "string"
-				},
-				{
-					"slug": "history_education_label",
-					"label": "Work history: education label",
-					"type": "string"
-				},
-				{
-					"slug": "history_present_label",
-					"label": "Work history: word for an open end date",
-					"type": "string"
-				},
-				{
-					"slug": "contact_eyebrow",
-					"label": "Contact: label",
-					"type": "string"
-				},
-				{
-					"slug": "contact_title",
-					"label": "Contact: heading",
-					"type": "string"
-				},
-				{
-					"slug": "contact_body",
-					"label": "Contact: body",
+					"slug": "how_text",
+					"label": "How it works introduction",
 					"type": "text"
+				},
+				{
+					"slug": "work_heading",
+					"label": "Work heading",
+					"type": "text"
+				},
+				{
+					"slug": "work_text",
+					"label": "Work introduction",
+					"type": "text"
+				},
+				{
+					"slug": "about_heading",
+					"label": "About heading",
+					"type": "text"
+				},
+				{
+					"slug": "about_text",
+					"label": "About text",
+					"type": "text"
+				},
+				{
+					"slug": "about_photo",
+					"label": "Photo",
+					"type": "image"
+				},
+				{
+					"slug": "about_signature",
+					"label": "Signature",
+					"type": "string"
+				},
+				{
+					"slug": "about_credentials",
+					"label": "Credentials, one per line",
+					"type": "text"
+				},
+				{
+					"slug": "closer_heading",
+					"label": "Closing headline",
+					"type": "text"
+				},
+				{
+					"slug": "closer_text",
+					"label": "Closing text",
+					"type": "text"
+				},
+				{
+					"slug": "closer_cta_label",
+					"label": "Closing button",
+					"type": "string"
+				},
+				{
+					"slug": "closer_image",
+					"label": "Closing picture",
+					"type": "image"
 				},
 				{
 					"slug": "contact_email",
-					"label": "Contact: email address",
+					"label": "Contact email",
 					"type": "string"
 				},
 				{
-					"slug": "contact_links",
-					"label": "Contact: links",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "label",
-								"label": "Label",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "url",
-								"label": "URL",
-								"type": "url",
-								"required": true
-							}
-						]
-					}
+					"slug": "booking_url",
+					"label": "Booking link",
+					"type": "string"
 				},
 				{
 					"slug": "footer_note",
-					"label": "Footer: note",
-					"type": "string"
-				},
-				{
-					"slug": "footer_disclaimer",
-					"label": "Footer: disclaimer",
+					"label": "Footer note",
 					"type": "string"
 				}
 			]
 		},
 		{
-			"slug": "case_studies",
-			"label": "Case studies",
-			"labelSingular": "Case study",
-			"description": "One entry per body of work. The slug is the page's address under /work/ and picks its brand styling.",
-			"icon": "briefcase",
+			"slug": "trust_points",
+			"label": "Trust points",
+			"labelSingular": "Trust point",
+			"description": "The short facts under the landscape, in position order.",
+			"icon": "seal-check",
 			"supports": ["drafts", "revisions"],
 			"sortOrder": 2,
+			"admin": {
+				"listColumns": ["position"]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "text",
+					"label": "Text",
+					"type": "string"
+				},
+				{
+					"slug": "position",
+					"label": "Position",
+					"type": "integer",
+					"required": true
+				}
+			]
+		},
+		{
+			"slug": "services",
+			"label": "Services",
+			"labelSingular": "Service",
+			"description": "One entry per service, in position order. The first one is open when the page loads.",
+			"icon": "wrench",
+			"supports": ["drafts", "revisions"],
+			"sortOrder": 3,
+			"admin": {
+				"listColumns": ["position"]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "summary",
+					"label": "Summary",
+					"type": "text"
+				},
+				{
+					"slug": "included",
+					"label": "What is included, one per line",
+					"type": "text"
+				},
+				{
+					"slug": "illustration",
+					"label": "Drawing",
+					"type": "image"
+				},
+				{
+					"slug": "position",
+					"label": "Position",
+					"type": "integer",
+					"required": true
+				}
+			]
+		},
+		{
+			"slug": "steps",
+			"label": "How it works",
+			"labelSingular": "Step",
+			"description": "The stops along the trail, in position order. The trail is drawn in crayon for the first half and as a circuit trace for the second.",
+			"icon": "path",
+			"supports": ["drafts", "revisions"],
+			"sortOrder": 4,
+			"admin": {
+				"listColumns": ["position"]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "tag",
+					"label": "Label above the title",
+					"type": "string"
+				},
+				{
+					"slug": "text",
+					"label": "Text",
+					"type": "text"
+				},
+				{
+					"slug": "illustration",
+					"label": "Drawing",
+					"type": "image"
+				},
+				{
+					"slug": "position",
+					"label": "Position",
+					"type": "integer",
+					"required": true
+				}
+			]
+		},
+		{
+			"slug": "products",
+			"label": "Products",
+			"labelSingular": "Product",
+			"description": "The live products in the Work section, in position order. Phone shows the screens as two phones on the backdrop; Browser shows the first screen in a browser window above it.",
+			"icon": "rocket-launch",
+			"supports": ["drafts", "revisions"],
+			"sortOrder": 5,
 			"admin": {
 				"listColumns": ["position"]
 			},
@@ -262,14 +318,8 @@
 					"required": true
 				},
 				{
-					"slug": "position",
-					"label": "Position in the list",
-					"type": "integer",
-					"required": true
-				},
-				{
 					"slug": "platforms",
-					"label": "Platforms line",
+					"label": "Platforms",
 					"type": "string"
 				},
 				{
@@ -278,1203 +328,479 @@
 					"type": "text"
 				},
 				{
-					"slug": "links",
-					"label": "Links",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "label",
-								"label": "Label",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "url",
-								"label": "URL",
-								"type": "url",
-								"required": true
-							}
-						]
-					}
-				},
-				{
-					"slug": "card_summary",
-					"label": "Introduction card: summary",
-					"type": "text"
-				},
-				{
-					"slug": "card_facts",
-					"label": "Introduction card: facts",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "label",
-								"label": "Label",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "value",
-								"label": "Value",
-								"type": "string",
-								"required": true
-							}
-						]
-					}
-				},
-				{
-					"slug": "brief_title",
-					"label": "Brief: heading",
+					"slug": "stat_value",
+					"label": "Highlight",
 					"type": "string"
 				},
 				{
-					"slug": "brief_body",
-					"label": "Brief: body",
-					"type": "portableText"
-				},
-				{
-					"slug": "stack",
-					"label": "Built with",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "label",
-								"label": "Label",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "value",
-								"label": "Value",
-								"type": "string",
-								"required": true
-							}
-						]
-					}
-				},
-				{
-					"slug": "figure_key",
-					"label": "Figure legend",
+					"slug": "stat_label",
+					"label": "Highlight explanation",
 					"type": "string"
 				},
 				{
-					"slug": "build_rows",
-					"label": "How it is built: rows with a figure",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "tag",
-								"label": "Label",
-								"type": "string"
-							},
-							{
-								"slug": "title",
-								"label": "Heading",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "body",
-								"label": "Body",
-								"type": "text"
-							},
-							{
-								"slug": "figure",
-								"label": "Figure",
-								"type": "select",
-								"options": [
-									"st-tokens",
-									"st-layers",
-									"st-typed-line",
-									"st-agent-tools",
-									"cc-token-tiers",
-									"cc-research-fleet",
-									"cc-guardrails",
-									"receipts-sort",
-									"receipts-labels",
-									"receipts-scorecard",
-									"receipts-failures",
-									"receipts-save",
-									"cc-depreciation"
-								],
-								"required": true
-							},
-							{
-								"slug": "caption",
-								"label": "Figure caption",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
-					"slug": "build_cards",
-					"label": "How it is built: cards",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "tag",
-								"label": "Label",
-								"type": "string"
-							},
-							{
-								"slug": "title",
-								"label": "Heading",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "body",
-								"label": "Body",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
-					"slug": "notes_title",
-					"label": "Notes: heading",
+					"slug": "live_url",
+					"label": "Product link",
 					"type": "string"
 				},
 				{
-					"slug": "notes",
-					"label": "Notes",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "tag",
-								"label": "Label",
-								"type": "string"
-							},
-							{
-								"slug": "title",
-								"label": "Heading",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "body",
-								"label": "Body",
-								"type": "text"
-							},
-							{
-								"slug": "figure",
-								"label": "Figure",
-								"type": "select",
-								"options": [
-									"st-tokens",
-									"st-layers",
-									"st-typed-line",
-									"st-agent-tools",
-									"cc-token-tiers",
-									"cc-research-fleet",
-									"cc-guardrails",
-									"receipts-sort",
-									"receipts-labels",
-									"receipts-scorecard",
-									"receipts-failures",
-									"receipts-save",
-									"cc-depreciation"
-								]
-							}
-						]
-					}
-				},
-				{
-					"slug": "facts",
-					"label": "Facts",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "label",
-								"label": "Label",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "value",
-								"label": "Value",
-								"type": "string",
-								"required": true
-							}
-						]
-					}
-				}
-			]
-		},
-		{
-			"slug": "deep_dives",
-			"label": "In-depth sections",
-			"labelSingular": "In-depth section",
-			"description": "A full-width section inside a case study. The slug is its anchor on the case study's page.",
-			"icon": "magnifying-glass",
-			"supports": ["drafts", "revisions"],
-			"sortOrder": 3,
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Heading",
-					"type": "string",
-					"required": true
-				},
-				{
-					"slug": "case_study",
-					"label": "Case study slug",
-					"type": "string",
-					"required": true
-				},
-				{
-					"slug": "kicker",
-					"label": "Label",
+					"slug": "live_label",
+					"label": "Product button",
 					"type": "string"
 				},
 				{
-					"slug": "intro",
-					"label": "Introduction",
-					"type": "text"
-				},
-				{
-					"slug": "release_status",
-					"label": "Status",
-					"type": "text"
-				},
-				{
-					"slug": "overview_figure",
-					"label": "Overview figure",
-					"type": "select",
-					"validation": {
-						"options": [
-							"st-tokens",
-							"st-layers",
-							"st-typed-line",
-							"st-agent-tools",
-							"cc-token-tiers",
-							"cc-research-fleet",
-							"cc-guardrails",
-							"receipts-sort",
-							"receipts-labels",
-							"receipts-scorecard",
-							"receipts-failures",
-							"receipts-save",
-							"cc-depreciation"
-						]
-					}
-				},
-				{
-					"slug": "overview_caption",
-					"label": "Overview figure caption",
-					"type": "text"
-				},
-				{
-					"slug": "rows",
-					"label": "Rows with a figure",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "tag",
-								"label": "Label",
-								"type": "string"
-							},
-							{
-								"slug": "title",
-								"label": "Heading",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "body",
-								"label": "Body",
-								"type": "text"
-							},
-							{
-								"slug": "figure",
-								"label": "Figure",
-								"type": "select",
-								"options": [
-									"st-tokens",
-									"st-layers",
-									"st-typed-line",
-									"st-agent-tools",
-									"cc-token-tiers",
-									"cc-research-fleet",
-									"cc-guardrails",
-									"receipts-sort",
-									"receipts-labels",
-									"receipts-scorecard",
-									"receipts-failures",
-									"receipts-save",
-									"cc-depreciation"
-								],
-								"required": true
-							},
-							{
-								"slug": "caption",
-								"label": "Figure caption",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
-					"slug": "notes",
-					"label": "Notes",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "tag",
-								"label": "Label",
-								"type": "string"
-							},
-							{
-								"slug": "title",
-								"label": "Heading",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "body",
-								"label": "Body",
-								"type": "text"
-							},
-							{
-								"slug": "figure",
-								"label": "Figure",
-								"type": "select",
-								"options": [
-									"st-tokens",
-									"st-layers",
-									"st-typed-line",
-									"st-agent-tools",
-									"cc-token-tiers",
-									"cc-research-fleet",
-									"cc-guardrails",
-									"receipts-sort",
-									"receipts-labels",
-									"receipts-scorecard",
-									"receipts-failures",
-									"receipts-save",
-									"cc-depreciation"
-								]
-							}
-						]
-					}
-				},
-				{
-					"slug": "facts",
-					"label": "Facts",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "label",
-								"label": "Label",
-								"type": "string",
-								"required": true
-							},
-							{
-								"slug": "value",
-								"label": "Value",
-								"type": "string",
-								"required": true
-							}
-						]
-					}
-				}
-			]
-		},
-		{
-			"slug": "work_history",
-			"label": "Work history",
-			"labelSingular": "Role",
-			"description": "One entry per role, shown as the timeline on the home page. Roles are ordered by start date, newest first. Roles next to each other with the same organization are drawn as one tenure.",
-			"icon": "clock-counter-clockwise",
-			"supports": ["drafts", "revisions"],
-			"sortOrder": 4,
-			"admin": {
-				"listColumns": ["organization", "start", "end"]
-			},
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Role",
-					"type": "string",
-					"required": true
-				},
-				{
-					"slug": "organization",
-					"label": "Organization or product",
-					"type": "string",
-					"required": true
-				},
-				{
-					"slug": "kind",
-					"label": "Kind",
-					"type": "select",
-					"required": true,
-					"validation": {
-						"options": ["independent", "employment", "education"]
-					}
-				},
-				{
-					"slug": "start",
-					"label": "Start (YYYY-MM)",
+					"slug": "case_study_url",
+					"label": "Case study link",
 					"type": "string"
 				},
 				{
-					"slug": "end",
-					"label": "End (YYYY-MM or YYYY, empty for present)",
-					"type": "string"
-				},
-				{
-					"slug": "highlights",
-					"label": "Highlights (one per line)",
-					"type": "text"
-				},
-				{
-					"slug": "case_study",
-					"label": "Case study slug (links the role to its page)",
+					"slug": "case_study_label",
+					"label": "Case study link text",
 					"type": "string"
 				},
 				{
 					"slug": "logo",
-					"label": "Logo (square works best; a linked case study uses its own mark)",
+					"label": "Logo",
 					"type": "image"
+				},
+				{
+					"slug": "backdrop",
+					"label": "Backdrop drawing",
+					"type": "image"
+				},
+				{
+					"slug": "screen",
+					"label": "Screen",
+					"type": "image"
+				},
+				{
+					"slug": "second_screen",
+					"label": "Second screen",
+					"type": "image"
+				},
+				{
+					"slug": "display",
+					"label": "Screens shown as",
+					"type": "select",
+					"validation": {
+						"options": ["Phone", "Browser"]
+					}
+				},
+				{
+					"slug": "browser_address",
+					"label": "Address in the browser bar",
+					"type": "string"
+				},
+				{
+					"slug": "position",
+					"label": "Position",
+					"type": "integer",
+					"required": true
 				}
 			]
 		}
 	],
 	"menus": [
 		{
-			"name": "primary",
-			"label": "Header navigation",
+			"name": "landing",
+			"label": "Page navigation",
 			"items": [
 				{
 					"type": "custom",
-					"label": "How I work",
-					"url": "/#how"
+					"label": "Services",
+					"url": "#services"
 				},
 				{
 					"type": "custom",
-					"label": "History",
-					"url": "/#history"
+					"label": "How it works",
+					"url": "#how"
 				},
 				{
 					"type": "custom",
-					"label": "Contact",
-					"url": "/#contact",
-					"cssClasses": "cta"
+					"label": "Work",
+					"url": "#work"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "#about"
 				}
 			]
 		}
 	],
 	"content": {
-		"home": [
+		"landing": [
 			{
-				"id": "home",
-				"slug": "home",
+				"id": "landing",
+				"slug": "landing",
 				"status": "published",
 				"data": {
-					"title": "Home",
-					"meta_title": "Will Cameron - Chalk & Circuits",
-					"meta_description": "Will Cameron designs, builds and ships software as Chalk & Circuits. Two products are live: sendtally, a climbing log and training app for web, iOS and Android, and Car Calculus, which works out what a car really costs.",
-					"social_description": "Will Cameron designs, builds and ships software. Case studies of sendtally and Car Calculus: how each is designed, built, tested and served.",
-					"hero_eyebrow": "Will Cameron · Chalk & Circuits",
-					"hero_title": "Software inspired by life",
-					"hero_lead": "I’m Will. I design, build and ship my own products end to end: the design system, the apps, the servers, and the pipeline that gets them to people. I'm currently building a climbing and training app and a car cost of ownership and service tracking app. \n\nRead on to see how I'm building products in the era of AI.",
-					"work_label": "Bodies of work",
-					"tally": [
-						{
-							"label": "Products live",
-							"value": "2"
-						},
-						{
-							"label": "Platforms: web, iOS, Android",
-							"value": "3"
-						},
-						{
-							"label": "Website visitors in the last 90 days",
-							"value": "4,500+"
-						},
-						{
-							"label": "Response to a tap or click, both apps",
-							"value": "<200ms"
+					"title": "Landing page",
+					"meta_title": "Chalk & Circuits - software for founders and small businesses",
+					"meta_description": "Chalk & Circuits is a small software studio led by Will Cameron. Bring a rough idea and leave with working software: web and mobile apps, integrations, modernization, internal tools, MVPs and AI.",
+					"social_image": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/social.jpg",
+							"alt": "Sketch it in chalk. Ship it in circuits. A mountain landscape drawn in chalk that turns into circuit traces.",
+							"filename": "social.jpg"
 						}
-					],
-					"how_eyebrow": "Both products, the same habits",
-					"how_title": "How the work gets done",
-					"habits": [
-						{
-							"title": "Small changes, shipped the day they are ready",
-							"body": "sendtally has had 251 tagged releases in 16 weeks. Every pull request deploys to staging and, when the native code is unchanged, sends an update to open on a phone. Merging to main deploys to production."
-						},
-						{
-							"title": "Checks on every pull request",
-							"body": "Types, lint, formatting and tests. Migrations are applied to a fresh database, or regenerated from the schema and compared. Commit messages are linted too, because version numbers are derived from them."
-						},
-						{
-							"title": "Plans and decisions on the record",
-							"body": "Car Calculus carries 81 written plans, each with a status from proposed to shipped, and decision records for the calls that would be easy to undo by accident. A plan is reviewed as a rendered page, before the code exists."
+					},
+					"nav_cta_label": "Book a call",
+					"hero_line_1": "Sketch it in",
+					"hero_chalk_word": "chalk.",
+					"hero_line_2": "Ship it in",
+					"hero_circuit_word": "circuits.",
+					"hero_text": "A small software studio for founders and small businesses. Bring a rough idea and leave with working software.",
+					"hero_cta_label": "Book a free 30-minute call",
+					"hero_link_label": "See the work",
+					"hero_image": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/hero.webp",
+							"alt": "A mountain landscape drawn in chalk on the left that turns into circuit traces on the right",
+							"filename": "hero.webp"
 						}
-					],
-					"agents_eyebrow": "AI practice",
-					"agents_title": "AI agents, managed like a team",
-					"agents_body": [
-						{
-							"_type": "block",
-							"_key": "k0001",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k0002",
-									"text": "Most of the typing is done by AI coding agents. I design the system, set the bar, check the result as a user would meet it, and own what ships. The quality comes from the process around the agents, not from catching their mistakes one by one.",
-									"marks": []
-								}
-							]
+					},
+					"hero_image_phone": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/hero-phone.webp",
+							"alt": "A mountain landscape drawn in chalk on the left that turns into circuit traces on the right",
+							"filename": "hero-phone.webp"
 						}
-					],
-					"rules": [
-						{
-							"quote": "I design the system. Agents write the code.",
-							"note": "I outline the feature, and an agent turns the outline into a full spec. I own the architecture, the patterns and the system design. Implementation is delegated."
-						},
-						{
-							"quote": "Specs are reviewed as pages, not text.",
-							"note": "Agents present each spec as an interactive page I can click through. I refine it until I'm happy, and approve it before any code exists."
-						},
-						{
-							"quote": "Elephant-Goldfish Model (EGM) Planning",
-							"note": "The planning agent holds the whole conversation. The reviewing agent starts with no memory and sees only what was written, so any assumption left out of the spec shows up as a gap before it shows up as a bug."
-						},
-						{
-							"quote": "Small pull requests, large launches.",
-							"note": "Stacked pull requests keep each change small enough to review properly, and a large effort can still ship all at once when the stack is done."
-						},
-						{
-							"quote": "Three reviews before anything merges.",
-							"note": "I use the feature as a user would, in a browser or on a simulator. Several agent reviews run on the pull request, and then I review it myself."
+					},
+					"services_heading": "Work you can\nhand over",
+					"services_included_label": "Included in",
+					"how_heading": "Four stops.\nStep off at any of them.",
+					"how_text": "Each one ends with something you keep: a clearer idea, a written plan, working software.",
+					"work_heading": "Two live products you can try today",
+					"work_text": "Designed, built and run in-house. Both are open to the public, so the best reference is the work itself.",
+					"about_heading": "You work with the person who builds it.",
+					"about_text": "Hi, I am Will. I built Kraken's Cryptowatch mobile app from zero and went on to lead its team. Chalk & Circuits is me plus a set of AI agents I manage closely, which is how a studio this small ships this much.",
+					"about_photo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/will-cameron.jpg",
+							"alt": "Will Cameron",
+							"filename": "will-cameron.jpg"
 						}
-					],
-					"history_eyebrow": "Work history",
-					"history_title": "Ten years of building, leading and shipping",
-					"history_lead": "A decade of engineering, after an English literature degree: real-time market charts, a mobile app taken from a blank repo to 80K daily users, a Bitcoin wallet team of thirteen, and now products of my own. I have an uncanny instinct for working with non-technical collaborators without making them feel out of their depth. I’ll walk anyone through setting up a repo so they can participate in the team SDLC.",
-					"history_independent_label": "Independent",
-					"history_independent_note": "2 products, in parallel",
-					"history_link_label": "See the work",
-					"history_education_label": "Education",
-					"history_present_label": "Present",
-					"contact_eyebrow": "Contact",
-					"contact_title": "Have an opportunity for me? I’d like to hear about it.",
-					"contact_body": "I’m Will Cameron. I build software in the Pacific Northwest and climb when I am not at the keyboard. I'm looking for high ownership, high impact work, and a team that values collaboration, quality and craft.",
+					},
+					"about_signature": "Will",
+					"about_credentials": "6 years at Kraken\nTeam grown from 1 to 11\n80K daily users",
+					"closer_heading": "Bring a\nrough idea.",
+					"closer_text": "Tell me what you are trying to make. You will leave with a clearer picture of what to build first.",
+					"closer_cta_label": "Book a free 30-minute call",
+					"closer_image": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/closer-cabin.webp",
+							"alt": "A cabin made of circuit traces at the foot of a mountain at dusk, its windows lit",
+							"filename": "closer-cabin.webp"
+						}
+					},
 					"contact_email": "will@chalkandcircuits.com",
-					"contact_links": [
-						{
-							"label": "GitHub",
-							"url": "https://github.com/camerow"
-						},
-						{
-							"label": "sendtally source",
-							"url": "https://github.com/camerow/sendtally"
-						},
-						{
-							"label": "sendtally.com",
-							"url": "https://sendtally.com"
-						},
-						{
-							"label": "carcalculus.com",
-							"url": "https://carcalculus.com"
-						}
-					],
-					"footer_note": "Chalk & Circuits LLC - 2026 · rendered on Cloudflare Workers with EmDash",
-					"footer_disclaimer": ""
+					"booking_url": "",
+					"footer_note": "Chalk & Circuits LLC · 2026"
 				}
 			}
 		],
-		"case_studies": [
+		"trust_points": [
 			{
-				"id": "case-sendtally",
+				"id": "trust-1",
+				"slug": "trust-1",
+				"status": "published",
+				"data": {
+					"title": "Led by Will Cameron",
+					"text": "Previously engineering lead at Kraken",
+					"position": 1
+				}
+			},
+			{
+				"id": "trust-2",
+				"slug": "trust-2",
+				"status": "published",
+				"data": {
+					"title": "Two products live",
+					"text": "sendtally and Car Calculus, built in-house",
+					"position": 2
+				}
+			},
+			{
+				"id": "trust-3",
+				"slug": "trust-3",
+				"status": "published",
+				"data": {
+					"title": "Fixed quotes",
+					"text": "You know the cost before the build starts",
+					"position": 3
+				}
+			}
+		],
+		"services": [
+			{
+				"id": "web-mobile-apps",
+				"slug": "web-mobile-apps",
+				"status": "published",
+				"data": {
+					"title": "Web & mobile apps",
+					"summary": "One product across web, iOS and Android, designed and built together.",
+					"included": "Product design\nOne codebase for web, iOS and Android\nApp Store and Play release\nSign-in, payments, notifications",
+					"illustration": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/service-apps.webp",
+							"alt": "A phone and a laptop leaning on a boulder, their screens drawn as circuits",
+							"filename": "service-apps.webp"
+						}
+					},
+					"position": 1
+				}
+			},
+			{
+				"id": "apis-integrations",
+				"slug": "apis-integrations",
+				"status": "published",
+				"data": {
+					"title": "APIs & integrations",
+					"summary": "Get the tools you already pay for talking to each other.",
+					"included": "Connect CRM, billing and email\nPublic and partner APIs\nData pipelines and imports\nWebhooks and two-way sync",
+					"illustration": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/service-apis.webp",
+							"alt": "Two cottages on either side of a gap, joined by a bridge of circuit traces",
+							"filename": "service-apis.webp"
+						}
+					},
+					"position": 2
+				}
+			},
+			{
+				"id": "modernization",
+				"slug": "modernization",
+				"status": "published",
+				"data": {
+					"title": "Modernization",
+					"summary": "Keep what works, replace what hurts, and move the rest somewhere faster.",
+					"included": "Speed and reliability audits\nRewrites in stages, never a big bang\nCloud migration\nTests added before changes",
+					"illustration": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/service-modern.webp",
+							"alt": "An old stone cottage being rebuilt in circuit traces, with a solar panel",
+							"filename": "service-modern.webp"
+						}
+					},
+					"position": 3
+				}
+			},
+			{
+				"id": "internal-tools",
+				"slug": "internal-tools",
+				"status": "published",
+				"data": {
+					"title": "Internal tools",
+					"summary": "Replace the spreadsheet everyone is afraid to touch.",
+					"included": "Dashboards and reporting\nAdmin panels\nWorkflow automation\nSpreadsheet replacements",
+					"illustration": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/service-tools.webp",
+							"alt": "A workbench with hand tools and a dashboard on a screen",
+							"filename": "service-tools.webp"
+						}
+					},
+					"position": 4
+				}
+			},
+			{
+				"id": "mvp-development",
+				"slug": "mvp-development",
+				"status": "published",
+				"data": {
+					"title": "MVP development",
+					"summary": "A first version in front of real people, small enough to change.",
+					"included": "Clickable prototype\nFirst release to real users\nAnalytics from day one\nRoom to iterate",
+					"illustration": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/service-mvp.webp",
+							"alt": "A seedling in a clay pot with roots of circuit traces and a paper plane",
+							"filename": "service-mvp.webp"
+						}
+					},
+					"position": 5
+				}
+			},
+			{
+				"id": "ai-consulting",
+				"slug": "ai-consulting",
+				"status": "published",
+				"data": {
+					"title": "AI consulting",
+					"summary": "Put AI where it saves real hours, with checks so you can trust it.",
+					"included": "Assistants on your own data\nAgents and automations\nEvaluation and guardrails\nTeam training and workflows",
+					"illustration": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/service-ai.webp",
+							"alt": "A lantern hanging from a pine branch, its light spreading as circuit traces",
+							"filename": "service-ai.webp"
+						}
+					},
+					"position": 6
+				}
+			}
+		],
+		"steps": [
+			{
+				"id": "talk",
+				"slug": "talk",
+				"status": "published",
+				"data": {
+					"title": "Talk",
+					"tag": "No charge · with Will",
+					"text": "A call about what you need. Bring a rough idea, a creaky spreadsheet or a half-built app.",
+					"illustration": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/step-talk.webp",
+							"alt": "Two camp chairs by a fire",
+							"filename": "step-talk.webp"
+						}
+					},
+					"position": 1
+				}
+			},
+			{
+				"id": "map",
+				"slug": "map",
+				"status": "published",
+				"data": {
+					"title": "Map",
+					"tag": "Paid · short",
+					"text": "An audit or a written spec. You get a plan and a fixed quote, and they are yours either way.",
+					"illustration": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/step-map.webp",
+							"alt": "A trail map with a compass and a pencil",
+							"filename": "step-map.webp"
+						}
+					},
+					"position": 2
+				}
+			},
+			{
+				"id": "build",
+				"slug": "build",
+				"status": "published",
+				"data": {
+					"title": "Build",
+					"tag": "Fixed quote",
+					"text": "Shipped in small pieces you can try as they land, so nothing is a surprise at the end.",
+					"illustration": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/step-build.webp",
+							"alt": "A cabin's timber frame going up among pines",
+							"filename": "step-build.webp"
+						}
+					},
+					"position": 3
+				}
+			},
+			{
+				"id": "tend",
+				"slug": "tend",
+				"status": "published",
+				"data": {
+					"title": "Tend",
+					"tag": "Optional · monthly",
+					"text": "Updates, fixes and room to grow once it is live. Stay as long as it is useful.",
+					"illustration": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/step-tend.webp",
+							"alt": "A finished cabin made of circuit traces with a garden",
+							"filename": "step-tend.webp"
+						}
+					},
+					"position": 4
+				}
+			}
+		],
+		"products": [
+			{
+				"id": "sendtally",
 				"slug": "sendtally",
 				"status": "published",
 				"data": {
 					"title": "sendtally",
-					"position": 1,
-					"platforms": "web · iOS · Android",
-					"summary": "A climbing log and training app. One product on the web, iOS and Android, built by one person.",
-					"links": [
-						{
-							"label": "sendtally.com",
-							"url": "https://sendtally.com"
-						},
-						{
-							"label": "App Store",
-							"url": "https://apps.apple.com/app/id6810779919"
-						},
-						{
-							"label": "Google Play",
-							"url": "https://play.google.com/store/apps/details?id=com.sendtally.app"
-						},
-						{
-							"label": "Source",
-							"url": "https://github.com/camerow/sendtally"
+					"platforms": "Web · iOS · Android",
+					"summary": "A climbing log and training app. Climbers record sessions, follow plans and ask an AI assistant about their own data.",
+					"stat_value": "Two taps",
+					"stat_label": "to log a climb at the wall: pick the grade, then Sent or Fell",
+					"live_url": "https://sendtally.com",
+					"live_label": "Open sendtally.com",
+					"case_study_url": "https://willcameron.dev/work/sendtally",
+					"case_study_label": "Read the case study",
+					"logo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/sendtally-icon.png",
+							"alt": "sendtally logo",
+							"filename": "sendtally-icon.png"
 						}
-					],
-					"card_summary": "A climbing log and training app, on three platforms from one set of shared logic.",
-					"card_facts": [
-						{
-							"label": "Platforms",
-							"value": "Web, iOS, Android"
-						},
-						{
-							"label": "Runs on",
-							"value": "Expo, Cloudflare Workers, D1"
-						},
-						{
-							"label": "Shipped",
-							"value": "251 releases in 16 weeks"
+					},
+					"backdrop": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/sendtally-backdrop.webp",
+							"alt": "A boulder with climbing holds, a chalk bucket and a small pine",
+							"filename": "sendtally-backdrop.webp"
 						}
-					],
-					"brief_title": "Three platforms in sixteen weeks, without three codebases",
-					"brief_body": [
-						{
-							"_type": "block",
-							"_key": "k0005",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k0006",
-									"text": "I wanted my climbing and my training in one place: what I sent, what I trained, and whether any of it is working.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k0007",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k0008",
-									"text": "The first commit was on 4 August 2026. Sixteen weeks later sendtally is on the web, the App Store and Google Play in four languages, with one account and one log across all three. The source is public, so every claim below can be checked.",
-									"marks": []
-								}
-							]
+					},
+					"screen": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/sendtally-stats.webp",
+							"alt": "sendtally stats screen: sends by grade",
+							"filename": "sendtally-stats.webp"
 						}
-					],
-					"stack": [
-						{
-							"label": "Mobile",
-							"value": "Expo 57, React Native 0.86, Expo Router, updates over the air"
-						},
-						{
-							"label": "Web",
-							"value": "React Router 7, rendered on Cloudflare Workers"
-						},
-						{
-							"label": "Server",
-							"value": "Hono on Workers, Zod, typed calls from server to client"
-						},
-						{
-							"label": "Data",
-							"value": "Cloudflare D1 through Drizzle, R2 for media"
-						},
-						{
-							"label": "Identity",
-							"value": "Clerk: email codes, Sign in with Apple, Google"
-						},
-						{
-							"label": "AI",
-							"value": "Model Context Protocol server, Workers AI"
-						},
-						{
-							"label": "Infrastructure",
-							"value": "Terraform, GitHub Actions, Doppler, PostHog"
-						},
-						{
-							"label": "Quality",
-							"value": "TypeScript, Vitest, Jest, Maestro, ESLint, commitlint"
+					},
+					"second_screen": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/sendtally-live.webp",
+							"alt": "sendtally live session: tap a grade, then Sent or Fell",
+							"filename": "sendtally-live.webp"
 						}
-					],
-					"figure_key": "In the figures, gold marks what is written once and shared.",
-					"build_rows": [
-						{
-							"tag": "Design system",
-							"title": "One set of tokens, two renderers",
-							"body": "Color, type, spacing and shape are tokens, carried to the web as CSS variables and to React Native as typed constants, with the same value on both. One theme, by decision. Fonts are self-hosted, and contrast ratios are written beside the colors they apply to. The rules are written down too: red is only for destructive actions.",
-							"figure": "st-tokens",
-							"caption": "One value followed from token to pixel. The ringed red leaves the token set twice, as a CSS variable and as a typed constant, and paints the same destructive button in the browser and on the phone."
-						},
-						{
-							"tag": "Multi-platform",
-							"title": "Shared logic, native screens",
-							"body": "Scoring, grades and importers live in one core package. Above it sits a headless layer, about 27,000 lines of hooks, queries, translations and the offline queue, that web and mobile both import. Screens are written per platform, so each one feels native. 2,028 strings ship in four languages, and a test fails if any language is missing one.",
-							"figure": "st-layers",
-							"caption": "Screens are the only layer written twice. Everything under them is imported by both, which comes to about 28% of the client code."
-						},
-						{
-							"tag": "Expo and Cloudflare",
-							"title": "A typed line from the phone to the edge",
-							"body": "Expo and React Native on the phone. React Router rendering on Cloudflare Workers for the web. One Hono Worker behind both, on a D1 database. The client imports the server’s route types directly, with no generated code, so a changed route fails the type check before it can fail a user.",
-							"figure": "st-typed-line",
-							"caption": "Phone and web reach one Hono Worker through the same typed client. Gold is the route type: exported by the server, imported by the client, with nothing generated in between. After the first render the browser uses the same client too."
-						},
-						{
-							"tag": "Agent tools",
-							"title": "A tool server for AI agents, on the same Worker",
-							"body": "The Worker also speaks the Model Context Protocol, so an AI agent can read a logbook, import an old one and build training blocks. Fourteen tools, each calling the same functions as the app’s own routes. Sign in is OAuth. Deletes are marked destructive and capped, calls are limited to 60 a minute per user, and tool inputs and outputs are stripped before anything reaches analytics.",
-							"figure": "st-agent-tools",
-							"caption": "Two doors into one Worker. A tap in the app and an agent’s tool call end in the same function, so there is one set of rules to keep right. The exchange is the example from sendtally’s own page."
-						}
-					],
-					"build_cards": [
-						{
-							"tag": "Edge and caching",
-							"title": "Streamed from the edge, cached by rule",
-							"body": "Pages render on the server at the edge and stream as they are ready. Fingerprinted assets are cached for a year and marked immutable. Images are cached for a day and served stale for a week while they refresh. Images are WebP at three widths, and video loads only when asked for. TLS 1.3, HTTP/3 and Brotli are set in Terraform with the rest of the infrastructure."
-						},
-						{
-							"tag": "AI guardrails",
-							"title": "A model that can only answer in the shape asked",
-							"body": "Importing a spreadsheet uses a model on Workers AI to match its columns. The answer is forced into a schema, parsed a second time, and any column that is not in the file is rejected. Three tries a minute and twenty a day, counted before the call and refunded if the model fails. Every call logs its outcome and token count."
-						}
-					],
-					"notes_title": "More Details",
-					"notes": [
-						{
-							"tag": "Reliability",
-							"title": "Offline support enabled",
-							"body": "Every write goes to the phone’s disk first and drains in order when the signal returns. Edits to one climb collapse into one, and deleting something that never synced sends nothing. Each session carries a fingerprint, and Strava posting checks the database before it sends, so a retry cannot double post."
-						},
-						{
-							"tag": "Delivery",
-							"title": "Using OTA Updates to ship without waiting on store review",
-							"body": "Each merge fingerprints the native code. If nothing native changed, the update goes out over the air. If something did, the pipeline builds and submits to both stores. So far that is 21 mobile releases and 230 on the web."
-						}
-					],
-					"facts": [
-						{
-							"label": "First commit",
-							"value": "4 Aug 2026"
-						},
-						{
-							"label": "Commits",
-							"value": "2,112"
-						},
-						{
-							"label": "Releases",
-							"value": "251"
-						},
-						{
-							"label": "Test files",
-							"value": "372"
-						},
-						{
-							"label": "Languages",
-							"value": "4"
-						}
-					]
+					},
+					"display": "Phone",
+					"browser_address": "",
+					"position": 1
 				}
 			},
 			{
-				"id": "case-carcalculus",
+				"id": "carcalculus",
 				"slug": "carcalculus",
 				"status": "published",
 				"data": {
 					"title": "Car Calculus",
-					"position": 2,
-					"platforms": "web · in beta",
+					"platforms": "Web · in beta",
 					"summary": "The true cost of owning a car, truck or motorcycle. Every cost, kept current as the vehicle ages.",
-					"links": [
-						{
-							"label": "carcalculus.com",
-							"url": "https://carcalculus.com"
-						},
-						{
-							"label": "Compare two cars",
-							"url": "https://carcalculus.com/compare"
-						},
-						{
-							"label": "Cost calculator",
-							"url": "https://carcalculus.com/car-cost-calculator"
+					"stat_value": "$1,692",
+					"stat_label": "is what the Accord saves over the Camry across five years, in the comparison shown",
+					"live_url": "https://carcalculus.com/compare",
+					"live_label": "Open carcalculus.com",
+					"case_study_url": "https://willcameron.dev/work/carcalculus",
+					"case_study_label": "Read the case study",
+					"logo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/carcalculus-icon.png",
+							"alt": "Car Calculus logo",
+							"filename": "carcalculus-icon.png"
 						}
-					],
-					"card_summary": "The true cost of owning a car, from a cost engine fed by a fleet of research agents.",
-					"card_facts": [
-						{
-							"label": "Platform",
-							"value": "Web, in beta"
-						},
-						{
-							"label": "Runs on",
-							"value": "Next.js, Postgres, Durable Objects"
-						},
-						{
-							"label": "Catalog",
-							"value": "129 makes, 4,514 models"
+					},
+					"backdrop": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/carcalculus-backdrop.webp",
+							"alt": "A winding road that turns into a circuit trace",
+							"filename": "carcalculus-backdrop.webp"
 						}
-					],
-					"brief_title": "A cost engine, the data to feed it, and an app around both",
-					"brief_body": [
-						{
-							"_type": "block",
-							"_key": "k0009",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k000a",
-									"text": "A car payment is the number everyone quotes. Depreciation, insurance, fuel, maintenance, taxes, and the return that money could have earned elsewhere never make it onto the window sticker. Car Calculus adds them up.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k000b",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k000c",
-									"text": "It is made by a small team in the Pacific Northwest. The engineering is mine: the cost engine, the research pipeline that feeds it, and the app around them.",
-									"marks": []
-								}
-							]
+					},
+					"screen": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/camerow/chalkandcircuits/d2cc221d1915b9c084f64427500fe46afcb33651/seed/media/carcalculus-compare.webp",
+							"alt": "Car Calculus compare page: Honda Accord at $23,286 against Toyota Camry at $24,978 over five years",
+							"filename": "carcalculus-compare.webp"
 						}
-					],
-					"stack": [
-						{
-							"label": "Web",
-							"value": "Next.js 16, React 19, Tailwind 4, Radix"
-						},
-						{
-							"label": "Server",
-							"value": "tRPC 11, Zod, services behind ports and adapters"
-						},
-						{
-							"label": "Data",
-							"value": "Postgres on Supabase through Drizzle, row level security"
-						},
-						{
-							"label": "Research",
-							"value": "Cloudflare Workers, Durable Objects, Workflows, R2"
-						},
-						{
-							"label": "AI",
-							"value": "AI SDK through a model gateway: Claude and Gemini"
-						},
-						{
-							"label": "Services",
-							"value": "Supabase Auth, Stripe, Resend, Sanity, PostHog"
-						},
-						{
-							"label": "Infrastructure",
-							"value": "Vercel, SST, GitHub Actions, Doppler"
-						},
-						{
-							"label": "Quality",
-							"value": "TypeScript, Vitest, Testing Library, ESLint, Prettier"
-						}
-					],
-					"figure_key": "In the figures, blue marks the control each one is about.",
-					"build_rows": [
-						{
-							"tag": "Design system",
-							"title": "Generated from the app, checked on every push",
-							"body": "Color comes in three tiers: primitives, semantic tokens, and a dark mode that re-points the semantic layer. Type has sixteen fixed roles. The published system is generated from the app’s own styles: 217 tokens in the standard design token format, with cards captured from the real components. A check before every push, and again in the pipeline, fails if that bundle is stale.",
-							"figure": "cc-token-tiers",
-							"caption": "Components use the semantic name, so dark mode changes one line and no component. The published bundle is rebuilt from these styles, never edited beside them."
-						},
-						{
-							"tag": "Cloudflare",
-							"title": "A research fleet on Durable Objects",
-							"body": "One durable object per make and model owns that vehicle’s research. Workflows gather generations, known issues and price history, and a monthly schedule refreshes the stalest first, one at a time. Calls to the paid price source are reserved against a locked ledger capped at 1,000 a month, so no bug or retry can run the bill past the plan.",
-							"figure": "cc-research-fleet",
-							"caption": "Each make and model has one object that owns its research and runs one workflow of each kind at a time. The paid price source sits behind a ledger that reserves every call before it is made, so a bug or a retry cannot outspend the plan."
-						},
-						{
-							"tag": "AI guardrails",
-							"title": "Models draft, people publish",
-							"body": "Every model answer is forced into a schema and parsed again. The prompt says to leave a field empty before guessing it. Research may cite only sources that came back in its own evidence. Drafts land in staging, and a named reviewer promotes them through a database role that can insert and update, and nothing else.",
-							"figure": "cc-guardrails",
-							"caption": "Everything a model writes lands in staging as a draft. Production has one way in, and it needs a person’s name on it."
-						}
-					],
-					"build_cards": [
-						{
-							"tag": "Edge and caching",
-							"title": "Cached pages, a catalog held in memory",
-							"body": "Make, model and generation pages are rendered on the server, cached, and refreshed hourly. The whole vehicle catalog is indexed in memory when the server starts, so a lookup never touches the database. Photos are resized and re-encoded at the edge to fit each screen."
-						},
-						{
-							"tag": "AI evaluation",
-							"title": "A scorecard for the receipt reader",
-							"body": "A model reads photographed service receipts. Its test set is seventeen receipts with known answers, two of which should return nothing at all. Money and line items carry 35% of the score each, date and mileage 20%, shop and vehicle 10%. Runs can be repeated and averaged, and the report gives a pass rate with a confidence interval, so a new model or prompt is judged on numbers."
-						},
-						{
-							"tag": "Architecture",
-							"title": "Ports and adapters, wired by hand",
-							"body": "Nineteen domain slices sit behind ports and are wired with plain constructors: no container, no decorators. 135 row level security policies are written beside the schema they protect. Migrations only move forward, and the pipeline regenerates them from the schema and fails on any difference."
-						}
-					],
-					"notes_title": "Judgment calls",
-					"notes": [
-						{
-							"tag": "Business judgment",
-							"title": "Two front doors",
-							"body": "Research pages answer what people already type into a search box: what does this car cost, and which of these two costs less. The garage is the reason to come back, and its service history helps on the day the car sells."
-						},
-						{
-							"tag": "Modelling",
-							"title": "Depreciation is a curve, and some cars climb back",
-							"body": "Value drops fast in year one, slower after, and settles toward a floor. Some cars then recover. The engine fits that shape to observed prices by weighted least squares, with bounds on every parameter.",
-							"figure": "cc-depreciation"
-						},
-						{
-							"tag": "Problem solving",
-							"title": "The same dollar, charged twice",
-							"body": "Opportunity cost was being charged on equity, on every loan payment and on the down payment. A down payment is already inside equity, and interest is already an expense. The fix went in with a written decision record, so the reasoning outlives the pull request."
-						}
-					],
-					"facts": [
-						{
-							"label": "First commit",
-							"value": "3 Apr 2026"
-						},
-						{
-							"label": "Commits",
-							"value": "771"
-						},
-						{
-							"label": "Migrations",
-							"value": "126"
-						},
-						{
-							"label": "Test files",
-							"value": "739"
-						},
-						{
-							"label": "Written plans",
-							"value": "81"
-						}
-					]
-				}
-			}
-		],
-		"deep_dives": [
-			{
-				"id": "deep-receipts",
-				"slug": "receipts",
-				"status": "published",
-				"data": {
-					"title": "A shoebox of receipts in, a service history out",
-					"case_study": "carcalculus",
-					"kicker": "In depth · AI pipeline",
-					"intro": "An owner photographs every receipt they have, in any order. The import sorts the pages into service records, reads each one, checks the arithmetic and hands back drafts to review. I designed it, scored it against a written bar before any screen existed, and merged it in fifteen pull requests between 22 and 24 November 2026.",
-					"release_status": "running on staging. Production stays switched off until the sorting rules are scored on a stack of receipts they have never seen.",
-					"overview_figure": "receipts-sort",
-					"overview_caption": "The 25 page test folder from one car, drawn to count: ten service records of one to three pages, and six pages that are not service paperwork. One Durable Object per car holds the whole import, so a closed tab, a lost connection or a second device picks it up where it was.",
-					"rows": [
-						{
-							"tag": "Two models, one job each",
-							"title": "A small model labels. Plain code sorts.",
-							"body": "Each page gets one call to a small vision model, with the page and a closer view of its top third. It answers with labels and nothing else. Pure, tested functions then grade every pair of pages from those labels and group them, so no model is ever asked whether two pages belong together. The larger model runs only once the pages are sorted, one service record at a time. The owner’s corrections are stored as choices about pages, and a choice always wins over a label.",
-							"figure": "receipts-labels",
-							"caption": "In one test round the closer view was the difference between 26 pages right and 33. Sorting is worked out again from the labels and the owner’s choices on every change, so the board can never disagree with them."
-						},
-						{
-							"tag": "Evaluation",
-							"title": "Scored against a bar before a screen was built",
-							"body": "Three ways of sorting were scored on 33 real pages from two cars, with every right answer checked by hand: reading fields with a small model, and two of Cloudflare’s Clef decision models. The bar was written first. No approach met all of it. Field reading came closest by a wide margin, asking two questions a run where the others asked fifteen or more, so it shipped, with its two known misses written down beside the reason for each.",
-							"figure": "receipts-scorecard",
-							"caption": "Scores from 22 November 2026: 16 runs of field reading, in file order, reversed and through two gateways. The two misses are a handwritten inspection form with no date or number, and a handwritten deposit slip. The first led to a rule change: pages added one after the other now count as weak evidence that they belong together."
-						},
-						{
-							"tag": "Failure handling",
-							"title": "Three kinds of failure, three different answers",
-							"body": "A page the model cannot read is retried twice, then shown to the owner as unreadable with a way to try again. A call the gateway refuses will never succeed, so it is logged and ended. An outage proves nothing about the page, so the page waits, backing off to five minutes, for up to a day. One more check came from a real fault: in October a hosted model dropped the image on 20 of 38 calls with no error. Every call is now checked against what it was billed for.",
-							"figure": "receipts-failures",
-							"caption": "Each page call sends two images. Measured on 22 November 2026, one image bills about 1,100 tokens whatever its size, so a call billed for fewer than 1,650 lost an image and is treated as unreadable."
-						},
-						{
-							"tag": "Consistency",
-							"title": "Saved once, however often it is tried",
-							"body": "The scan Worker never connects to the database, and nothing a browser can send marks a draft saved. Saving is three steps, each safe to repeat: the web app claims a draft, writes it in one transaction under a unique draft id, then tells the Worker with a pass only its server can sign. A crash at any point leaves a state the next attempt finishes. Saved pages are copied out of the import first, so the 30 day expiry can only delete what was never saved.",
-							"figure": "receipts-save",
-							"caption": "Postgres is the only source of truth for whether a draft is saved, and only the web app’s server can ask it. The Worker learns the answer from a signature, never from a browser."
-						}
-					],
-					"notes": [
-						{
-							"tag": "Trade-off",
-							"title": "An alarm, after building both",
-							"body": "The job runner was built twice, on the object’s own alarm and on Cloudflare Workflows, and both passed the same checks. The alarm needed about 100 lines of its own and Workflows about 200. Workflows still needed the alarm as a safety net, and could not limit work per car. A drill kills the Worker mid-run and expects every job done exactly once."
-						},
-						{
-							"tag": "Privacy",
-							"title": "A receipt is never logged",
-							"body": "Every model call leaves through a gateway with zero data retention on and request logging off, and each call asks for both again in case the settings drift. The browser holds a 15 minute signed pass, which is the whole of the Worker’s authority. An import expires 30 days after its owner last touched it."
-						},
-						{
-							"tag": "Restraint",
-							"title": "Tuning stopped on purpose",
-							"body": "Every sorting rule was shaped on the same 33 pages, so more tuning would only fit those pages. Pages are not turned automatically either: the model turned one page upside down in 7 of 16 runs, so the review screen has a rotate control."
-						}
-					],
-					"facts": [
-						{
-							"label": "Pull requests",
-							"value": "15"
-						},
-						{
-							"label": "Merged",
-							"value": "22 to 24 Nov 2026"
-						},
-						{
-							"label": "Worker and sorting code",
-							"value": "About 5,100 lines"
-						},
-						{
-							"label": "Their tests",
-							"value": "About 6,700 lines"
-						},
-						{
-							"label": "Cost to sort a page",
-							"value": "0.10 cents"
-						}
-					]
-				}
-			}
-		],
-		"work_history": [
-			{
-				"id": "role-sendtally",
-				"slug": "sendtally",
-				"status": "published",
-				"data": {
-					"title": "Founder",
-					"organization": "Sendtally",
-					"kind": "independent",
-					"start": "2026-09",
-					"highlights": "Designed and shipped Sendtally, a climbing session log, from first concept to a live Google Play app in under 3 months.\nBuilt an agent interface (MCP) so an AI assistant can log sessions, read history, and build training plans in conversation, turning a log into something you talk to.\nDesigned a personal 1 to 10 effort score that rates each session against the climber’s own last 8 weeks, so the number means something to that person.",
-					"case_study": "sendtally"
-				}
-			},
-			{
-				"id": "role-car-calculus",
-				"slug": "car-calculus",
-				"status": "published",
-				"data": {
-					"title": "Co-founder",
-					"organization": "Car Calculus",
-					"kind": "independent",
-					"start": "2026-05",
-					"highlights": "Designed and built carcalculus.com, interactive tools that make a car’s hidden costs visible as one number: true monthly cost, cost per mile, and equity.\nDesigned side-by-side comparisons that break each result into depreciation, opportunity cost, insurance, fuel, maintenance, taxes, and loan payment, making a complex decision easy to read.\nBuilt in React, TypeScript, and Next.js with a multi-agent AI workflow (Claude Code and Codex), moving from idea to working product in days.",
-					"case_study": "carcalculus"
-				}
-			},
-			{
-				"id": "role-leather-director",
-				"slug": "leather-director",
-				"status": "published",
-				"data": {
-					"title": "Director, Leather Wallet",
-					"organization": "Trust Machines",
-					"kind": "employment",
-					"start": "2025-06",
-					"end": "2026-04",
-					"highlights": "Owned Leather, the leading Bitcoin wallet on Stacks (100K+ users), across engineering, design, marketing, and support, with 13 reports.\nRan marketing and release communications after the team departed, telling the product’s story to users and community.\nPresented weekly to executive leadership on product performance and where to invest."
-				}
-			},
-			{
-				"id": "role-leather-engineering-manager",
-				"slug": "leather-engineering-manager",
-				"status": "published",
-				"data": {
-					"title": "Engineering Manager, Leather Wallet",
-					"organization": "Trust Machines",
-					"kind": "employment",
-					"start": "2024-06",
-					"end": "2025-06",
-					"highlights": "Shipped Leather’s first iOS and Android app within 6 months by narrowing scope to the core experience.\nExpanded a cross-platform design system so one team ships extension, mobile, and desktop with one visual language."
-				}
-			},
-			{
-				"id": "role-cryptowatch-engineering-lead",
-				"slug": "cryptowatch-engineering-lead",
-				"status": "published",
-				"data": {
-					"title": "Engineering Lead, Cryptowatch Mobile",
-					"organization": "Kraken",
-					"kind": "employment",
-					"start": "2021-12",
-					"end": "2024-06",
-					"highlights": "Grew Cryptowatch mobile past the established web app in daily active users, and scaled the team from 1 to 11 engineers."
-				}
-			},
-			{
-				"id": "role-cryptowatch-founding-mobile-engineer",
-				"slug": "cryptowatch-founding-mobile-engineer",
-				"status": "published",
-				"data": {
-					"title": "Founding Mobile Engineer, Cryptowatch Mobile",
-					"organization": "Kraken",
-					"kind": "employment",
-					"start": "2020-10",
-					"end": "2021-12",
-					"highlights": "Built the Cryptowatch app from zero to launch in Flutter, reaching 80K DAU and a 4.8-star rating.\nEngineered real-time charts and order books over WebSockets, rendering at 60fps."
-				}
-			},
-			{
-				"id": "role-cryptowatch-lead-frontend-engineer",
-				"slug": "cryptowatch-lead-frontend-engineer",
-				"status": "published",
-				"data": {
-					"title": "Lead Frontend Engineer, Cryptowatch",
-					"organization": "Kraken",
-					"kind": "employment",
-					"start": "2018-02",
-					"end": "2020-10",
-					"highlights": "Built high-fidelity, real-time market visualizations with live charting, partnering closely with design on visual quality and interaction."
-				}
-			},
-			{
-				"id": "role-emergency-reporting",
-				"slug": "emergency-reporting",
-				"status": "published",
-				"data": {
-					"title": "Full Stack Engineer",
-					"organization": "Emergency Reporting",
-					"kind": "employment",
-					"start": "2016-08",
-					"end": "2018-01",
-					"highlights": "Built React, PHP, and MySQL features for software used by fire departments and EMS agencies."
-				}
-			},
-			{
-				"id": "role-western-washington-university",
-				"slug": "western-washington-university",
-				"status": "published",
-				"data": {
-					"title": "BA, English Literature · Post-bac, Secondary Education",
-					"organization": "Western Washington University",
-					"kind": "education",
-					"end": "2010"
+					},
+					"display": "Browser",
+					"browser_address": "carcalculus.com/compare",
+					"position": 2
 				}
 			}
 		]

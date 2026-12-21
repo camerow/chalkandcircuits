@@ -1,0 +1,6 @@
+---
+// The case studies moved to Will's portfolio at willcameron.dev with the rest of
+// the old site, so their addresses here send visitors there.
+const { path } = Astro.params;
+return Astro.redirect(`https://willcameron.dev/work/${path ?? ""}`, 301);
+---

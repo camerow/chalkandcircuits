@@ -1,150 +1,487 @@
 ---
-// The home page: an introduction, the way into each body of work, how the work
-// gets done, and a work history. Every word of copy comes from EmDash.
-import { getEmDashCollection } from "emdash";
-// The plain renderer: EmDash's own wrapper adds styles for galleries, embeds
-// and other blocks this prose never uses.
-import { PortableText } from "astro-portabletext";
-import Pairs from "../components/Pairs.astro";
-import Timeline from "../components/Timeline.astro";
-import WorkCard from "../components/WorkCard.astro";
+// The landing page. Every word and picture comes from EmDash: the landing
+// entry, and the trust points, services, steps and products collections.
+// The drawn line, markers, glows and motion are design and live here.
+import { Image } from "emdash/ui";
 import Base from "../layouts/Base.astro";
-import { brandFor } from "../lib/brands";
-import { loadSite, ordinal, workPath } from "../lib/site";
+import { lines, loadLanding } from "../lib/site";
 
-const [{ home, studies }, rolesResult] = await Promise.all([
-	loadSite(Astro),
-	getEmDashCollection("work_history"),
-]);
-// A site whose database predates the work history collection renders without the timeline.
-if (!rolesResult.error && Astro.cache?.enabled) Astro.cache.set(rolesResult.cacheHint);
-
-const h = home?.data;
-const published = new Set(studies.map((study) => study.id));
-// Newest first. A role with no start date, such as a degree, sorts by its end.
-const when = (role: { start?: string; end?: string }) => role.start || role.end || "";
-// Highlights are typed one per line. A database that still holds them as a
-// list of { text } rows reads the same way.
-const lines = (value: unknown): string[] => {
-	const list = typeof value === "string" ? value.split("\n") : Array.isArray(value) ? value : [];
-	return list
-		.map((item) => (typeof item === "string" ? item : String(item?.text ?? "")).trim())
-		.filter(Boolean);
-};
-// The same mark is also on the page in a card and in the navigation, so its ids get a prefix here.
-const markFor = (slug: string) =>
-	brandFor(slug).cardMark.replace(/\b(id="|href="#)/g, "$1tl-") || undefined;
-const roles = (rolesResult.error ? [] : rolesResult.entries)
-	.map(({ id, data }) => ({
-		id,
-		title: data.title,
-		organization: data.organization,
-		kind: data.kind,
-		start: data.start || undefined,
-		end: data.end || undefined,
-		highlights: lines(data.highlights),
-		href: data.case_study && published.has(data.case_study) ? workPath(data.case_study) : undefined,
-		mark: data.case_study ? markFor(data.case_study) : undefined,
-		logo: data.logo,
-	}))
-	.toSorted((a, b) => when(b).localeCompare(when(a)));
+const { landing, trust, services, steps, products, nav, siteName } = await loadLanding(Astro);
+const l = landing?.data;
+const bookUrl = l?.booking_url || (l?.contact_email ? `mailto:${l.contact_email}` : "#call");
+const firstService = services[0];
+// The trail is crayon up to its midpoint and a circuit trace after it, so the
+// stops in the first half get round markers and the rest square pads.
+const stop = (i: number) => ({
+	left: `${(i / Math.max(steps.length, 1)) * 100}%`,
+	round: i < steps.length / 2,
+});
+// Lights on the circuit side of the landscape, as fractions of its width and height.
+const leds = [
+	[80.5, 57.6, 0],
+	[68.3, 34.5, 0.7],
+	[77.3, 24.8, 1.4],
+	[88.6, 38.4, 2.1],
+	[61.2, 66.5, 1.1],
+	[71.8, 80.4, 2.6],
+];
+const stars = [
+	[18, 22, 0, 0, ""],
+	[31, 44, 0.6, 0, "o"],
+	[47, 14, 1.2, 13, ""],
+	[58, 58, 0.3, 0, "o"],
+	[69, 36, 1.8, 0, ""],
+	[80, 17, 1, 0, "o"],
+	[88, 62, 2.2, 11, ""],
+	[9, 66, 1.5, 0, "o"],
+	[40, 78, 2.5, 0, "o"],
+] as const;
+// The lit windows of the cabin in the closing picture.
+const windows = [
+	[70.6, 58.4, 0],
+	[78.7, 69.1, 0.9],
+	[82.4, 69.1, 1.7],
+];
 ---
 
-<Base home={home} studies={studies}>
-	{!home && (
+<Base landing={landing} nav={nav} siteName={siteName}>
+	{!l && (
 		<section class="hero">
 			<div class="wrap">
 				<h1>Nothing is published yet</h1>
-				<p class="lead">
+				<p class="hero-sub">
 					Finish setup in the <a href="/_emdash/admin">admin</a>, with the sample content included,
 					and this page fills in.
 				</p>
 			</div>
 		</section>
 	)}
-	{home && h && (
-		<section class="hero">
-			<div class="wrap">
-				<span class="mono eyebrow" {...home.edit.hero_eyebrow}>
-					{h.hero_eyebrow}
-				</span>
-				<h1 {...home.edit.hero_title}>{h.hero_title}</h1>
-				<p class="lead" {...home.edit.hero_lead}>
-					{h.hero_lead}
-				</p>
-				{studies.length > 0 && (
-					<span class="mono work-label" id="work" {...home.edit.work_label}>
-						{h.work_label ?? "Bodies of work"}
-					</span>
-				)}
-				<div class="index">
-					{studies.map((study) => (
-						<WorkCard study={study} />
-					))}
-				</div>
-				<Pairs class="tally" label="mono" items={h.tally} />
-			</div>
-		</section>
-	)}
-	{home && h && roles.length > 0 && (
-		<section class="history" id="history">
-			<div class="wrap">
-				<span class="mono eyebrow" {...home.edit.history_eyebrow}>
-					{h.history_eyebrow ?? "Work history"}
-				</span>
-				{h.history_title && <h2 {...home.edit.history_title}>{h.history_title}</h2>}
-				{h.history_lead && (
-					<p class="lead" {...home.edit.history_lead}>
-						{h.history_lead}
-					</p>
-				)}
-				<Timeline
-					entries={roles}
-					labels={{
-						independent: h.history_independent_label,
-						independentNote: h.history_independent_note,
-						link: h.history_link_label,
-						education: h.history_education_label,
-						present: h.history_present_label,
-					}}
-				/>
-			</div>
-		</section>
-	)}
-	{home && h && (
-		<section class="how" id="how">
-			<div class="wrap">
-				<span class="mono eyebrow" {...home.edit.how_eyebrow}>
-					{h.how_eyebrow}
-				</span>
-				<h2 {...home.edit.how_title}>{h.how_title}</h2>
-				<ol class="habits">
-					{h.habits?.map((habit, i) => (
-						<li>
-							<span class="mono">{ordinal(i + 1)}</span>
-							<h3>{habit.title}</h3>
-							<p>{habit.body}</p>
-						</li>
-					))}
-				</ol>
-				<div class="agents">
-					<div>
-						<span class="mono eyebrow" {...home.edit.agents_eyebrow}>
-							{h.agents_eyebrow}
+	{landing && l && (
+		<Fragment>
+			<section class="hero">
+				<div class="wrap">
+					<h1>
+						<span class="l1">
+							<span {...landing.edit.hero_line_1}>{l.hero_line_1}</span>{" "}
+							<span class="w-chalk" {...landing.edit.hero_chalk_word}>
+								{l.hero_chalk_word}
+							</span>
+						</span>{" "}
+						<span class="l2">
+							<span {...landing.edit.hero_line_2}>{l.hero_line_2}</span>{" "}
+							<span class="w-circ">
+								<span {...landing.edit.hero_circuit_word}>{l.hero_circuit_word}</span>
+								<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+									<path pathLength="1" d="M0 8H62L68 2H100"></path>
+								</svg>
+							</span>
 						</span>
-						<h3 {...home.edit.agents_title}>{h.agents_title}</h3>
-						<PortableText value={h.agents_body} />
+					</h1>
+					<div class="hero-row">
+						<p class="hero-sub" {...landing.edit.hero_text}>
+							{l.hero_text}
+						</p>
+						<div class="hero-cta">
+							{l.hero_cta_label && (
+								<a class="bt" href="#call">
+									{l.hero_cta_label}
+									<svg viewBox="0 0 24 24" aria-hidden="true">
+										<path d="M5 12h14M13 6l6 6-6 6"></path>
+									</svg>
+								</a>
+							)}
+							{l.hero_link_label && (
+								<a class="lk" href="#work">
+									{l.hero_link_label}
+								</a>
+							)}
+						</div>
 					</div>
-					<ul class="rules">
-						{h.rules?.map((rule) => (
-							<li>
-								<strong>{rule.quote}</strong>
-								<p>{rule.note}</p>
-							</li>
+				</div>
+				<div class="pano" role="img" aria-label={l.hero_image?.alt || undefined}>
+					<div class="pano-in">
+						<Image image={l.hero_image} class="pano-d" alt="" priority placeholder={false} />
+						<Image
+							image={l.hero_image_phone ?? l.hero_image}
+							class="pano-m"
+							alt=""
+							loading="eager"
+							placeholder={false}
+						/>
+						<span class="glow" aria-hidden="true"></span>
+						<svg class="birds" viewBox="0 0 200 60" aria-hidden="true">
+							<path d="M20 30q9-10 18 0q9-10 18 0M84 14q7-8 14 0q7-8 14 0M130 40q6-7 12 0q6-7 12 0"></path>
+						</svg>
+						{leds.map(([x, y, d]) => (
+							<span class="led" style={`left:${x}%;top:${y}%;--d:${d}s`} aria-hidden="true" />
+						))}
+						<span class="led m" style="left:79.6%;top:48.4%;--d:.3s" aria-hidden="true"></span>
+					</div>
+				</div>
+				{trust.length > 0 && (
+					<div class="proof">
+						<div class="wrap">
+							<ul>
+								{trust.map((point) => (
+									<li>
+										<b {...point.edit.title}>{point.data.title}</b>
+										<span {...point.edit.text}>{point.data.text}</span>
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				)}
+			</section>
+
+			{firstService && (
+				<section class="blk wrap" id="services">
+					<div class="svcs">
+						<div class="stage-col rv">
+							<h2 class="h2" {...landing.edit.services_heading}>
+								{lines(l.services_heading).map((line, i) => (
+									<Fragment>
+										{i > 0 && <br />}
+										{line}
+									</Fragment>
+								))}
+							</h2>
+							<p class="mono incl-h">
+								<span {...landing.edit.services_included_label}>{l.services_included_label}</span>{" "}
+								<b class="incl-n">{firstService.data.title}</b>
+							</p>
+							<ul class="incl" aria-live="polite">
+								{lines(firstService.data.included).map((item, i) => (
+									<li style={`--i:${i}`}>{item}</li>
+								))}
+							</ul>
+							<div class="stage" aria-hidden="true">
+								{services.map((service, i) => (
+									<Image
+										image={service.data.illustration}
+										class={i === 0 ? "on" : undefined}
+										data-k={service.id}
+										alt=""
+										placeholder={false}
+									/>
+								))}
+							</div>
+						</div>
+						<ul class="svc-list rv">
+							{services.map((service, i) => (
+								<li class:list={["svc", { "is-on": i === 0 }]} data-k={service.id}>
+									<button class="svc-b" type="button" aria-pressed={i === 0 ? "true" : "false"}>
+										<span class="svc-m" aria-hidden="true"></span>
+										<span class="svc-t" {...service.edit.title}>
+											{service.data.title}
+										</span>
+										<span class="svc-l" {...service.edit.summary}>
+											{service.data.summary}
+										</span>
+									</button>
+									<div class="svc-pic">
+										<Image image={service.data.illustration} alt="" placeholder={false} />
+									</div>
+									<ul class="svc-u">
+										{lines(service.data.included).map((item) => (
+											<li>{item}</li>
+										))}
+									</ul>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)}
+
+			{steps.length > 0 && (
+				<section class="band" id="how">
+					<div class="wrap">
+						<div class="how-h rv">
+							<h2 class="h2" {...landing.edit.how_heading}>
+								{lines(l.how_heading).map((line, i) => (
+									<Fragment>
+										{i > 0 && <br />}
+										{line}
+									</Fragment>
+								))}
+							</h2>
+							<p class="lede" {...landing.edit.how_text}>
+								{l.how_text}
+							</p>
+						</div>
+						<div class="scenes" aria-hidden="true">
+							{steps.map((step) => (
+								<Image image={step.data.illustration} alt="" placeholder={false} />
+							))}
+						</div>
+						<div class="ground" aria-hidden="true">
+							<svg viewBox="0 0 1000 34" preserveAspectRatio="none">
+								<path
+									class="cr"
+									d="M-700 17C-560 9 -420 25 -280 16C-160 9 -80 24 0 17C70 11 130 24 200 17C270 10 330 23 400 17C433 14 466 20 500 17"
+								></path>
+								<path class="tr" d="M500 17H1000"></path>
+							</svg>
+							{steps.map((_, i) => (
+								<span class:list={["wp", { c: stop(i).round }]} style={`left:${stop(i).left}`} />
+							))}
+							<span class="end"></span>
+						</div>
+						<ol class="steps">
+							{steps.map((step) => (
+								<li class="step">
+									<Image image={step.data.illustration} alt="" placeholder={false} />
+									<span class="tag" {...step.edit.tag}>
+										{step.data.tag}
+									</span>
+									<h3 {...step.edit.title}>{step.data.title}</h3>
+									<p {...step.edit.text}>{step.data.text}</p>
+								</li>
+							))}
+						</ol>
+					</div>
+				</section>
+			)}
+
+			{products.length > 0 && (
+				<section class="blk wrap" id="work">
+					<div class="work-h rv">
+						<h2 {...landing.edit.work_heading}>{l.work_heading}</h2>
+						<p {...landing.edit.work_text}>{l.work_text}</p>
+					</div>
+					<div class="work">
+						{products.map((product) => {
+							const p = product.data;
+							const browser = p.display === "Browser";
+							return (
+								<article class:list={["wk", "rv", { "wk-cc": browser }]}>
+									{browser ? (
+										<div class="wk-media">
+											<div class="sc brow">
+												<div class="brow-bar" aria-hidden="true">
+													<i />
+													<i />
+													<i />
+													<span>{p.browser_address}</span>
+												</div>
+												<Image image={p.screen} placeholder={false} />
+											</div>
+											<Image image={p.backdrop} class="bd" alt="" placeholder={false} />
+										</div>
+									) : (
+										<div class="wk-media">
+											<Image image={p.backdrop} class="bd" alt="" placeholder={false} />
+											{p.second_screen && (
+												<Image image={p.second_screen} class="sc ph2" placeholder={false} />
+											)}
+											<Image image={p.screen} class="sc ph1" placeholder={false} />
+										</div>
+									)}
+									<div class="wk-body">
+										<div class="wk-top">
+											{p.logo && (
+												<Image image={p.logo} alt="" width={48} height={48} placeholder={false} />
+											)}
+											<span class="wk-name" {...product.edit.title}>
+												{p.title}
+											</span>
+											<span class="mono wk-plat" {...product.edit.platforms}>
+												{p.platforms}
+											</span>
+										</div>
+										<p {...product.edit.summary}>{p.summary}</p>
+										{p.stat_value && (
+											<div class="wk-stat">
+												<b {...product.edit.stat_value}>{p.stat_value}</b>
+												<span {...product.edit.stat_label}>{p.stat_label}</span>
+											</div>
+										)}
+										<div class="wk-act">
+											{p.live_url && (
+												<a class="bt sm" href={p.live_url} target="_blank" rel="noopener">
+													{p.live_label || p.live_url}
+													<svg viewBox="0 0 24 24" aria-hidden="true">
+														<path d="M7 17 17 7M9 7h8v8"></path>
+													</svg>
+												</a>
+											)}
+											{p.case_study_url && (
+												<a class="lk" href={p.case_study_url}>
+													{p.case_study_label || p.case_study_url} →
+												</a>
+											)}
+										</div>
+									</div>
+								</article>
+							);
+						})}
+					</div>
+				</section>
+			)}
+
+			<section class="aband" id="about">
+				<div class="wrap about">
+					<div class="ph rv">
+						<Image image={l.about_photo} width={480} height={480} placeholder={false} />
+						<svg viewBox="0 0 120 120" aria-hidden="true">
+							<path
+								class="ring-a"
+								pathLength="1"
+								d="M50 6.500C82 0 116 26 115 61C114 94 88 116 58 115C28 114 4 89 5.500 58C7 28 32 4 62 5.500C70 6 77 8 83 11"
+							></path>
+							<path
+								class="ring-c"
+								pathLength="1"
+								d="M22 100C38 116 62 121 84 112C100 105 112 91 116 74"
+							></path>
+						</svg>
+						{l.about_signature && (
+							<span class="sig" aria-hidden="true">
+								{l.about_signature}
+							</span>
+						)}
+					</div>
+					<div class="rv atx">
+						<h2 {...landing.edit.about_heading}>{l.about_heading}</h2>
+						<p {...landing.edit.about_text}>{l.about_text}</p>
+					</div>
+					<ul class="cred mono rv" {...landing.edit.about_credentials}>
+						{lines(l.about_credentials).map((item) => (
+							<li>{item}</li>
 						))}
 					</ul>
 				</div>
+			</section>
+
+			<div class="cta-wrap">
+				<section class="cta" id="call">
+					<div class="cstars" aria-hidden="true">
+						{stars.map(([x, y, d, s, kind]) => (
+							<i
+								class={kind || undefined}
+								style={`left:${x}%;top:${y}%;--d:${d}s${s ? `;--s:${s}px` : ""}`}
+							/>
+						))}
+					</div>
+					<div class="cta-in">
+						<h2 {...landing.edit.closer_heading}>
+							{lines(l.closer_heading).map((line, i) => (
+								<Fragment>
+									{i > 0 && <br />}
+									{line}
+								</Fragment>
+							))}
+						</h2>
+						<div>
+							<p {...landing.edit.closer_text}>{l.closer_text}</p>
+							{l.closer_cta_label && (
+								<a class="bt" href={bookUrl}>
+									{l.closer_cta_label}
+									<svg viewBox="0 0 24 24" aria-hidden="true">
+										<path d="M5 12h14M13 6l6 6-6 6"></path>
+									</svg>
+								</a>
+							)}
+							{l.contact_email && (
+								<span class="cta-mail" {...landing.edit.contact_email}>
+									{l.contact_email}
+								</span>
+							)}
+						</div>
+					</div>
+					<div class="cta-artw" aria-hidden="true">
+						<Image image={l.closer_image} class="cta-art" alt="" placeholder={false} />
+						{windows.map(([x, y, d]) => (
+							<span class="win" style={`left:${x}%;top:${y}%;--d:${d}s`} />
+						))}
+					</div>
+				</section>
 			</div>
-		</section>
+		</Fragment>
 	)}
 </Base>
+
+<script>
+	// Services: choosing a row shows its drawing and what it includes. The trail
+	// in How it works draws itself as it scrolls in and never rewinds. Sections
+	// below the fold rise in once.
+	const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const hdr = document.querySelector<HTMLElement>(".hdr");
+	const stage = document.querySelector(".stage");
+	const incl = document.querySelector(".incl");
+	const inclName = document.querySelector(".incl-n");
+	const rows = [...document.querySelectorAll<HTMLElement>(".svc")];
+
+	function show(row: HTMLElement) {
+		for (const r of rows) {
+			const on = r === row;
+			r.classList.toggle("is-on", on);
+			r.querySelector(".svc-b")?.setAttribute("aria-pressed", String(on));
+		}
+		stage?.querySelectorAll<HTMLElement>("img").forEach((img) => {
+			img.classList.toggle("on", img.dataset.k === row.dataset.k);
+		});
+		if (!incl) return;
+		incl.innerHTML = "";
+		incl.classList.add("ch");
+		if (inclName) inclName.textContent = row.querySelector(".svc-t")?.textContent?.trim() ?? "";
+		row.querySelectorAll(".svc-u li").forEach((li, i) => {
+			const copy = li.cloneNode(true) as HTMLElement;
+			copy.style.setProperty("--i", String(i));
+			incl.appendChild(copy);
+		});
+	}
+	for (const row of rows) {
+		const button = row.querySelector(".svc-b");
+		button?.addEventListener("click", () => show(row));
+		button?.addEventListener("focus", () => {
+			if (!row.classList.contains("is-on")) show(row);
+		});
+	}
+
+	const io = new IntersectionObserver(
+		(entries) => {
+			for (const e of entries) {
+				if (!e.isIntersecting) continue;
+				e.target.classList.add("on", "seen");
+				e.target.classList.remove("pre");
+				io.unobserve(e.target);
+			}
+		},
+		{ rootMargin: "0px 0px -12% 0px", threshold: 0.2 },
+	);
+	document.querySelectorAll(".wk,.about").forEach((el) => io.observe(el));
+	document.querySelectorAll(".rv").forEach((el) => {
+		if (el.getBoundingClientRect().top > innerHeight * 0.9) {
+			el.classList.add("pre");
+			io.observe(el);
+		}
+	});
+
+	const ground = document.querySelector<HTMLElement>(".ground");
+	const line = ground?.querySelector<SVGElement>("svg");
+	const scenes = [...document.querySelectorAll(".scenes img")];
+	const stops = [...(ground?.querySelectorAll(".wp") ?? [])];
+	const end = ground?.querySelector(".end");
+	let best = 0;
+	function onScroll() {
+		hdr?.classList.toggle("stuck", scrollY > 8);
+		if (!ground || !line) return;
+		const r = ground.getBoundingClientRect();
+		let p = (innerHeight * 0.92 - r.top) / (innerHeight * 0.5);
+		p = reduce ? 1 : Math.max(0, Math.min(1, p));
+		if (p > best) best = p;
+		line.style.setProperty("--p", String(best * 1.01));
+		stops.forEach((stop, i) => {
+			if (best >= i / stops.length + 0.01) {
+				stop.classList.add("hit");
+				scenes[i]?.classList.add("hit");
+			}
+		});
+		if (best >= 1) end?.classList.add("hit");
+	}
+	addEventListener("scroll", onScroll, { passive: true });
+	addEventListener("resize", onScroll);
+	onScroll();
+</script>

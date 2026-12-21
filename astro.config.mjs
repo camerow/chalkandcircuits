@@ -17,15 +17,14 @@ export default defineConfig({
 	// EmDash purges these tags when an entry in the named collection is published.
 	cache: { provider: cacheCloudflare() },
 	routeRules: {
-		"/": { maxAge: 86_400, swr: 604_800, tags: ["home", "case_studies", "work_history", "all"] },
-		"/work/[slug]": {
+		"/": {
 			maxAge: 86_400,
 			swr: 604_800,
-			tags: ["home", "case_studies", "deep_dives", "all"],
+			tags: ["landing", "trust_points", "services", "steps", "products", "all"],
 		},
 	},
 	integrations: [
-		react(), // the EmDash admin is a React app; the public page ships no scripts
+		react(), // the EmDash admin is a React app; the public page ships one small script
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),

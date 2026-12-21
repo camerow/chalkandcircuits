@@ -3,43 +3,44 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm } from "emdash";
 
-export interface Home {
+export interface Landing {
   id: string;
   slug: string | null;
   status: string;
   title: string;
   meta_title?: string;
   meta_description?: string;
-  social_description?: string;
-  hero_eyebrow?: string;
-  hero_title?: string;
-  hero_lead?: string;
-  work_label?: string;
-  tally?: { "label": string; "value": string }[];
-  how_eyebrow?: string;
-  how_title?: string;
-  habits?: { "title": string; "body"?: string | null }[];
-  agents_eyebrow?: string;
-  agents_title?: string;
-  agents_body?: PortableTextBlock[];
-  rules?: { "quote": string; "note"?: string | null }[];
-  history_eyebrow?: string;
-  history_title?: string;
-  history_lead?: string;
-  history_independent_label?: string;
-  history_independent_note?: string;
-  history_link_label?: string;
-  history_education_label?: string;
-  history_present_label?: string;
-  contact_eyebrow?: string;
-  contact_title?: string;
-  contact_body?: string;
+  social_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  nav_cta_label?: string;
+  hero_line_1?: string;
+  hero_chalk_word?: string;
+  hero_line_2?: string;
+  hero_circuit_word?: string;
+  hero_text?: string;
+  hero_cta_label?: string;
+  hero_link_label?: string;
+  hero_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  hero_image_phone?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  services_heading?: string;
+  services_included_label?: string;
+  how_heading?: string;
+  how_text?: string;
+  work_heading?: string;
+  work_text?: string;
+  about_heading?: string;
+  about_text?: string;
+  about_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  about_signature?: string;
+  about_credentials?: string;
+  closer_heading?: string;
+  closer_text?: string;
+  closer_cta_label?: string;
+  closer_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   contact_email?: string;
-  contact_links?: { "label": string; "url": string }[];
+  booking_url?: string;
   footer_note?: string;
-  footer_disclaimer?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -48,68 +49,75 @@ export interface Home {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface CaseStudy {
+export interface TrustPoint {
   id: string;
   slug: string | null;
   status: string;
   title: string;
+  text?: string;
   position: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Service {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  summary?: string;
+  included?: string;
+  illustration?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  position: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Step {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  tag?: string;
+  text?: string;
+  illustration?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  position: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Product {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
   platforms?: string;
   summary?: string;
-  links?: { "label": string; "url": string }[];
-  card_summary?: string;
-  card_facts?: { "label": string; "value": string }[];
-  brief_title?: string;
-  brief_body?: PortableTextBlock[];
-  stack?: { "label": string; "value": string }[];
-  figure_key?: string;
-  build_rows?: { "tag"?: string | null; "title": string; "body"?: string | null; "figure": "st-tokens" | "st-layers" | "st-typed-line" | "st-agent-tools" | "cc-token-tiers" | "cc-research-fleet" | "cc-guardrails" | "receipts-sort" | "receipts-labels" | "receipts-scorecard" | "receipts-failures" | "receipts-save" | "cc-depreciation"; "caption"?: string | null }[];
-  build_cards?: { "tag"?: string | null; "title": string; "body"?: string | null }[];
-  notes_title?: string;
-  notes?: { "tag"?: string | null; "title": string; "body"?: string | null; "figure"?: "st-tokens" | "st-layers" | "st-typed-line" | "st-agent-tools" | "cc-token-tiers" | "cc-research-fleet" | "cc-guardrails" | "receipts-sort" | "receipts-labels" | "receipts-scorecard" | "receipts-failures" | "receipts-save" | "cc-depreciation" | null }[];
-  facts?: { "label": string; "value": string }[];
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface DeepDive {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  case_study: string;
-  kicker?: string;
-  intro?: string;
-  release_status?: string;
-  overview_figure?: "st-tokens" | "st-layers" | "st-typed-line" | "st-agent-tools" | "cc-token-tiers" | "cc-research-fleet" | "cc-guardrails" | "receipts-sort" | "receipts-labels" | "receipts-scorecard" | "receipts-failures" | "receipts-save" | "cc-depreciation";
-  overview_caption?: string;
-  rows?: { "tag"?: string | null; "title": string; "body"?: string | null; "figure": "st-tokens" | "st-layers" | "st-typed-line" | "st-agent-tools" | "cc-token-tiers" | "cc-research-fleet" | "cc-guardrails" | "receipts-sort" | "receipts-labels" | "receipts-scorecard" | "receipts-failures" | "receipts-save" | "cc-depreciation"; "caption"?: string | null }[];
-  notes?: { "tag"?: string | null; "title": string; "body"?: string | null; "figure"?: "st-tokens" | "st-layers" | "st-typed-line" | "st-agent-tools" | "cc-token-tiers" | "cc-research-fleet" | "cc-guardrails" | "receipts-sort" | "receipts-labels" | "receipts-scorecard" | "receipts-failures" | "receipts-save" | "cc-depreciation" | null }[];
-  facts?: { "label": string; "value": string }[];
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface WorkHistory {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  organization: string;
-  kind: "independent" | "employment" | "education";
-  start?: string;
-  end?: string;
-  highlights?: string;
-  case_study?: string;
+  stat_value?: string;
+  stat_label?: string;
+  live_url?: string;
+  live_label?: string;
+  case_study_url?: string;
+  case_study_label?: string;
   logo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  backdrop?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  screen?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  second_screen?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  display?: "Phone" | "Browser";
+  browser_address?: string;
+  position: number;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -120,9 +128,10 @@ export interface WorkHistory {
 
 declare module "emdash" {
   interface EmDashCollections {
-    home: Home;
-    case_studies: CaseStudy;
-    deep_dives: DeepDive;
-    work_history: WorkHistory;
+    landing: Landing;
+    trust_points: TrustPoint;
+    services: Service;
+    steps: Step;
+    products: Product;
   }
 }

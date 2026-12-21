@@ -1,6 +1,5 @@
-# Fonts and screenshots. Their filenames are stable rather than content-hashed,
-# so they get a bounded cache instead of immutable: a replaced font or
-# screenshot still has to reach visitors, and a month is the longest wait worth
+# Fonts. Their filenames are stable rather than content-hashed,
+# so they get a bounded cache instead of immutable: a replaced font still has to reach visitors, and a month is the longest wait worth
 # accepting for that.
 /assets/*
   Cache-Control: public, max-age=2592000
