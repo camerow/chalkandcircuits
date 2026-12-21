@@ -1,0 +1,87 @@
+---
+// The inquiry form: a form of the EmDash Forms plugin, drawn here so it needs
+// no script. It posts to /inquiry, which hands it to the plugin.
+import type { InquiryForm } from "../lib/inquiry";
+
+interface Props {
+	form: InquiryForm;
+	heading?: string;
+	text?: string;
+	/** What a visitor typed, when the form comes back with a problem. */
+	values?: Record<string, string>;
+	/** A problem with the last attempt. */
+	error?: string;
+	/** Visual editing attributes for the heading and text. */
+	edit?: { heading?: Record<string, unknown>; text?: Record<string, unknown> };
+}
+
+const { form, heading, text, values = {}, error, edit = {} } = Astro.props;
+const id = (name: string) => `note-${name}`;
+---
+
+<form class="note" method="post" action="/inquiry" aria-labelledby={heading ? "note-h" : undefined}>
+	{heading && (
+		<h3 id="note-h" {...edit.heading}>
+			{heading}
+		</h3>
+	)}
+	{text && <p {...edit.text}>{text}</p>}
+	{error && (
+		<p class="note-err" role="alert">
+			{error}
+		</p>
+	)}
+	<div class="note-fields">
+		{form.fields.map((f) => (
+			<div class:list={["note-f", f.width === "half" && "half"]}>
+				<label for={id(f.name)}>{f.label}</label>
+				{f.type === "textarea" ? (
+					<textarea
+						id={id(f.name)}
+						name={f.name}
+						rows="4"
+						placeholder={f.placeholder}
+						required={f.required}
+						minlength={f.validation?.minLength}
+						maxlength={f.validation?.maxLength}
+						set:text={values[f.name] ?? ""}
+					/>
+				) : f.type === "select" ? (
+					<select id={id(f.name)} name={f.name} required={f.required}>
+						<option value="">{f.placeholder ?? ""}</option>
+						{(f.options ?? []).map((o) => (
+							<option value={o.value} selected={values[f.name] === o.value}>
+								{o.label}
+							</option>
+						))}
+					</select>
+				) : (
+					<input
+						id={id(f.name)}
+						type={f.type as "text"}
+						name={f.name}
+						value={values[f.name]}
+						placeholder={f.placeholder}
+						required={f.required}
+						minlength={f.validation?.minLength}
+						maxlength={f.validation?.maxLength}
+						autocomplete={f.type === "email" ? "email" : f.name === "name" ? "name" : undefined}
+					/>
+				)}
+				{f.helpText && <small>{f.helpText}</small>}
+			</div>
+		))}
+	</div>
+	{form.honeypot && (
+		<div class="note-hp" aria-hidden="true">
+			<label for="note-hp">Leave this empty</label>
+			<input id="note-hp" type="text" name="_hp" tabindex="-1" autocomplete="off" />
+		</div>
+	)}
+	<button class="bt ghost" type="submit">
+		{form.submitLabel}
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path d="M5 12h14M13 6l6 6-6 6"></path>
+		</svg>
+	</button>
+</form>

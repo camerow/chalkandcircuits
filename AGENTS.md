@@ -30,9 +30,12 @@ The local Worker cannot download the seed's images, so after setup run `node too
 | `seed/media`               | The starting images. The seed downloads them from GitHub at a pinned commit.                    |
 | `src/pages/index.astro`    | The landing page and its one script: the services stage, the trail, the reveal on scroll.       |
 | `src/pages/work/[...path]` | Redirects the old case study addresses to willcameron.dev.                                      |
+| `src/pages/inquiry.astro`  | Where the inquiry form posts: thanks, or the form again with what went wrong. Never cached.     |
 | `src/pages/404.astro`      | Any other address.                                                                              |
 | `src/layouts/Base.astro`   | Document head, chalk texture filters, sticky header, footer.                                    |
 | `src/lib/site.ts`          | Loads the landing entry, its lists, the `landing` menu and the site settings.                   |
+| `src/lib/inquiry.ts`       | Loads the inquiry form from the Forms plugin and passes a posted note to it.                    |
+| `src/components`           | The logo and the inquiry form.                                                                  |
 | `src/styles/landing.css`   | All styles. They are inlined into the page at build time.                                       |
 | `public/assets/fonts`      | Schibsted Grotesk, Geist Mono and Caveat.                                                       |
 | `tools/attach-media.mjs`   | Uploads `seed/media` to a site and sets the images on its entries, for a database seeded early. |
@@ -45,6 +48,9 @@ The local Worker cannot download the seed's images, so after setup run `node too
 - `steps`: the stops on the trail in How it works. The first half get round markers on the crayon line, the rest square pads on the circuit trace.
 - `products`: the live products in Work. `display` is Phone (two phone screens on the backdrop drawing) or Browser (the first screen in a browser window above it).
 - The `landing` menu is the header and footer navigation. The header button jumps to `#call`.
+- The inquiry form in the closing section is the form with the slug `inquiry` under Forms in the admin (the EmDash Forms plugin). Its fields, button label, confirmation message, notification address and autoresponder are set there, and every note is kept under Submissions. The heading and line above it are `form_heading` and `form_text` on the landing entry. Without an active `inquiry` form the page simply leaves the form out. The page draws text, email, phone, link, long text and choice fields; a form with any other kind is left out too.
+- Notification emails go out through the email provider in Settings, Email (the built-in SMTP provider).
+- `booking_url` is the Google Calendar booking page of will@chalkandcircuits.com. The closing button opens it in a new tab; without it, the button writes to the contact email.
 - Every list is ordered by its `position` field. The site title in Settings is the wordmark; its ampersand is drawn in peach.
 
 Copy and pictures belong in EmDash; layout, the drawn line, markers, glows, birds and motion belong in code.
@@ -53,6 +59,8 @@ The lights on the landscape and the lit cabin windows are placed for the current
 ## Rules
 
 - The page ships one small script, bundled by Astro, for the services stage, the trail and the reveal on scroll. Everything has to read and work without it. Keep the rest script-free: no client directives.
+- The inquiry form needs no script either: it posts to `/inquiry`, which calls the plugin's submit route on the server. Its spam protection is the plugin's honeypot; Turnstile needs a script, so leave it off.
+- The landing page cache is purged when content is published, not when a form changes. A change to the form in the admin shows on the page once the cached copy expires (up to a day).
 - Motion respects `prefers-reduced-motion`.
 - Images go through EmDash's `Image` component with `placeholder={false}`, since most are transparent drawings. Decorative ones pass `alt=""`; the rest take their alt text from the media library.
 - Every page that reads EmDash content is server-rendered. Pass each query's `cacheHint` to `Astro.cache.set()` so publishing purges the cached page. A new route also needs a rule in `astro.config.mjs`.
